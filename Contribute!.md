@@ -1,0 +1,7 @@
+ We're always happy and welcome to have contributors! As you may expect, the main question is "what are you interested in contributing?" Here's a list of some projects that are on our roadmap/wishlist that we could use a hand on. These items are roughly sorted from "least amount of work" to "most amount of work but possibly more interesting", as well as how that would help AppScale:
+
+* The AppController and NeptuneManager have unit tests, but could use more coverage across - would make system startup / configuration and HPC application startup / configuration more reliable.
+
+* The PBServer and UserAppServer have no unit tests, and could definitely use them - would reveal / fix bugs in the database-agnostic layer and ensure that if an App Engine app works on one datastore, that it works on them all without having to manually test each datastore. Since we use Flexmock for testing in Ruby, we'd like to use [Flexmock for Python](http://pypi.python.org/pypi/flexmock) here as well.
+
+* Persistence! This one is a bit more open-ended. Here, we'd like to know you need for persistence and what the community needs. You could write up a design document about how AppScale could be changed to support this, we all chat about it, and you could implement it. Of course, in the preceding, "you" refers to anyone - you, me, anyone who's interested in this.
