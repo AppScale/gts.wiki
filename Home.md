@@ -3,5 +3,3 @@ Welcome to the AppScale wiki! We're in a bit of a transition period from our old
 [[How to Contribute|Contribute!]]
 
 [[Feature Wish List|Wish-List]]
-
-[[Extending the AppScale Tools to install on other distros|Extending-the-AppScale-Tools-to-install-on-other-distros]]
