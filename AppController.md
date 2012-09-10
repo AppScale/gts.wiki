@@ -18,4 +18,8 @@ An AppController runs on each node within an AppScale deployment, and changes th
 * Once when it initially is started (when no other services are running).
 * In response to a request to start or stop a service from another AppController.
 
-Code for the AppController can be found in `appscale/AppController`. The main AppController daemon is called `djinn.rb` (name originating from _Godel, Escher, Bach_), and the SOAP server that exposes its methods is found in `djinnServer.rb`.
+### Developer stuff
+
+The AppController is written in Ruby, and it's code can be found in `appscale/AppController`. The main AppController daemon is called `djinn.rb` (name originating from _Godel, Escher, Bach_), and the SOAP server that exposes its methods is found in `djinnServer.rb`.
+
+Tests are written with test/unit and flexmock. Run the current unit test suite from `appscale` with `rake appcontroller:test`.
