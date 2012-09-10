@@ -18,4 +18,8 @@ In response to an AppController or NeptuneManager asking for virtual machines to
 
 An InfrastructureManager runs on each node within an AppScale deployment.
 
-Code for the InfrastructureManager can be found in `appscale/InfrastructureManager`. The main InfrastructureManager daemon is called `infrastructure_manager.rb`, and the SOAP server that exposes its methods is found in `infrastructure_manager_server.rb`.
+### Developer stuff
+
+The InfrastructureManager is written in Ruby, and its code can be found in `appscale/InfrastructureManager`. The main InfrastructureManager daemon is called `infrastructure_manager.rb`, and the SOAP server that exposes its methods is found in `infrastructure_manager_server.rb`.
+
+Tests are written with test/unit and flexmock. Run the current unit test suite from `appscale` with `rake infrastructuremanager:test`.
