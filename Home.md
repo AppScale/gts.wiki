@@ -20,3 +20,6 @@ Learn about AppScale core components:
 [[How AppScale implements the Google App Engine APIs]]
 
 [[Feature Wish List|Wish-List]]
+
+People:
+* [[Chris Bunch]]
