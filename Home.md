@@ -18,6 +18,7 @@ Learn about AppScale core components:
 * [[AppDB]]
 
 [[How AppScale implements the Google App Engine APIs]]
+[[Extending AppScale to Run Arbitrary Code]]
 
 [[Feature Wish List|Wish-List]]
 
