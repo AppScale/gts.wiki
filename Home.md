@@ -25,3 +25,4 @@ Learn about AppScale core components:
 
 People:
 * [[Chris Bunch]]
+* [[Hiranya Jayathilaka]]
