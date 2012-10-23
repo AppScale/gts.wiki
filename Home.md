@@ -27,3 +27,9 @@ People:
 * [[Chris Bunch]]
 * [[Navraj Chohan]]
 * [[Hiranya Jayathilaka]]
+
+Issues Slated for Fixing in AppScale 1.6.3 (due on 10/31/12):
+* [[Autoscaler scales down when --appengine is used|https://github.com/AppScale/appscale/issues/43]]
+* [[AppController crashes in response to failed ZooKeeper operations|https://github.com/AppScale/appscale/issues/47]]
+* [[Python applications should start even if rabbitmq fails to start|https://github.com/AppScale/appscale/issues/62]]
+* [[Bad applications crash appscale|https://github.com/AppScale/appscale/issues/57]]
