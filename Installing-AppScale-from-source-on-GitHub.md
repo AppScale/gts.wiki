@@ -16,7 +16,7 @@ Finally, install the AppScale tools in the virtual machine:
 
 ```
 git clone git://github.com/AppScale/appscale-tools.git
-cd appscale/debian
+cd appscale-tools/debian
 bash appscale_build.sh
 ```
 
