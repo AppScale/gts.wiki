@@ -26,6 +26,7 @@ Learn about AppScale core components:
 People:
 * [[Chris Bunch]]
 * [[Navraj Chohan]]
+* [[Hannah Anderson]]
 * [[Hiranya Jayathilaka]]
 
 Issues Slated for Fixing in AppScale 1.6.3 (due on 10/31/12):
