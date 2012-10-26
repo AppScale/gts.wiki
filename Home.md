@@ -33,3 +33,9 @@ Issues Slated for Fixing in AppScale 1.6.3 (due on 10/31/12):
 * [[AppController crashes in response to failed ZooKeeper operations|https://github.com/AppScale/appscale/issues/47]]
 * [[Python applications should start even if rabbitmq fails to start|https://github.com/AppScale/appscale/issues/62]]
 * [[Bad applications crash appscale|https://github.com/AppScale/appscale/issues/57]]
+
+Release Status: 
+* All issues above fixed, merged into appscale/testing
+* Golden Commit Picked (3f957d034d5d0017526393010c97e01b9d6e80d0)
+* Testing on Xen, Euca3, EC2 now
+* On schedule for release on 10/31/12
