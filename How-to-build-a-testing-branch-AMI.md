@@ -12,5 +12,5 @@
 * Run "git checkout -b testing origin/testing"
 * Run "sudo bash debian/appscale_build.sh"
 * go into the appscale directory and run "sudo bash debian/appscale_build.sh" to build appscale
-* 
+* Once appscale has built (this can take a while), go to the AWS management console and select your image. Right click your image and choose "Create Image". This will create an AMI based on your running instance. You can see this image on the left panel of the management console under "Images". 
 
