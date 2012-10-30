@@ -23,6 +23,8 @@ Learn about AppScale core components:
 
 [[Feature Wish List|Wish-List]]
 
+[[Troubleshooting]]
+
 People:
 * [[Chris Bunch]]
 * [[Navraj Chohan]]
