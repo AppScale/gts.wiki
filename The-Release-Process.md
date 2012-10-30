@@ -27,8 +27,8 @@ And then build the tools as usual:
 
 ```
 cd
-git clone git://github.com/shatterednirvana/appscale.git
-cd appscale
+git clone git://github.com/shatterednirvana/appscale-tools.git
+cd appscale-tools
 git fetch origin 1.6.3
 git checkout -b 1.6.3 origin/1.6.3
 cd debian
