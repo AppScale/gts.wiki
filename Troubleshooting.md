@@ -2,3 +2,5 @@ If your virtualized deployment does not start, chances are you have processes ru
 
 ruby /root/appscale/AppController/terminate.rb
 
+You can ignore any of the output of this script. Then verify that no python, java, or ruby processes are running.
+
