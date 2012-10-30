@@ -39,8 +39,20 @@ bash appscale_build.sh # should be less than a minute as of 1.6.3
 Log out of your image, make it into an EBS-backed image, and make it public:
 
 ```
-ec2-create-image -n "AppScale, Version 1.6.3" <instance_id> # returns an AMI
+ec2-create-image -n "appscale-1.6.3" <instance_id> # returns an AMI
 ec2-modify-image-attribute <ami_id> --launch-permission -a all
 ```
 
-And then you're good to go!
+And then you're good to go! Wait for the image to become available before you try to use it though. You can check with `ec2-describe-instances`:
+
+Image not ready:
+```
+outer-haven:~ cgb$ ec2-describe-images -o self | grep ami-52912a3b
+IMAGE   ami-52912a3b    userid/appscale1.6.3      userid    pending private         x86_64  machine aki-6a0cf803                    ebs     paravirtual     xen
+```
+
+Image is ready:
+```
+outer-haven:~ cgb$ ec2-describe-images -o self | grep ami-52912a3b
+IMAGE   ami-52912a3b    userid/appscale1.6.3      userid    available       private         x86_64  machine aki-6a0cf803                    ebs     paravirtual     xen
+```
