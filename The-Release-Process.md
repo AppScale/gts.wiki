@@ -26,6 +26,7 @@ bash appscale_build.sh # this takes about 45 minutes as of 1.6.3
 And then build the tools as usual:
 
 ```
+cd
 git clone git://github.com/shatterednirvana/appscale.git
 cd appscale
 git fetch origin 1.6.3
