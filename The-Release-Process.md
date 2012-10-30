@@ -20,7 +20,25 @@ cd appscale
 git fetch origin 1.6.3
 git checkout -b 1.6.3 origin/1.6.3
 cd debian
-bash appscale_build.sh
+bash appscale_build.sh # this takes about 45 minutes as of 1.6.3
 ```
 
-more to come as I do the release
+And then build the tools as usual:
+
+```
+git clone git://github.com/shatterednirvana/appscale.git
+cd appscale
+git fetch origin 1.6.3
+git checkout -b 1.6.3 origin/1.6.3
+cd debian
+bash appscale_build.sh # should be less than a minute as of 1.6.3
+```
+
+Log out of your image, make it into an EBS-backed image, and make it public:
+
+```
+ec2-create-image -n "AppScale, Version 1.6.3" <instance_id> # returns an AMI
+ec2-modify-image-attribute <ami_id> --launch-permission -a all
+```
+
+And then you're good to go!
