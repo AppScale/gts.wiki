@@ -4,6 +4,7 @@ Update the version number on each of these files:
 
 * VERSION
 * README
+* RELEASE
 * debian/appscale_install_functions.sh
 * AppController/lib/helperfunctions.rb (change `VER_NUM`)
 
