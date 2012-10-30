@@ -40,5 +40,7 @@ Issues Slated for Fixing in AppScale 1.6.3 (due on 10/31/12):
 Release Status: 
 * All issues above fixed, merged into appscale/testing
 * Golden Commit Picked (3f957d034d5d0017526393010c97e01b9d6e80d0)
-* Testing on Xen, Euca3, EC2 now
+* Testing done on Xen, Euca3, EC2
+* Building public AMI (in progress)
+* TODO: Send pull requests with version bumps
 * On schedule for release on 10/31/12
