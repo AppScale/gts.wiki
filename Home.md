@@ -39,6 +39,7 @@ Issues Slated for Fixing in AppScale 1.6.4 (due on 11/21/12):
 * [[Update Java AppServer to 1.7.2.1|https://github.com/AppScale/appscale/pull/83]]
 * [[Python AppServer leaks memory|https://github.com/AppScale/appscale/pull/82]]
 * [[InfrastructureManager is not using given user's credentials|https://github.com/AppScale/appscale/issues/18]]
+* [[AppController crashes if it can't determine its own IP address|https://github.com/AppScale/appscale/issues/84]]
 
 Release Status:
 * Currently in development mode, switching to QA mode on 11/14/12
