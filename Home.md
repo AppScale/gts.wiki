@@ -31,7 +31,19 @@ People:
 * [[Hannah Anderson]]
 * [[Hiranya Jayathilaka]]
 
-Issues Slated for Fixing in AppScale 1.6.3 (due on 10/31/12):
+# For the Upcoming Release:
+
+Issues Slated for Fixing in AppScale 1.6.4 (due on 11/21/12):
+* [[Update Java AppServer to 1.7.2.1|https://github.com/AppScale/appscale/pull/83]]
+* [[Python AppServer leaks memory|https://github.com/AppScale/appscale/pull/82]]
+* [[InfrastructureManager is not using given user's credentials|https://github.com/AppScale/appscale/issues/18]]
+
+Release Status:
+* Currently in development mode, switching to QA mode on 11/14/12
+
+## For Old Releases:
+
+Issues Fixed in AppScale 1.6.3 (due on 10/31/12):
 * [[Autoscaler scales down when --appengine is used|https://github.com/AppScale/appscale/issues/43]]
 * [[AppController crashes in response to failed ZooKeeper operations|https://github.com/AppScale/appscale/issues/47]]
 * [[Python applications should start even if rabbitmq fails to start|https://github.com/AppScale/appscale/issues/62]]
@@ -41,6 +53,5 @@ Release Status:
 * All issues above fixed, merged into appscale/testing
 * Golden Commit Picked (3f957d034d5d0017526393010c97e01b9d6e80d0)
 * Testing done on Xen, Euca3, EC2
-* Building public AMI (in progress)
-* TODO: Send pull requests with version bumps
-* On schedule for release on 10/31/12
+* Building public AMI (done)
+* Released on 10/31/12
