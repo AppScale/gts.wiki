@@ -43,6 +43,8 @@ Issues Slated for Fixing in AppScale 1.6.4 (due on 11/21/12):
 Release Status:
 * Currently in development mode, switching to QA mode on 11/14/12
 
+***
+
 ## For Old Releases:
 
 Issues Fixed in AppScale 1.6.3 (due on 10/31/12):
