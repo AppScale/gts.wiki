@@ -31,6 +31,8 @@ People:
 * [[Hannah Anderson]]
 * [[Hiranya Jayathilaka]]
 
+***
+
 # For the Upcoming Release:
 
 Issues Slated for Fixing in AppScale 1.6.4 (due on 11/21/12):
