@@ -39,7 +39,7 @@ Issues Slated for Fixing in AppScale 1.6.4 (due on 11/21/12):
 * [[Update Java AppServer to 1.7.2.1|https://github.com/AppScale/appscale/pull/83]] (pull request in progress now)
 * [[Python AppServer leaks memory|https://github.com/AppScale/appscale/pull/82]] (pull request in progress now)
 * [[InfrastructureManager is not using given user's credentials|https://github.com/AppScale/appscale/issues/18]] (merged into appscale/testing)
-* [[AppController crashes if it can't determine its own IP address|https://github.com/AppScale/appscale/issues/84]] (pull request in progress now)
+* [[AppController crashes if it can't determine its own IP address|https://github.com/AppScale/appscale/issues/84]] (merged into appscale/testing)
 * [[Failure to delete app data from ZooKeeper prevents app removal|https://github.com/AppScale/appscale/issues/77]] (merged into appscale/testing)
 
 Release Status:
