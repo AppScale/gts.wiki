@@ -43,6 +43,7 @@ Issues Slated for Fixing in AppScale 1.6.4 (due on 11/21/12):
 * [[Failure to delete app data from ZooKeeper prevents app removal|https://github.com/AppScale/appscale/issues/77]] (merged into appscale/testing)
 * [[Uploading apps via web UI doesn't work|https://github.com/AppScale/appscale/issues/90]] (caused by [[issue #20 in appscale-tools|https://github.com/AppScale/appscale-tools/issues/20]], with [[pull request in progress|https://github.com/AppScale/appscale-tools/pull/21]])
 * [[Removed sisyphus from code base|https://github.com/AppScale/appscale/pull/95]] (merged into appscale/testing)
+* [[New builds fail due to Rake error|https://github.com/AppScale/appscale/issues/100]] ([[pull request in progress|https://github.com/AppScale/appscale/pull/101]])
 
 Release Status:
 * Currently in development mode, switching to QA mode on 11/14/12
