@@ -41,7 +41,7 @@ Issues Slated for Fixing in AppScale 1.6.4 (due on 11/21/12):
 * [[InfrastructureManager is not using given user's credentials|https://github.com/AppScale/appscale/issues/18]] (merged into appscale/testing)
 * [[AppController crashes if it can't determine its own IP address|https://github.com/AppScale/appscale/issues/84]] (merged into appscale/testing)
 * [[Failure to delete app data from ZooKeeper prevents app removal|https://github.com/AppScale/appscale/issues/77]] (merged into appscale/testing)
-* [[Uploading apps via web UI doesn't work|https://github.com/AppScale/appscale/issues/90]] (caused by [[issue #20 in appscale-tools|https://github.com/AppScale/appscale-tools/issues/20]], with [[pull request in progress|https://github.com/AppScale/appscale-tools/pull/21]])
+* [[Uploading apps via web UI doesn't work|https://github.com/AppScale/appscale/issues/90]] (caused by [[issue #20 in appscale-tools|https://github.com/AppScale/appscale-tools/issues/20]], with fix merged into appscale-tools/testing)
 * [[Removed sisyphus from code base|https://github.com/AppScale/appscale/pull/95]] (merged into appscale/testing)
 * [[New builds fail due to Rake error|https://github.com/AppScale/appscale/issues/100]] (merged into appscale/testing)
 
