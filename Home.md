@@ -44,9 +44,10 @@ Issues Slated for Fixing in AppScale 1.6.4 (due on 11/21/12):
 * [[Uploading apps via web UI doesn't work|https://github.com/AppScale/appscale/issues/90]] (caused by [[issue #20 in appscale-tools|https://github.com/AppScale/appscale-tools/issues/20]], with fix merged into appscale-tools/testing)
 * [[Removed sisyphus from code base|https://github.com/AppScale/appscale/pull/95]] (merged into appscale/testing)
 * [[New builds fail due to Rake error|https://github.com/AppScale/appscale/issues/100]] (merged into appscale/testing)
+* [[AppScale lite - selectively build one database into AppScale instead of all of them|https://github.com/AppScale/appscale/pull/121]]
 
 Release Status:
-* Currently in development mode, switching to QA mode on 11/14/12
+* In QA mode now!
 
 ***
 
