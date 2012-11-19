@@ -2,6 +2,8 @@ Welcome to the AppScale wiki! We're in a bit of a transition period from our old
 
 [[How to Contribute|Contribute!]]
 
+[[Building a Ubuntu Lucid Image]]
+
 [[Installing AppScale from source on GitHub]]
 
 Running AppScale on:
