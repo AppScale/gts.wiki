@@ -7,6 +7,7 @@ Update the version number on each of these files:
 * RELEASE
 * debian/appscale_install_functions.sh
 * AppController/lib/helperfunctions.rb (change `VER_NUM`)
+* lib/constants.py
 
 Do the same for the tools, changing these files:
 
