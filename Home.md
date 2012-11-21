@@ -37,7 +37,17 @@ People:
 
 # For the Upcoming Release:
 
-Issues Slated for Fixing in AppScale 1.6.4 (due on 11/21/12):
+Issues Slated for Fixing in AppScale 1.6.5 (due on ??)
+* Unknown, will discuss at prioritization meeting on 11/21/12
+
+Release Status:
+* Awaiting results of prioritization meeting on 11/21/12
+
+***
+
+## For Old Releases:
+
+Issues Fixed in AppScale 1.6.4 (due on 11/21/12):
 * [[Update Java AppServer to 1.7.2.1|https://github.com/AppScale/appscale/pull/83]] (merged into appscale/testing)
 * [[Python AppServer leaks memory|https://github.com/AppScale/appscale/pull/82]] (merged into appscale/testing)
 * [[InfrastructureManager is not using given user's credentials|https://github.com/AppScale/appscale/issues/18]] (merged into appscale/testing)
@@ -47,13 +57,13 @@ Issues Slated for Fixing in AppScale 1.6.4 (due on 11/21/12):
 * [[Removed sisyphus from code base|https://github.com/AppScale/appscale/pull/95]] (merged into appscale/testing)
 * [[New builds fail due to Rake error|https://github.com/AppScale/appscale/issues/100]] (merged into appscale/testing)
 * [[AppScale lite - selectively build one database into AppScale instead of all of them|https://github.com/AppScale/appscale/pull/121]]
+* [[Datastore v2, with scalable query support|https://github.com/AppScale/appscale/pull/89]]
 
 Release Status:
-* In QA mode now!
-
-***
-
-## For Old Releases:
+* All issues above fixed, merged into appscale/testing
+* Testing done on Xen, Euca3, EC2
+* Building public AMI (ami-cfdc5aa6)
+* Released on 11/20/12
 
 Issues Fixed in AppScale 1.6.3 (due on 10/31/12):
 * [[Autoscaler scales down when --appengine is used|https://github.com/AppScale/appscale/issues/43]]
