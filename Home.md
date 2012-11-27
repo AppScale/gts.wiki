@@ -7,7 +7,7 @@ Welcome to the AppScale wiki! We're in a bit of a transition period from our old
 [[Installing AppScale from source on GitHub]]
 
 Running AppScale on:
-* [[VirtualBox|AppScale_on_VirtualBox]]
+* [[VirtualBox|AppScale-on-VirtualBox]]
 * [[Amazon EC2|AppScale_on_EC2]]
 
 Learn about AppScale core components:
