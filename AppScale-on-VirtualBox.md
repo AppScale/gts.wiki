@@ -4,7 +4,7 @@ AppScale can deploy on VirtualBox to provide you with a quick, simple way to run
 
 ## Step 1: Install VirtualBox
 
-Download and install VirtualBox from their web page.
+Download and install VirtualBox from their web page. Here's a [[link to their download page.|http://www.virtualbox.org/wiki/Downloads]]
 
 ## Step 2: Install Vagrant
 
