@@ -42,6 +42,8 @@ Issues Slated for Fixing in AppScale 1.6.5 (due on 12/18/12)
 * [[Make bulkloader work with AppScale|https://github.com/AppScale/appscale/issues/140]]
 * [[AppScale fails to start if eth0's IP is not externally accessible|https://github.com/AppScale/appscale/issues/143]] (merged into appscale/testing)
 * [[NeptuneManager no longer starts up correctly|https://github.com/AppScale/appscale/issues/146]] (merged into appscale/testing)
+* [[AppController should validate AppScale version|https://github.com/AppScale/appscale/issues/148]] [[(pull request open)|https://github.com/AppScale/appscale/pull/150]]
+
 Release Status:
 * Currently in development mode (switching to QA on 12/10/12)
 
