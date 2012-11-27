@@ -41,6 +41,7 @@ Issues Slated for Fixing in AppScale 1.6.5 (due on 12/18/12)
 * [[Update Java AppServer to 1.7.3|https://github.com/AppScale/appscale/issues/138]]
 * [[Update Python AppServer to 1.7.3|https://github.com/AppScale/appscale/issues/139]]
 * [[Make bulkloader work with AppScale|https://github.com/AppScale/appscale/issues/140]]
+* [[AppScale fails to start if eth0's IP is not externally accessible|https://github.com/AppScale/appscale/issues/143]]
 
 Release Status:
 * Currently in development mode (switching to QA on 12/10/12)
