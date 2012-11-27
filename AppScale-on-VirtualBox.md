@@ -47,8 +47,70 @@ to this:
   config.vm.network :hostonly, "192.168.33.10"
 ```
 
-which will give your VM the IP address `192.168.33.10`. Next, start your AppScale virtual machine:
+which will give your VM the IP address `192.168.33.10`. Next, start your AppScale virtual machine, log into it, and change the root password:
 
 ```
 vagrant up
+vagrant ssh  # now you're in the VM as the 'vagrant' user
+sudo su  # now you're in the VM as 'root'
+passwd  # change your password and remember what you change it to
 ```
+
+## Step 6: Tell the AppScale tools where your VM is
+
+Begin by writing a configuration file that has your VM's IP address in it, which we call `ips.yaml`. For this example, you could do the following:
+
+```
+cd ~/appscale-tools/bin
+cat >ips.yaml
+---
+:controller: 192.168.33.10
+<hit control-C here>
+```
+
+Next, you need to set up SSH keys and that kind of stuff between your host machine and your VM. To do that, just run:
+
+```
+./appscale-add-keypair --ips ips.yaml
+```
+
+SSH here will ask you for the root password on your VM, which you set up earlier, so once you give it that, your keys will be all sync'ed up!
+
+## Step 7: Run AppScale!
+
+Finally, start AppScale up:
+
+```
+cd ~/appscale-tools/bin
+./appscale-run-instances --ips ips.yaml -v
+```
+
+And you should see output resembling the following:
+
+```
+About to start AppScale over a non-cloud environment.
+New secret key is ****************************C0nY
+Log in to your head node: ssh -i /Users/cgb/.appscale/appscale.key root@192.168.33.10
+{"table"=>"cassandra", "replication"=>"1", "keypath"=>"appscale.key", "keyname"=>"appscale", "hostname"=>"192.168.33.10", "autoscale"=>"true", "ips"=>"", "group"=>"appscale", "appengine"=>"1"}
+Head node successfully created at 192.168.33.10. It is now starting up cassandra via the command line arguments given.
+Generating certificate and private key
+Starting server at 192.168.33.10
+Please wait for the controller to finish pre-processing tasks.
+
+Please wait for AppScale to prepare your machines for use.
+AppController just started
+Starting up Load Balancer
+Run instances: UserAppServer is at 192.168.33.10
+
+Your user account has been created successfully.
+
+Your user account has been created successfully.
+Your XMPP username is a@192.168.33.10
+Please wait for AppScale to finish starting up.
+No app uploaded. Use appscale-upload-app to upload an app later.
+The status of your AppScale instance is at the following URL: http://192.168.33.10/status
+```
+
+And you're good to go! You can upload your Google App Engine applications via `appscale-upload-app` and shut down your AppScale deployment with `appscale-terminate-instances`. 
+
+If you run into any problems, join us on #appscale on freenode and we'd be glad to help out!
