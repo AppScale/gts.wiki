@@ -43,7 +43,7 @@ Issues Slated for Fixing in AppScale 1.6.5 (due on 12/18/12)
 * [[AppScale fails to start if eth0's IP is not externally accessible|https://github.com/AppScale/appscale/issues/143]] (merged into appscale/testing)
 * [[NeptuneManager no longer starts up correctly|https://github.com/AppScale/appscale/issues/146]] (merged into appscale/testing)
 * [[AppController should validate AppScale version|https://github.com/AppScale/appscale/issues/148]] (merged into appscale/testing)
-* [[Firewall needs to be on|https://github.com/AppScale/appscale/issues/153]] [[(pull request open)|https://github.com/AppScale/appscale/pull/154]]
+* [[Firewall needs to be on|https://github.com/AppScale/appscale/issues/153]] (merged into appscale/testing)
 * [[AppScale doesn't run in Euca w/DNS|https://github.com/AppScale/appscale/issues/155]]
 * [[Hypertable does not start when db_master != node1|https://github.com/AppScale/appscale/issues/158]] [[(pull request open)|https://github.com/AppScale/appscale/pull/159]]
 
