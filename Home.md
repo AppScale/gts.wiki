@@ -45,6 +45,7 @@ Issues Slated for Fixing in AppScale 1.6.5 (due on 12/18/12)
 * [[AppController should validate AppScale version|https://github.com/AppScale/appscale/issues/148]] (merged into appscale/testing)
 * [[Firewall needs to be on|https://github.com/AppScale/appscale/issues/153]] [[(pull request open)|https://github.com/AppScale/appscale/pull/154]]
 * [[AppScale doesn't run in Euca w/DNS|https://github.com/AppScale/appscale/issues/155]]
+* [[Hypertable does not start when db_master != node1|https://github.com/AppScale/appscale/issues/158]] [[(pull request open)|https://github.com/AppScale/appscale/pull/159]]
 
 Release Status:
 * Currently in development mode (switching to QA on 12/10/12)
