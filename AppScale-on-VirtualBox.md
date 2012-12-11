@@ -21,23 +21,22 @@ In a terminal window (`Applications -> Utilities -> Terminal` on a Mac), run the
 ```
 git clone git://github.com/AppScale/appscale-tools.git
 cd appscale-tools
-git checkout 1.6.4
 ```
 
 ## Step 4: Download an AppScale virtual machine
 
-In a terminal window (`Applications -> Utilities -> Terminal` on a Mac), run the following to place an AppScale virtual machine at `~/appscale1.6.4`:
+In a terminal window (`Applications -> Utilities -> Terminal` on a Mac), run the following to place an AppScale virtual machine at `~/appscale`:
 
 ```
-mkdir -p ~/appscale1.6.4
-cd ~/appscale.1.6.4
+mkdir -p ~/appscale
+cd ~/appscale
 vagrant box add appscale1.6.4 http://appscale.cs.ucsb.edu/appscale_files/appscale1.6.4.box
 vagrant init
 ```
 
 ## Step 5: Configure and start your virtual machine
 
-The `vagrant init` command from the last step creates a `Vagrantfile` in the current directory (`~/appscale1.6.4` in this example). Next, we need to modify this file to give our VM an IP address that our host machine can access it on. Therefore, open `Vagrantfile` and change this line:
+The `vagrant init` command from the last step creates a `Vagrantfile` in the current directory (`~/appscale` in this example). Next, we need to modify this file to give our VM an IP address that our host machine can access it on. Therefore, open `Vagrantfile` and change this line:
 
 ```
  # config.vm.network :hostonly, "192.168.33.10"
