@@ -53,7 +53,7 @@ Issues Slated for Fixing in AppScale 1.6.5 (due on 12/18/12)
 * [[Hypertable does not start when db_master != node1|https://github.com/AppScale/appscale/issues/158]] [[(pull request open)|https://github.com/AppScale/appscale/pull/159]]
 
 Release Status:
-* Currently in development mode (switching to QA on 12/10/12)
+* Currently in QA for 1.6.5 release
 
 ***
 
