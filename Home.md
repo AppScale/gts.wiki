@@ -9,6 +9,9 @@ Welcome to the AppScale wiki! We're in a bit of a transition period from our old
 Running AppScale on:
 * [[VirtualBox|AppScale-on-VirtualBox]]
 * [[Amazon EC2|AppScale_on_EC2]]
+* [[Eucalyptus|AppScale_on_Eucalyptus]]
+* [[OpenStack|AppScale_on_OpenStack]]
+* [[CloudStack|AppScale_on_CloudStack]]
 
 Learn about AppScale core components:
 * [[AppController]]
