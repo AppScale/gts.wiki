@@ -8,6 +8,8 @@ Welcome to the AppScale wiki! We're in a bit of a transition period from our old
 
 Running AppScale on:
 * [[VirtualBox|AppScale-on-VirtualBox]]
+* [[Xen|AppScale-on-Xen]]
+* [[KCVM|AppScale-on-KVM]]
 * [[Amazon EC2|AppScale_on_EC2]]
 * [[Eucalyptus|AppScale_on_Eucalyptus]]
 * [[OpenStack|AppScale_on_OpenStack]]
