@@ -37,6 +37,8 @@ People:
 * [[Hannah Anderson]]
 * [[Hiranya Jayathilaka]]
 
+[[IRC Meeting Notes]]
+
 ***
 
 # For the Upcoming Release:
