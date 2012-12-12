@@ -7,7 +7,7 @@ apt-get install -y git-core
 Then, grab the latest stable AppScale from GitHub and build it:
 
 ```
-git clone git://github.com/AppScale/appscale.git
+git clone git://github.com/AppScale/appscale.git --branch master
 cd appscale/debian
 bash appscale_build.sh
 ```
@@ -15,7 +15,7 @@ bash appscale_build.sh
 Finally, install the AppScale tools in the virtual machine:
 
 ```
-git clone git://github.com/AppScale/appscale-tools.git
+git clone git://github.com/AppScale/appscale-tools.git --branch master
 cd appscale-tools/debian
 bash appscale_build.sh
 ```
