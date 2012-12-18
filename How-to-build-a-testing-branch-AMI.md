@@ -13,7 +13,7 @@
   * Run "git fetch origin testing"
   * Run "git checkout -b testing origin/testing"
 * Run "cd /root"
-* Run "git clone git://github.com/AppScale/appscale-tools"
+* Run "git clone git://github.com/AppScale/appscale-tools --branch testing"
 * Run "cd /root/appscale-tools"
 * To check out a particular branch (must match appscale branch)
   * Run "git fetch origin testing"
