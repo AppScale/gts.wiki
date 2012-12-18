@@ -1,6 +1,8 @@
 * Sign into the Amazon AWS system and use the EC2 console
 * Start an AMI  on EC2 with a specific key (that you have previously added): 
   * Choose a Ubuntu Lucid, trusted ("official" or "milestone"), EBS-backed, 64-bit image such as this one: https://aws.amazon.com/amis/ubuntu-10-04-lts-lucid-lynx-server-64-bit
+* Make sure your AMI has security settings that allow SSH, HTTP and HTTPS
+* A small instance should be enough to get AppScale running
 * Obtain the DNS name of the instantiated image from the EC2 console and ssh into it using your key.
 * Run "sudo apt-get update"
 * Run "sudo apt-get install git-core"
