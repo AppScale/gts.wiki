@@ -7,7 +7,7 @@
 * Run "sudo apt-get update"
 * Run "sudo apt-get install git-core"
 * Run "git" to make sure git is installed properly
-* Run "git clone git://github.com/AppScale/appscale.git" to check out AppScale code
+* Run "git clone git://github.com/AppScale/appscale.git --branch testing" to check out AppScale code
 * Run "cd /root/appscale"
 * To check out a particular branch:
   * Run "git fetch origin testing"
