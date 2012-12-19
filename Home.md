@@ -43,11 +43,17 @@ People:
 
 # For the Upcoming Release:
 
+Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/12)
+* ???
+
+Release Status:
+* Currently finishing 1.6.5 release process and updating list of issues to work on for this sprint.
+
 ***
 
 ## For Old Releases:
 
-Issues Slated for Fixing in AppScale 1.6.6 (due on 12/18/12)
+Issues Fixed in AppScale 1.6.5 (due on 12/18/12)
 * [[Update Java AppServer to 1.7.3|https://github.com/AppScale/appscale/issues/138]] (merged into appscale/testing)
 * [[Update Python AppServer to 1.7.3|https://github.com/AppScale/appscale/issues/139]] (merged into appscale/testing)
 * [[Make bulkloader work with AppScale|https://github.com/AppScale/appscale/issues/140]] (merged into appscale/testing)
