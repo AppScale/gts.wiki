@@ -43,7 +43,11 @@ People:
 
 # For the Upcoming Release:
 
-Issues Slated for Fixing in AppScale 1.6.5 (due on 12/18/12)
+***
+
+## For Old Releases:
+
+Issues Slated for Fixing in AppScale 1.6.6 (due on 12/18/12)
 * [[Update Java AppServer to 1.7.3|https://github.com/AppScale/appscale/issues/138]]
 * [[Update Python AppServer to 1.7.3|https://github.com/AppScale/appscale/issues/139]] (merged into appscale/testing)
 * [[Make bulkloader work with AppScale|https://github.com/AppScale/appscale/issues/140]] (merged into appscale/testing)
@@ -51,15 +55,12 @@ Issues Slated for Fixing in AppScale 1.6.5 (due on 12/18/12)
 * [[NeptuneManager no longer starts up correctly|https://github.com/AppScale/appscale/issues/146]] (merged into appscale/testing)
 * [[AppController should validate AppScale version|https://github.com/AppScale/appscale/issues/148]] (merged into appscale/testing)
 * [[Firewall needs to be on|https://github.com/AppScale/appscale/issues/153]] (merged into appscale/testing)
-* [[AppScale doesn't run in Euca w/DNS|https://github.com/AppScale/appscale/issues/155]]
 * [[Hypertable does not start when db_master != node1|https://github.com/AppScale/appscale/issues/158]] (merged into appscale/testing)
 
 Release Status:
-* Currently in QA for 1.6.5 release
-
-***
-
-## For Old Releases:
+* Released!
+* [[Xen|http://appscale.cs.ucsb.edu/appscale_files/appscale-1.6.5-xen.tar.gz]], [[KVM|http://appscale.cs.ucsb.edu/appscale_files/appscale-1.6.5-kvm.tar.gz]], and [[Eucalyptus 3|http://appscale.cs.ucsb.edu/appscale_files/appscale-1.6.5-euca.tar.gz]] images available
+* Public EC2 ami is ami-0d21ac64
 
 Issues Fixed in AppScale 1.6.4 (due on 11/21/12):
 * [[Update Java AppServer to 1.7.2.1|https://github.com/AppScale/appscale/pull/83]] (merged into appscale/testing)
