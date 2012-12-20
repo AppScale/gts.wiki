@@ -54,7 +54,7 @@ Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/12)
 * AppController does not revive properly
 
 Release Status:
-* Currently finishing 1.6.5 release process and updating list of issues to work on for this sprint.
+* In development phase
 
 ***
 
