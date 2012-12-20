@@ -38,7 +38,20 @@ People:
 # For the Upcoming Release:
 
 Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/12)
-* ???
+* Support Python 2.7 Google App Engine apps
+* Fix ACID transaction support
+* Fix AppScale to enable AppInventor to run
+* Enable dynamically adding single role nodes to AppScale
+* Gather logs automatically if tools fail
+* SSL support for Google App Engine apps
+* RESTful test app for Python and Java
+* Update admin and status pages with new UI
+* Fix bulk loader to work if batch size < total number of entities
+* Java TaskQueue retry
+* Investigate XG transaction support in AppScale
+* Cookies do not get created in VirtualBox deployments
+* Cookies do not get deleted in Eucalyptus deployments
+* AppController does not revive properly
 
 Release Status:
 * Currently finishing 1.6.5 release process and updating list of issues to work on for this sprint.
