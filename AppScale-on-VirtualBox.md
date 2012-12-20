@@ -13,7 +13,12 @@ In a terminal window (`Applications -> Utilities -> Terminal` on a Mac), run the
 ```
 gem install vagrant
 ```
+### Downloading the base box
+Vagrant uses a base box to create VMs. Run the command below to download an Ubuntu 10.04 Lucid 64-bit box:
 
+```
+vagrant box add lucid64 http://files.vagrantup.com/lucid64.box
+```
 ## Step 3: Download the AppScale tools
 
 In a terminal window (`Applications -> Utilities -> Terminal` on a Mac), run the following:
