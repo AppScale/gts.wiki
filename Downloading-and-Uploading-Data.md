@@ -2,7 +2,34 @@ AppScale 1.6.5 supports the ability to back up your data from an AppScale deploy
 
 ## Step 1: Start AppScale and Upload Your App
 
+First, start AppScale in the usual fashion. Assuming that you're using a virtualized cluster of machines, that would be:
+
+```
+appscale-run-instances -v --ips ips.yaml
+```
+
+where our `ips.yaml` file contains information about a four node deployment:
+
+```
+---
+:controller: 192.168.33.10
+:servers:
+- 192.168.33.11
+- 192.168.33.12
+- 192.168.33.13
+```
+
+Wait for AppScale to finish starting up, and then upload your Google App Engine applications. Here, we upload the sample `guestbook` application, included with the [[AppScale sample apps|http://github.com/AppScale/sample-apps]]:
+
+```
+appscale-upload-app --file ~/sample-apps/python/guestbook
+```
+
+Wait for AppScale to begin hosting your application before proceeding. Here, `appscale-upload-app` tells us that our app is running at http://192.168.33.10/apps/guestbook, and visiting this link redirects us to http://192.168.33.10:8080. Note this second URL for later.
+
 ## Step 2: Put Some Data In!
+
+Once your application is running in an AppScale deployment, visit the URL provided by `appscale-upload-app` and use your app as usual. For our guestbook application running
 
 ## Step 3: Download Your Data
 
