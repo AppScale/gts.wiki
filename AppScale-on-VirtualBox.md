@@ -98,9 +98,7 @@ Next, you need to set up SSH keys and that kind of stuff between your host machi
 
 SSH here will ask you for the root password on your VM, which you set up earlier, so once you give it that, your keys will be all sync'ed up!
 
-## Step 7: Run AppScale!
-
-Finally, start AppScale up:
+## Step 7: Deploy AppScale
 
 ```
 cd ~/appscale-tools/bin
@@ -133,7 +131,7 @@ No app uploaded. Use appscale-upload-app to upload an app later.
 The status of your AppScale instance is at the following URL: http://192.168.33.10/status
 ```
 
-You can upload your Google App Engine applications via `~/appscale/appscale-tools/appscale-upload-app`.  See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
+Once AppScale has started, you can upload your Google App Engine applications via `~/appscale/appscale-tools/appscale-upload-app`.  See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
 
 ## Step 8: Shutting Down AppScale and Terminating your Instance
 
