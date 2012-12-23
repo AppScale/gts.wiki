@@ -92,10 +92,10 @@ Begin by writing a configuration file that has your VM's IP address in it, which
 
 ```
 cd ~/appscale-tools/bin
-cat >ips.yaml
+cat >ips.yaml << EOF
 ---
 :controller: 192.168.33.10
-<hit control-C here>
+EOF
 ```
 
 Next, you need to set up SSH keys and that kind of stuff between your host machine and your VM. To do that, just run:
