@@ -143,4 +143,4 @@ The status of your AppScale instance is at the following URL: http://192.168.33.
 
 And you're good to go! You can upload your Google App Engine applications via `appscale-upload-app` and shut down your AppScale deployment with `appscale-terminate-instances`. 
 
-If you run into any problems, join us on #appscale on freenode and we'd be glad to help out!
+If you run into any problems, please send an email to us via the <a href="https://groups.google.com/forum/?fromgroups#!forum/appscale_community">AppScale Community</a> group.
