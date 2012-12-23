@@ -59,7 +59,7 @@ base
 
 ## Step 5: Configure and start your virtual machine
 
-The `vagrant init` command from the last step creates a `Vagrantfile` in the current directory (`~/appscale` in this example). Next, we need to modify this file to give our VM an IP address that our host machine can access it on. Therefore, open `Vagrantfile` and change this line:
+The `vagrant init` command above creates a `Vagrantfile` in the current directory (`~/appscale` in this example). Next, we need to modify this file to give our VM an IP address that our host machine can access it on. Therefore, open `Vagrantfile` and change this line:
 
 ```
  # config.vm.network :hostonly, "192.168.33.10"
