@@ -28,16 +28,7 @@ $ gem -v
 1.8.24
 ```
 
-## Step 3: Download the AppScale tools
-
-In a terminal window, run the following:
-
-```
-git clone git://github.com/AppScale/appscale-tools.git
-cd appscale-tools
-```
-
-## Step 4: Download an AppScale virtual machine
+## Step 3: Download an AppScale virtual machine
 Vagrant uses a base box to create VMs. Run the commands below in an appscale directory to download an Ubuntu 10.04 Lucid 64-bit box and the AppScale virtual machine (VM).  We then initialize vagrant (`vagrant init`) to create the VM configuration in this directory.
 
 ```
@@ -55,6 +46,13 @@ to check:
 $ vagrant box list
 appscale1.6.4
 base
+```
+
+## Step 4: Download the AppScale tools
+
+```
+cd ~/appscale
+git clone git://github.com/AppScale/appscale-tools.git
 ```
 
 ## Step 5: Configure and start your virtual machine
@@ -85,7 +83,7 @@ passwd  # change your password and remember what you change it to
 Begin by writing a configuration file that has your VM's IP address in it, which we call `ips.yaml`. For this example, you could do the following:
 
 ```
-cd ~/appscale-tools/bin
+cd ~/appscale/appscale-tools/bin
 cat >ips.yaml << EOF
 ---
 :controller: 192.168.33.10
@@ -135,11 +133,11 @@ No app uploaded. Use appscale-upload-app to upload an app later.
 The status of your AppScale instance is at the following URL: http://192.168.33.10/status
 ```
 
-You can upload your Google App Engine applications via `appscale-upload-app`.  See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
+You can upload your Google App Engine applications via `~/appscale/appscale-tools/appscale-upload-app`.  See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
 
 ## Step 8: Shutting Down AppScale and Terminating your Instance
 
-Shut down your AppScale deployment with `appscale-terminate-instances`. See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
+Shut down your AppScale deployment with `~/appscale/appscale-tools/appscale-terminate-instances`. See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
 
 To shut down your VM use `vagrant halt` to halt the VM (keeps the vagrant environment) or `vagrant destroy` to terminate the VM and clean up the environment.  In either case use `vagrant up` to restart your VM.
 
