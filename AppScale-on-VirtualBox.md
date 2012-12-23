@@ -141,6 +141,26 @@ No app uploaded. Use appscale-upload-app to upload an app later.
 The status of your AppScale instance is at the following URL: http://192.168.33.10/status
 ```
 
-And you're good to go! You can upload your Google App Engine applications via `appscale-upload-app` and shut down your AppScale deployment with `appscale-terminate-instances`. 
+You can upload your Google App Engine applications via `appscale-upload-app`.  See the <a href="http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage">AppScale Tools wiki</a> for detailed usage instructions.
 
+## Shutting Down AppScale and Terminating your Instance
+
+Shut down your AppScale deployment with `appscale-terminate-instances`. See the <a href="http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage">AppScale Tools wiki</a> for detailed usage instructions.
+
+To shut down your VM use <tt>vagrant halt</tt> to halt the VM (keeps the vagrant environment) or <tt>vagrant destroy</tt> to terminate the VM and clean up the environment.  In either case use <tt>vagrant up</tt> to restart your VM.
+
+## Advanced Usage
+
+If you want to start more than one VM on your laptop and deploy AppScale over them, you can do so using <a href="http://vagrantup.com/v1/docs/multivm.html">these instructions</a>. Make sure that you give each VM a different hostonly IP address.  Then add a line for each of your additional VM IP addresses under a <it>:servers</it> line in your ~/appscale-tools/bin/ips.yaml file in the instructions above.  For example, if you have four VMs (with IP addresses 192.168.33.10-13), your ips.yaml file would contain:
+
+```
+--- 
+:controller: 192.168.33.10
+:servers: 
+- 192.168.33.11
+- 192.168.33.12
+- 192.168.33.13
+```
+
+## Getting Help
 If you run into any problems, please send an email to us via the <a href="https://groups.google.com/forum/?fromgroups#!forum/appscale_community">AppScale Community</a> group.
