@@ -8,7 +8,7 @@ Download and install VirtualBox from their web page. Here's a [[link to their do
 
 ## Step 2: Install Vagrant
 
-In a terminal window (`Applications -> Utilities -> Terminal` on a Mac), run the following:
+In a terminal window, run the following:
 
 ```
 sudo gem install vagrant
@@ -30,7 +30,7 @@ $ gem -v
 
 ## Step 3: Download the AppScale tools
 
-In a terminal window (`Applications -> Utilities -> Terminal` on a Mac), run the following:
+In a terminal window, run the following:
 
 ```
 git clone git://github.com/AppScale/appscale-tools.git
