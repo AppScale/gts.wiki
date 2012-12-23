@@ -11,7 +11,21 @@ Download and install VirtualBox from their web page. Here's a [[link to their do
 In a terminal window (`Applications -> Utilities -> Terminal` on a Mac), run the following:
 
 ```
-gem install vagrant
+sudo gem install vagrant
+```
+If you get an error of the form <i>ERROR:  Error installing vagrant</i>, verify that your version of the gems is correct (and fix if necessary via the following):
+
+```
+$ gem -v
+1.3.5
+vagrant requires rubygems version >= 1.3.6
+
+to fix:
+$ sudo gem install rubygems-update
+$ cd /var/lib/gems/1.8/bin/
+$ sudo ./update_rubygems 
+$ gem -v
+1.8.24
 ```
 ### Downloading the base box
 Vagrant uses a base box to create VMs. Run the command below to download an Ubuntu 10.04 Lucid 64-bit box:
@@ -19,6 +33,16 @@ Vagrant uses a base box to create VMs. Run the command below to download an Ubun
 ```
 vagrant box add base http://files.vagrantup.com/lucid64.box
 ```
+
+Verify that you have the correct box setup via:
+
+```
+to check:
+$ vagrant box list
+appscale1.6.4
+base
+```
+
 ## Step 3: Download the AppScale tools
 
 In a terminal window (`Applications -> Utilities -> Terminal` on a Mac), run the following:
