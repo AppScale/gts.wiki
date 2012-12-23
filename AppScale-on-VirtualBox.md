@@ -141,17 +141,17 @@ No app uploaded. Use appscale-upload-app to upload an app later.
 The status of your AppScale instance is at the following URL: http://192.168.33.10/status
 ```
 
-You can upload your Google App Engine applications via `appscale-upload-app`.  See the <a href="http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage">AppScale Tools wiki</a> for detailed usage instructions.
+You can upload your Google App Engine applications via `appscale-upload-app`.  See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
 
 ## Shutting Down AppScale and Terminating your Instance
 
-Shut down your AppScale deployment with `appscale-terminate-instances`. See the <a href="http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage">AppScale Tools wiki</a> for detailed usage instructions.
+Shut down your AppScale deployment with `appscale-terminate-instances`. See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
 
-To shut down your VM use <tt>vagrant halt</tt> to halt the VM (keeps the vagrant environment) or <tt>vagrant destroy</tt> to terminate the VM and clean up the environment.  In either case use <tt>vagrant up</tt> to restart your VM.
+To shut down your VM use `vagrant halt` to halt the VM (keeps the vagrant environment) or `vagrant destroy` to terminate the VM and clean up the environment.  In either case use `vagrant up` to restart your VM.
 
 ## Advanced Usage
 
-If you want to start more than one VM on your laptop and deploy AppScale over them, you can do so using <a href="http://vagrantup.com/v1/docs/multivm.html">these instructions</a>. Make sure that you give each VM a different hostonly IP address.  Then add a line for each of your additional VM IP addresses under a <it>:servers</it> line in your ~/appscale-tools/bin/ips.yaml file in the instructions above.  For example, if you have four VMs (with IP addresses 192.168.33.10-13), your ips.yaml file would contain:
+If you want to start more than one VM on your laptop and deploy AppScale over them, you can do so using [[these instructions|http://vagrantup.com/v1/docs/multivm.html]]. Make sure that you give each VM a different hostonly IP address.  Then add a line for each of your additional VM IP addresses under a `:servers` line in your ~/appscale-tools/bin/ips.yaml file in the instructions above.  For example, if you have four VMs (with IP addresses 192.168.33.10-13), your ips.yaml file would contain:
 
 ```
 --- 
@@ -163,4 +163,4 @@ If you want to start more than one VM on your laptop and deploy AppScale over th
 ```
 
 ## Getting Help
-If you run into any problems, please send an email to us via the <a href="https://groups.google.com/forum/?fromgroups#!forum/appscale_community">AppScale Community</a> group.
+If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group.
