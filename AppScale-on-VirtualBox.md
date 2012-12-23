@@ -1,15 +1,12 @@
 # Deploying AppScale on VirtualBox
 
-AppScale can deploy on VirtualBox to provide you with a quick, simple way to run AppScale on your laptop or server. We begin by detailing the software you need to install first, and then continue by explaining how to run AppScale itself.
+AppScale can deploy on VirtualBox to provide you with a quick, simple way to run AppScale on your laptop or deskside.  We refer to this machine as the host machine.  We refer to the virtual machines that run on the host machine as VMs. We step through the process of installing the necessary software, instantiating a single VM, and deploying AppScale using a 1-node virtualized deployment configuration using that VM.
 
 ## Step 1: Install VirtualBox
 
-Download and install VirtualBox from their web page. Here's a [[link to their download page.|http://www.virtualbox.org/wiki/Downloads]]
+Download and install VirtualBox on you host machine using [[these instructions|http://www.virtualbox.org/wiki/Downloads]].
 
 ## Step 2: Install Vagrant
-
-In a terminal window, run the following:
-
 ```
 sudo gem install vagrant
 ```
@@ -29,7 +26,7 @@ $ gem -v
 ```
 
 ## Step 3: Download an AppScale virtual machine
-Vagrant uses a base box to create VMs. Run the commands below in an appscale directory to download an Ubuntu 10.04 Lucid 64-bit box and the AppScale virtual machine (VM).  We then initialize vagrant (`vagrant init`) to create the VM configuration in this directory.
+Vagrant uses a base box to create VMs. Run the commands below in an appscale directory to download an Ubuntu 10.04 Lucid 64-bit box and the AppScale virtual machine (VM).  Note that this may take awhile depending on your network connectivity. Following this, we initialize vagrant to create the VM configuration in this directory.
 
 ```
 mkdir -p ~/appscale
@@ -48,61 +45,44 @@ appscale1.6.4
 base
 ```
 
-## Step 4: Download the AppScale tools
+## Step 4: Configure and start your virtual machine
 
-```
-cd ~/appscale
-git clone git://github.com/AppScale/appscale-tools.git
-```
+The `vagrant init` command above creates a `Vagrantfile` in the current directory (`~/appscale` in this example). Next, we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open `Vagrantfile` and uncomment the line `# config.vm.network :hostonly, "192.168.33.10"` to set your VM's network to 192.168.33.10.  Note that you will not be able to ssh into the VM from outside of this local physical machine but you will have a network out and to other VMs (if any) that are running on this machine.
 
-## Step 5: Configure and start your virtual machine
-
-The `vagrant init` command above creates a `Vagrantfile` in the current directory (`~/appscale` in this example). Next, we need to modify this file to give our VM an IP address that our host machine can access it on. Therefore, open `Vagrantfile` and change this line:
-
-```
- # config.vm.network :hostonly, "192.168.33.10"
-```
-
-to this:
-
-```
-  config.vm.network :hostonly, "192.168.33.10"
-```
-
-which will give your VM the IP address `192.168.33.10`. Next, start your AppScale virtual machine, log into it, and change the root password:
+Next, start your AppScale virtual machine, ssh into it, and change the root password:
 
 ```
 vagrant up
 vagrant ssh  # now you're in the VM as the 'vagrant' user
-sudo su  # now you're in the VM as 'root'
-passwd  # change your password and remember what you change it to
+sudo passwd  # change the 'root' password and remember it
+exit  # exit out of the VM and back to your local machine
 ```
 
-## Step 6: Tell the AppScale tools where your VM is
-
-Begin by writing a configuration file that has your VM's IP address in it, which we call `ips.yaml`. For this example, you could do the following:
-
+## Step 5: Install the AppScale Tools, put them in your path, and setup your 1-node cloud configuration
+On your host machine:
 ```
-cd ~/appscale/appscale-tools/bin
+mkdir -p ~/appscale
+cd ~/appscale
+git clone git://github.com/AppScale/appscale-tools.git
+export PATH=~/appscale/appscale-tools/bin:$PATH
+```
+Next, set up your AppScale deployment configuration to use this VM:
+```
 cat >ips.yaml << EOF
 ---
 :controller: 192.168.33.10
 EOF
 ```
-
-Next, you need to set up SSH keys and that kind of stuff between your host machine and your VM. To do that, just run:
-
+Next, set up SSH keys between your host machine and your VM. To do that, just run:
 ```
 ./appscale-add-keypair --ips ips.yaml
 ```
+This step will ask you for the root password on your VM which you set up earlier.
 
-SSH here will ask you for the root password on your VM, which you set up earlier, so once you give it that, your keys will be all sync'ed up!
-
-## Step 7: Deploy AppScale
+## Step 6: Deploy AppScale over the VM
 
 ```
-cd ~/appscale-tools/bin
-./appscale-run-instances --ips ips.yaml -v
+appscale-run-instances --ips ips.yaml -v
 ```
 
 And you should see output resembling the following:
