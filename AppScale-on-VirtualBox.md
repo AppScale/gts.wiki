@@ -27,21 +27,6 @@ $ sudo ./update_rubygems
 $ gem -v
 1.8.24
 ```
-### Downloading the base box
-Vagrant uses a base box to create VMs. Run the command below to download an Ubuntu 10.04 Lucid 64-bit box:
-
-```
-vagrant box add base http://files.vagrantup.com/lucid64.box
-```
-
-Verify that you have the correct box setup via:
-
-```
-to check:
-$ vagrant box list
-appscale1.6.4
-base
-```
 
 ## Step 3: Download the AppScale tools
 
@@ -53,14 +38,23 @@ cd appscale-tools
 ```
 
 ## Step 4: Download an AppScale virtual machine
-
-In a terminal window (`Applications -> Utilities -> Terminal` on a Mac), run the following to place an AppScale virtual machine at `~/appscale`:
+Vagrant uses a base box to create VMs. Run the commands below in an appscale directory to download an Ubuntu 10.04 Lucid 64-bit box and the AppScale virtual machine (VM).  We then initialize vagrant (`vagrant init`) to create the VM configuration in this directory.
 
 ```
 mkdir -p ~/appscale
 cd ~/appscale
+vagrant box add base http://files.vagrantup.com/lucid64.box
 vagrant box add appscale1.6.4 http://appscale.cs.ucsb.edu/appscale_files/appscale1.6.4.box
 vagrant init
+```
+
+Verify that you have the correct box setup via:
+
+```
+to check:
+$ vagrant box list
+appscale1.6.4
+base
 ```
 
 ## Step 5: Configure and start your virtual machine
@@ -143,7 +137,7 @@ The status of your AppScale instance is at the following URL: http://192.168.33.
 
 You can upload your Google App Engine applications via `appscale-upload-app`.  See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
 
-## Shutting Down AppScale and Terminating your Instance
+## Step 8: Shutting Down AppScale and Terminating your Instance
 
 Shut down your AppScale deployment with `appscale-terminate-instances`. See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
 
