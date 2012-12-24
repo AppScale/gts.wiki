@@ -77,7 +77,7 @@ scp -r MyExampleAppDir root@192.168.33.10:/root/myapps
 
 ## Step 6: Run the AppScale Tools from inside the instance and setup your 1-node cloud configuration.
 
-ssh into the VM (do not use vagrant ssh any more as we need to bring down eth0 so as not to confuse the AppScale Tools!). Once in, shutdown eth0 (you will stay logged in as direct ssh uses the 192 network which is eth1):
+ssh into the VM (<b>do not use `vagrant ssh`</b> any more as we need to bring down eth0 so as not to confuse the AppScale Tools!). ssh in as root directly and shutdown eth0 (you should stay logged in as direct ssh uses the 192 network which is eth1):
 ```
 ssh root@192.168.33.10 
 ifdown eth0
