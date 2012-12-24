@@ -20,9 +20,11 @@ EC2 Image
 -------------
 Make an EC2 image with AppScale on it. To do that, first start up a clean Ubuntu Lucid VM by running `ec2-run-instances -n 1 -k yourkeyname ami-c7b202ae`. Make sure your default security group has port 22 open for ssh, and then log into it when it boots up as the `ubuntu` user. Then build AppScale in the usual fashion, from your new branches (here, shatterednirvana has pushed branches named `1.6.3`):
 
+NOTE: There is now a script available for this build process found in appscale/build_script.sh
+
 ```
 apt-get install -y git-core  # installs git
-git clone git://github.com/shatterednirvana/appscale.git
+git clone git://github.com/AppScale/appscale.git
 cd appscale
 git fetch origin 1.6.3
 git checkout -b 1.6.3 origin/1.6.3
@@ -34,7 +36,7 @@ And then build the tools as usual:
 
 ```
 cd
-git clone git://github.com/shatterednirvana/appscale-tools.git
+git clone git://github.com/AppScale/appscale-tools.git
 cd appscale-tools
 git fetch origin 1.6.3
 git checkout -b 1.6.3 origin/1.6.3
