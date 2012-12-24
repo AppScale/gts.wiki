@@ -1,5 +1,5 @@
-Executive Summary: Configures and deploys services needed to run Google App Engine apps.
---------
+Executive Summary: Configures and deploys datastores needed for the Google App Engine datastore API.
+
 Why do we need it?
 --------
 Google App Engine applications generally need to persist some state. The AppDB component allows for different NoSQL technologies to plug into AppScale. 
