@@ -10,6 +10,8 @@ Download and install VirtualBox on you host machine using [[these instructions|h
 ```
 sudo gem install vagrant
 ```
+or go to http://vagrantup.com/ and download it for your distro.
+
 If you get an error of the form <i>ERROR:  Error installing vagrant</i>, verify that your version of the gems is correct (and fix if necessary via the following):
 
 ```
