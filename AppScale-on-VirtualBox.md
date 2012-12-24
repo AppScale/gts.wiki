@@ -27,6 +27,8 @@ $ gem -v
 1.8.24
 ```
 
+If you still have problems, go to the [[Vagrant web page|http://vagrantup.com/]] and follow the instructions from there for installing Vagrant.
+
 ## Step 3: Download an AppScale virtual machine
 Vagrant uses a base box to create VMs. Run the commands below in an appscale directory to download an Ubuntu 10.04 Lucid 64-bit box and the AppScale virtual machine (VM).  Note that this may take awhile depending on your network connectivity. Following this, we initialize vagrant to create the VM configuration in this directory.
 
