@@ -63,14 +63,14 @@ exit  # exit out of the VM and back to your local machine
 
 ## Step 5: Upload your GAE app to the running instance
 
-Ssh into the VM and execute the mkdir command to make the directory where you will store your apps (we call it DIRNAME in this example):
+Ssh into the VM and execute the mkdir command to make the directory where you will store your apps (we call it myapps in this example):
 ```
-ssh root@192.168.33.10 mkdir /root/DIRNAME 
+ssh root@192.168.33.10 mkdir /root/myapps 
 ```
 
-From your host machine, scp your GAE app to the instance and into the DIRNAME you created above:
+From your host machine, scp your GAE app to the instance and into the 'myapps' you created above:
 ```
-scp -r MyAppDir root@192.168.33.10:/root/DIRNAME
+scp -r MyExampleAppDir root@192.168.33.10:/root/myapps
 ```
 
 ## Step 6: Run the AppScale Tools from inside the instance and setup your 1-node cloud configuration.
@@ -80,11 +80,12 @@ ssh into the VM (do not use vagrant ssh any more as we need to bring down eth0 s
 ssh root@192.168.33.10 
 ifconfig eth0 down
 ```
+If your console freezes, open another terminal window and ssh back into the machine. 
 
 From inside the running VM, setup your AppScale cloud configuration and key:
 ```
 sudo -s
-cd /root/DIRNAME #use the DIRNAME you specified above
+cd /root/myapps 
 
 cat >ips.yaml << EOF
 ---
@@ -105,7 +106,7 @@ And you should see output resembling the following:
 ```
 About to start AppScale over a non-cloud environment.
 New secret key is ****************************C0nY
-Log in to your head node: ssh -i /Users/cgb/.appscale/appscale.key root@192.168.33.10
+Log in to your head node: ssh -i /root/.appscale/appscale.key root@192.168.33.10
 {"table"=>"cassandra", "replication"=>"1", "keypath"=>"appscale.key", "keyname"=>"appscale", "hostname"=>"192.168.33.10", "autoscale"=>"true", "ips"=>"", "group"=>"appscale", "appengine"=>"1"}
 Head node successfully created at 192.168.33.10. It is now starting up cassandra via the command line arguments given.
 Generating certificate and private key
@@ -128,13 +129,13 @@ Navigate on your host machine's browser to this address to see the status of the
 Next upload your app from inside of the running instance:
 
 ```
-cd /root/DIRNAME
-appscale-upload-app --file MyAppDir # replace MyAppDir with the directory name of your GAE app directory that you scp'd
+cd /root/myapps
+appscale-upload-app --file MyExampleAppDir # replace MyExampleAppDir with the directory name of your GAE app directory that you scp'd
 ```
 
 And you should see output resembling the following:
 ```
-$ cd /root/joesApps # we scp'd a directory called guestbook to 192.168.33.10:/root/joesApps from the host earlier
+$ cd /root/myapps # we scp'd a directory called guestbook to 192.168.33.10:/root/myapps from the host earlier
 
 appscale-upload-app --file guestbook
 
