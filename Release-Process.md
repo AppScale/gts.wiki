@@ -1,5 +1,7 @@
 Make a separate branch named after the release. Merge in org/testing.
 
+Update Version Numbers in the Code
+-------------
 Update the version number on each of these files:
 
 * VERSION
@@ -14,6 +16,8 @@ Do the same for the tools, changing these files:
 * README
 * lib/common_functions.rb (change `VER_NUM`)
 
+EC2 Image
+-------------
 Make an EC2 image with AppScale on it. To do that, first start up a clean Ubuntu Lucid VM by running `ec2-run-instances -n 1 -k yourkeyname ami-c7b202ae`. Make sure your default security group has port 22 open for ssh, and then log into it when it boots up as the `ubuntu` user. Then build AppScale in the usual fashion, from your new branches (here, shatterednirvana has pushed branches named `1.6.3`):
 
 ```
@@ -58,5 +62,18 @@ Image is ready:
 outer-haven:~ cgb$ ec2-describe-images -o self | grep ami-52912a3b
 IMAGE   ami-52912a3b    userid/appscale1.6.3      userid    available       private         x86_64  machine aki-6a0cf803                    ebs     paravirtual     xen
 ```
+Xen Image
+-------------
+TODO
 
-Create branches for appscale and appscale-tools with the new version number. Once master is finalized on both repositories for the given release, push a branch named the current version (i.e., 1.6.3).
+KVM Image
+-------------
+TODO
+
+VirtualBox Image
+-------------
+TODO
+
+Version Tags
+-------------
+Create tags for appscale and appscale-tools with the new version number.
