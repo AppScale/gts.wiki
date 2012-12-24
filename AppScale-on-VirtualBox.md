@@ -31,7 +31,6 @@ Vagrant uses a base box to create VMs. Run the commands below in an appscale dir
 ```
 mkdir -p ~/appscale
 cd ~/appscale
-vagrant box add base http://files.vagrantup.com/lucid64.box
 vagrant box add appscale1.6.4 http://appscale.cs.ucsb.edu/appscale_files/appscale1.6.4.box
 vagrant init
 ```
@@ -42,12 +41,13 @@ Verify that you have the correct box setup via:
 to check:
 $ vagrant box list
 appscale1.6.4
-base
 ```
 
 ## Step 4: Configure and start your virtual machine
 
 The `vagrant init` command above creates a `Vagrantfile` in the current directory (`~/appscale` in this example). Next, we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open `Vagrantfile` and uncomment the line `# config.vm.network :hostonly, "192.168.33.10"` to set your VM's network to 192.168.33.10.  Note that you will not be able to ssh into the VM from outside of this local physical machine but you will have a network out and to other VMs (if any) that are running on this machine.
+
+Also change the line `config.vm.box = "base"` to be `config.vm.box = "appscale1.6.4"` in Vagrantfile.
 
 Next, start your AppScale virtual machine, ssh into it, and change the root password:
 
@@ -82,7 +82,7 @@ This step will ask you for the root password on your VM which you set up earlier
 ## Step 6: Deploy AppScale over the VM
 
 ```
-appscale-run-instances --ips ips.yaml -v
+appscale-run-instances --ips ips.yaml --force -v
 ```
 
 And you should see output resembling the following:
