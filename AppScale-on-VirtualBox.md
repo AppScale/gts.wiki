@@ -54,32 +54,45 @@ Next, start your AppScale virtual machine, ssh into it, and change the root pass
 ```
 vagrant up
 vagrant ssh  # now you're in the VM as the 'vagrant' user
-sudo -s passwd # change the 'root' password and remember it
+sudo -s # change to the root user
+passwd # change the 'root' password and remember it
 exit  # exit out of the VM and back to your local machine
 ```
 
-## Step 5: Install the AppScale Tools, put them in your path, and setup your 1-node cloud configuration
-On your host machine:
+## Step 5: Upload your GAE app to the running instance
+
+Ssh into the VM and execute the mkdir command to make the directory where you will store your apps (we call it DIRNAME in this example):
 ```
-mkdir -p ~/appscale
-cd ~/appscale
-git clone git://github.com/AppScale/appscale-tools.git
-export PATH=~/appscale/appscale-tools/bin:$PATH
+ssh root@192.168.33.10 mkdir /root/DIRNAME 
 ```
-Next, set up your AppScale deployment configuration to use this VM:
+
+From your host machine, scp your GAE app to the instance and into the DIRNAME you created above:
 ```
+scp -r MyAppDir root@192.168.33.10:/root/DIRNAME
+```
+
+## Step 6: Run the AppScale Tools from inside the instance and setup your 1-node cloud configuration.
+
+ssh into the VM (do not use vagrant ssh any more as we need to bring down eth0 so as not to confuse the AppScale Tools!). Once in, shutdown eth0 (you will stay logged in as direct ssh uses the 192 network which is eth1):
+```
+ssh root@192.168.33.10 
+ifconfig eth0 down
+```
+
+From inside the running VM, setup your AppScale cloud configuration and key:
+```
+sudo -s
+cd /root/DIRNAME #use the DIRNAME you specified above
+
 cat >ips.yaml << EOF
 ---
 :controller: 192.168.33.10
 EOF
-```
-Next, set up SSH keys between your host machine and your VM. To do that, just run:
-```
-./appscale-add-keypair --ips ips.yaml
-```
-This step will ask you for the root password on your VM which you set up earlier.
 
-## Step 6: Deploy AppScale over the VM
+appscale-add-keypair --ips ips.yaml
+```
+
+## Step 7: Deploy AppScale over the VM
 
 ```
 appscale-run-instances --ips ips.yaml --force -v
@@ -101,9 +114,7 @@ Please wait for AppScale to prepare your machines for use.
 AppController just started
 Starting up Load Balancer
 Run instances: UserAppServer is at 192.168.33.10
-
-Your user account has been created successfully.
-
+...
 Your user account has been created successfully.
 Your XMPP username is a@192.168.33.10
 Please wait for AppScale to finish starting up.
@@ -111,26 +122,44 @@ No app uploaded. Use appscale-upload-app to upload an app later.
 The status of your AppScale instance is at the following URL: http://192.168.33.10/status
 ```
 
-Once AppScale has started, you can upload your Google App Engine applications via `~/appscale/appscale-tools/appscale-upload-app`.  See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
+Navigate on your host machine's browser to this address to see the status of the cloud.
+Next upload your app from inside of the running instance:
+
+```
+cd /root/DIRNAME
+appscale-upload-app --file MyAppDir # replace MyAppDir with the directory name of your GAE app directory that you scp'd
+```
+
+And you should see output resembling the following:
+```
+$ cd /root/joesApps # we scp'd a directory called guestbook to 192.168.33.10:/root/joesApps from the host earlier
+
+appscale-upload-app --file guestbook
+
+This AppScale instance is linked to an e-mail address giving it administrator privileges.
+...
+Done starting up AppScale, now in heartbeat mode
+
+Uploading guestbook...
+We have reserved the name guestbook for your application.
+Creating remote directory to copy app into
+Copying over app
+Updating AppController
+Please wait for your app to start up.
+
+Your app can be reached at the following URL: http://192.168.33.10/apps/guestbook
+```
+
+Navigate on your host machine's browser to this address to interact with your app.
 
 ## Step 8: Shutting Down AppScale and Terminating your Instance
 
-Shut down your AppScale deployment with `~/appscale/appscale-tools/appscale-terminate-instances`. See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
+Shut down your apps and AppScale deployment with `appscale-terminate-instances` from within the running VM. See the [[AppScale Tools wiki|http://code.google.com/p/appscale/wiki/AppScale_Tools_Usage]] for detailed usage instructions.
 
-To shut down your VM use `vagrant halt` to halt the VM (keeps the vagrant environment) or `vagrant destroy` to terminate the VM and clean up the environment.  In either case use `vagrant up` to restart your VM.
+To shut down your VM use `halt` from inside the VM or from your host machine: `vagrant halt` to halt the VM (keeps the vagrant environment) or `vagrant destroy` to terminate the VM and clean up the environment.  In either case use `vagrant up` to restart your VM.
 
-## Advanced Usage
+Once you restart your VM, proceed to step 5 above.
 
-If you want to start more than one VM on your laptop and deploy AppScale over them, you can do so using [[these instructions|http://vagrantup.com/v1/docs/multivm.html]]. Make sure that you give each VM a different hostonly IP address.  Then add a line for each of your additional VM IP addresses under a `:servers` line in your ~/appscale-tools/bin/ips.yaml file in the instructions above.  For example, if you have four VMs (with IP addresses 192.168.33.10-13), your ips.yaml file would contain:
-
-```
---- 
-:controller: 192.168.33.10
-:servers: 
-- 192.168.33.11
-- 192.168.33.12
-- 192.168.33.13
-```
 
 ## Getting Help
 If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group.
