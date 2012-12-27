@@ -51,7 +51,7 @@ Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/12)
 * Investigate XG transaction support in AppScale
 * Cookies do not get created in VirtualBox deployments
 * Cookies do not get deleted in Eucalyptus deployments
-* [[AppController does not revive properly|]] [[(pull request open)|https://github.com/AppScale/appscale/pull/215]]
+* [[AppController does not revive properly|https://github.com/AppScale/appscale/issues/33]] [[(pull request open)|https://github.com/AppScale/appscale/pull/215]]
 
 Release Status:
 * In development phase
