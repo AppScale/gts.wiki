@@ -47,10 +47,10 @@ Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/12)
 * RESTful test app for Python and Java - [[created at appscale/hawkeye|https://github.com/AppScale/hawkeye]]
 * Update admin and status pages with new UI
 * Fix bulk loader to work if batch size < total number of entities
-* Java TaskQueue retry
+* Java Task Queue retry
 * Investigate XG transaction support in AppScale
-* Cookies do not get created in VirtualBox deployments
-* Cookies do not get deleted in Eucalyptus deployments
+* [[Cookies do not get created in VirtualBox deployments|https://github.com/AppScale/appscale/issues/220]] [[(pull request open)|https://github.com/AppScale/appscale/pull/221]]
+* [[Cookies do not get deleted in Eucalyptus deployments|https://github.com/AppScale/appscale/issues/79]] | [[(pull request open)|https://github.com/AppScale/appscale/pull/223]]
 * [[AppController does not revive properly|https://github.com/AppScale/appscale/issues/33]] [[(pull request open)|https://github.com/AppScale/appscale/pull/215]]
 
 Release Status:
