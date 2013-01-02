@@ -39,18 +39,18 @@ People:
 
 Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/12)
 * [[Support Python 2.7 Google App Engine apps|https://github.com/AppScale/appscale/pull/200]] (merged into appscale/testing)
-* Fix ACID transaction support
-* Fix AppScale to enable AppInventor to run
-* Enable dynamically adding single role nodes to AppScale
-* Gather logs automatically if tools fail
+* Fix ACID transaction support - in progress
+* Fix AppScale to enable AppInventor to run - in progress
+* [[Enable dynamically adding single role nodes to AppScale|https://github.com/AppScale/appscale/issues/61]] [[(pull request open)|https://github.com/AppScale/appscale/pull/163]]
+* Gather logs automatically if tools fail - in progress
 * SSL support for Google App Engine apps
 * RESTful test app for Python and Java - [[created at appscale/hawkeye|https://github.com/AppScale/hawkeye]]
 * Update admin and status pages with new UI
 * Fix bulk loader to work if batch size < total number of entities
-* Java Task Queue retry
+* Java Task Queue retry - in progress
 * Investigate XG transaction support in AppScale
 * [[Cookies do not get created in VirtualBox deployments|https://github.com/AppScale/appscale/issues/220]] [[(pull request open)|https://github.com/AppScale/appscale/pull/221]]
-* [[Cookies do not get deleted in Eucalyptus deployments|https://github.com/AppScale/appscale/issues/79]] | [[(pull request open)|https://github.com/AppScale/appscale/pull/223]]
+* [[Cookies do not get deleted in Eucalyptus deployments|https://github.com/AppScale/appscale/issues/79]] [[(pull request open)|https://github.com/AppScale/appscale/pull/223]]
 * [[AppController does not revive properly|https://github.com/AppScale/appscale/issues/33]] [[(pull request open)|https://github.com/AppScale/appscale/pull/215]]
 
 Release Status:
