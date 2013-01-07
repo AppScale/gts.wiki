@@ -39,11 +39,11 @@ People:
 
 Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/12)
 * [[Support Python 2.7 Google App Engine apps|https://github.com/AppScale/appscale/pull/200]] (merged into appscale/testing)
-* Fix ACID transaction support - in progress
-* Fix AppScale to enable AppInventor to run - in progress
+* [[Fix ACID transaction support|https://github.com/AppScale/appscale/pull/234]] (merged into appscale/testing)
+* Fix AppScale to enable AppInventor to run (merged into appscale/testing)
 * [[Enable dynamically adding single role nodes to AppScale|https://github.com/AppScale/appscale/issues/61]] [[(pull request open)|https://github.com/AppScale/appscale/pull/163]]
-* Gather logs automatically if tools fail - in progress
-* SSL support for Google App Engine apps
+* Gather logs automatically if tools fail [[(pull request open)|https://github.com/AppScale/appscale-tools/pull/68]]
+* [[SSL support for Google App Engine apps|https://github.com/AppScale/appscale/pull/229]] (merged into appscale/testing)
 * RESTful test app for Python and Java - [[created at appscale/hawkeye|https://github.com/AppScale/hawkeye]]
 * Update admin and status pages with new UI
 * Fix bulk loader to work if batch size < total number of entities
