@@ -41,17 +41,17 @@ Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/12)
 * [[Support Python 2.7 Google App Engine apps|https://github.com/AppScale/appscale/pull/200]] (merged into appscale/testing)
 * [[Fix ACID transaction support|https://github.com/AppScale/appscale/pull/234]] (merged into appscale/testing)
 * Fix AppScale to enable AppInventor to run (merged into appscale/testing)
-* [[Enable dynamically adding single role nodes to AppScale|https://github.com/AppScale/appscale/issues/61]] [[(pull request open)|https://github.com/AppScale/appscale/pull/163]]
-* Gather logs automatically if tools fail [[(pull request open)|https://github.com/AppScale/appscale-tools/pull/68]](merged into appscale/testing)
+* [[Enable dynamically adding single role nodes to AppScale|https://github.com/AppScale/appscale/issues/61]] [[(pull request closed)|https://github.com/AppScale/appscale/pull/163]]
+* Gather logs automatically if tools fail [[(pull request closed)|https://github.com/AppScale/appscale-tools/pull/68]](merged into appscale/testing)
 * [[SSL support for Google App Engine apps|https://github.com/AppScale/appscale/pull/229]] (merged into appscale/testing)
 * RESTful test app for Python and Java - [[created at appscale/hawkeye|https://github.com/AppScale/hawkeye]]
 * Update admin and status pages with new UI (pushed to next sprint)
 * Fix bulk loader to work if batch size < total number of entities (merged into appscale/testing)
 * Java Task Queue retry (merged into appscale/testing)
 * Investigate XG transaction support in AppScale (done)
-* [[Cookies do not get created in VirtualBox deployments|https://github.com/AppScale/appscale/issues/220]] [[https://github.com/AppScale/appscale/pull/221]](merged into appscale/testing)
-* [[Cookies do not get deleted in Eucalyptus deployments|https://github.com/AppScale/appscale/issues/79]] [[|https://github.com/AppScale/appscale/pull/223]](merged into appscale/testing)
-* [[AppController does not revive properly|https://github.com/AppScale/appscale/issues/33]] [[https://github.com/AppScale/appscale/pull/215]](merged into appscale/testing)
+* [[Cookies do not get created in VirtualBox deployments|https://github.com/AppScale/appscale/issues/220]] [[(pull request closed)|https://github.com/AppScale/appscale/pull/221]](merged into appscale/testing)
+* [[Cookies do not get deleted in Eucalyptus deployments|https://github.com/AppScale/appscale/issues/79]] [[(pull request closed)|https://github.com/AppScale/appscale/pull/223]](merged into appscale/testing)
+* [[AppController does not revive properly|https://github.com/AppScale/appscale/issues/33]] [[(pull request closed)|https://github.com/AppScale/appscale/pull/215]](merged into appscale/testing)
 
 Release Status:
 * In QA
