@@ -1,8 +1,40 @@
 AppScale is designed to make it easy to run over different databases. It does so by abstracting away the database itself through two interfaces: one that defines how the database should be started, and one that defines how to save and retrieve data. This document details how these interfaces are defined and how to extend AppScale to support a new database via an example (which we will call `mydb`).
 
-*Tip: In addition to these directions, check out how we implement support for HBase (appscale/AppDB/hbase), Hypertable (appscale/AppDB/hypertable), and Cassandra (appscale/AppDB/cassandra) for best practices when adding support for your database. *
+* Tip: In addition to these directions, check out how we implement support for HBase (appscale/AppDB/hbase), Hypertable (appscale/AppDB/hypertable), and Cassandra (appscale/AppDB/cassandra) for best practices when adding support for your database. *
 
-## Step 1: Tell AppScale How to Configure, Start, and Stop Your Database
+## Step 1: Change the Build Script to Install Your Database
+
+When we build an AppScale virtual machine from source, we need to automatically build your new database as well. Open up `appscale/debian/appscale_install_functions.sh` and add a function named `installmydb`, which should define how to install your database. Next, open `appscale/debian/appscale_build.sh` and change this line:
+
+```
+supported_dbs=(hbase hypertable mysql cassandra)
+```
+
+to be:
+
+```
+supported_dbs=(hbase hypertable mysql cassandra mydb)
+```
+
+to tell the build script that your database is officially supported. Continue by opening `appscale/debian/appscale_install.sh` and after the `core)` section, add in your database:
+
+```
+  core)
+   ... lots of stuff ...
+   ;;
+  mydb)
+    installmydb
+    ;;
+  ... lots of stuff ...
+  all)
+  ... lots of stuff ...
+    installmydb
+    installcassandra # and the other DBs
+```
+
+Of course, be sure to actually test that this works! Build a clean Ubuntu Lucid VM, run `bash appscale_build.sh` and make sure your database is installed.
+
+## Step 2: Tell AppScale How to Configure, Start, and Stop Your Database
 
 Begin by creating a directory in AppDB named after your database:
 
@@ -29,7 +61,7 @@ Next, create a file in that directory named `mydb_helper.rb`. This Ruby file nee
 
 `stop_db_slave()`
 
-## Step 2: Tell AppScale How to Read and Write to Your Database
+## Step 3: Tell AppScale How to Read and Write to Your Database
 
 Begin by creating an empty `__init__.py` file in your app's interface directory:
 
@@ -52,7 +84,7 @@ Next, create a file named `mydb_interface.py` and create a class called MyDBBoo 
 
 `create_table(self,table_name, column_names)`
 
-## Step 3: Tell the AppScale Tools About Your Database
+## Step 4: Tell the AppScale Tools About Your Database
 
 To prevent users from running with a misspelled database name, the AppScale Tools only let users run databases that match a whitelist. Open up `appscale-tools/lib/common_functions.rb` and change this line:
 
@@ -66,7 +98,7 @@ to include your database:
 VALID_TABLE_TYPES = ["hbase", "hypertable", "mysql", "cassandra", "mydb"]
 ```
 
-You then will be good to go when you execute `appscale-run-instances` or `appscale up` with your new database name specified!
+You then will be good to go when you execute `appscale-run-instances` or `appscale up` with your new database name specified! Make sure that you can run AppScale with your database on one node and four nodes, in a cluster deployment and in a cloud deployment. Try the guestbook app for an easy app that does puts and queries, and the hawkeye-python app for a more sophisticated app that does puts, gets, queries, and deletes.
 
 ## Step 5: Send Us a Pull Request!
 
