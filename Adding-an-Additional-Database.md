@@ -69,7 +69,7 @@ Begin by creating an empty `__init__.py` file in your app's interface directory:
 touch appscale/AppDB/mydb/__init__.py
 ```
 
-Next, create a file named `mydb_interface.py` and create a class called MyDBBoo that subclasses `AppDBInterface`. Be sure to import that interface from [[dbinterface_batch|https://github.com/AppScale/appscale/blob/testing/AppDB/dbinterface_batch.py]] and not the older, slower dbinterface. Next, implement the following methods for your database:
+Next, create a file named `mydb_interface.py` and create a class called `MyDBInterface` that subclasses `AppDBInterface`. Be sure to import that interface from [[dbinterface_batch|https://github.com/AppScale/appscale/blob/testing/AppDB/dbinterface_batch.py]] and not the older, slower dbinterface. Next, implement the following methods for your database:
 
 
 `batch_get_entity(self, table_name, row_key, column_names)`
