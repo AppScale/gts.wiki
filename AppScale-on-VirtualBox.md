@@ -16,8 +16,10 @@ If you get an error of the form <i>ERROR:  Error installing vagrant</i>, verify 
 $ gem -v
 1.3.5
 vagrant requires rubygems version >= 1.3.6
+```
 
 to fix:
+```
 $ sudo gem install rubygems-update
 $ cd /var/lib/gems/1.8/bin/
 $ sudo ./update_rubygems 
