@@ -34,11 +34,11 @@ Next, start your AppScale virtual machine, ssh into it, and change the root pass
 vagrant up
 vagrant ssh  # now you're in the VM as the 'vagrant' user
 sudo -s # change to the root user
-passwd # change the 'root' password and remember it
+passwd # change the root password
 exit  # exit out of the VM and back to your local machine
 ```
 
-## Step 7: Deploy AppScale over the VM
+## Step 5: Deploy AppScale over the VM
 
 ```
 appscale up
@@ -68,8 +68,7 @@ No app uploaded. Use appscale-upload-app to upload an app later.
 The status of your AppScale instance is at the following URL: http://192.168.33.10/status
 ```
 
-Navigate on your host machine's browser to this address to see the status of the cloud.
-Next upload your app from inside of the running instance:
+If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Next, you can deploy Google App Engine applications by running:
 
 ```
 appscale deploy ~/path-to-your-app
@@ -93,7 +92,7 @@ Your app can be reached at the following URL: http://192.168.33.10/apps/guestboo
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 8: Shutting Down AppScale and Terminating your Instance
+## Step 6: Shutting Down AppScale and Terminating your Instance
 
 Shut down your apps and AppScale deployment by running:
 
