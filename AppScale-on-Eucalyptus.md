@@ -6,42 +6,29 @@ AppScale can deploy on Eucalyptus to provide you with a quick, simple way to run
 
 ## Step 2: Upload an AppScale image to Eucalyptus
 
-#summary An introduction on how to upload images into Eucalyptus
-
-= Introduction =
-
-This document describes how to upload images into Eucalyptus. This guide assumes you already have a fully functional, properly working Eucalyptus cloud deployed and only covers image management and not any other facets of Eucalyptus.
-
-= Obtaining the Software =
-
-* If you are unable to download the image for some reason, you can also build it from scratch with [http://code.google.com/p/appscale/wiki/ImageCreation these directions]. Note that it is a Xen image you will need to build for Eucalyptus, even if internally you have configured Eucalyptus to use KVM to manage images. *
-
-Download !AppScale 1.4 via [http://www.bittorrent.com BitTorrent] from the provided .torrent file (see the Downloads page). It should contain the following:
-  * `appscale1.4/root.img`: The !AppScale disk image.
-  * `appscale1.4/vmlinuz-2.6.27-7-server`: The kernel image for Linux 2.6.27-7
-  * `appscale1.4/initrd.img-2.6.27-7-server`: The ramdisk image for Linux 2.6.27-7
+Download AppScale 1.6.6. It should contain the following:
+  * `appscale1.6.6/root.img`: The AppScale disk image.
+  * `appscale1.6.6/vmlinuz-2.6.27-7-server`: The kernel image for Linux 2.6.27-7
+  * `appscale1.6.6/initrd.img-2.6.27-7-server`: The ramdisk image for Linux 2.6.27-7
 
 Since you will only need to upload the image to Eucalyptus a single time (and won't need it afterwards), we place it in ~/Desktop for now:
 
-{{{
-mv appscale1.4 ~/
-}}}
+```
+mv appscale1.6.6 ~/
+```
 
 
 = Uploading the Image into Eucalyptus =
 
-Adding the !AppScale image into Eucalyptus is no different than adding any other image, so our directions for doing so will closely mirror those on the Eucalyptus [http://open.eucalyptus.com/wiki/Documentation page]. Begin by sourcing the `eucarc` file that came with your Eucalyptus admin credentials (if you don't have them, fetch them from `https://<your.cloud.server>:8443/`.
-{{{
+Adding the AppScale image into Eucalyptus is no different than adding any other image, so our directions for doing so will closely mirror those on the Eucalyptus [http://open.eucalyptus.com/wiki/Documentation page]. Begin by sourcing the `eucarc` file that came with your Eucalyptus admin credentials (if you don't have them, fetch them from `https://<your.cloud.server>:8443/`.
+
+```
 sudo -s //if you are not root already
 source /root/.euca/eucarc
 cd ~/Desktop
-}}}
+```
 
-Note that you should perform the process that follows only once.  
-If for some reason you
-need to repeat it, make sure and remove all images from Eucalyptus, and use NEW
-bucket names for each of the kernel, initrd, and disk image below. Instructions on removing images from 
-Eucalyptus can be found [[here|http://open.eucalyptus.com/wiki/EucalyptusImageManagement_v1.5]].
+Note that you should perform the process that follows only once. If for some reason you need to repeat it, make sure and remove all images from Eucalyptus, and use NEW bucket names for each of the kernel, initrd, and disk image below. Instructions on removing images from Eucalyptus can be found [[here|http://open.eucalyptus.com/wiki/EucalyptusImageManagement_v1.5]].
 
 Also, Eucalyptus will unload the image you give it to /tmp by default. Therefore, if you have /tmp on a separate partition and it is smaller than the size of your !AppScale image (here, about 10GB), it will fill up /tmp and cause Eucalyptus not to function correctly. To get around this, you can use the -d flag when you run bundle-image and specify a different directory that has enough free space to contain the image.
 
