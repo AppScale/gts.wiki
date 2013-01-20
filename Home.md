@@ -26,10 +26,13 @@ Other:
 * [[How to Contribute|Contribute!]]
 * [[Feature Wish List|Wish-List]]
 * [[Troubleshooting]]
-* [[IRC Meeting Notes]]
 
 People:
 * [[Chris Bunch]]
 * [[Navraj Chohan]]
 * [[Hannah Anderson]]
 * [[Hiranya Jayathilaka]]
+
+Check us out on:
+* [[YouTube|http://www.youtube.com/user/AppScaleSystems]]
+* [[IRC|IRC-Meeting-Notes]]
