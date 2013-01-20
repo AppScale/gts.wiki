@@ -2,6 +2,8 @@ Welcome to the AppScale wiki! Check out [[info on upcoming and past releases|Cha
 
 Running AppScale on:
 * [[VirtualBox|AppScale-on-VirtualBox]]
+* [[Amazon EC2|AppScale-on-Amazon-EC2]]
+* [[Eucalyptus|AppScale-on-Eucalyptus]]
 
 Building AppScale virtual machine images:
 * [[Building a Ubuntu Lucid Image]]
