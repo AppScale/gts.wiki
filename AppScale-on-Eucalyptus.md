@@ -14,7 +14,7 @@ Download AppScale 1.6.6. It should contain the following:
 Since you will only need to upload the image to Eucalyptus a single time (and won't need it afterwards), we place it in ~/Desktop for now:
 
 ```
-mv appscale1.6.6 ~/
+mv appscale1.6.6 ~/Desktop/
 ```
 
 Adding the AppScale image into Eucalyptus is no different than adding any other image, so our directions for doing so will closely mirror those on the Eucalyptus [http://open.eucalyptus.com/wiki/Documentation page]. Begin by sourcing the `eucarc` file that came with your Eucalyptus admin credentials (if you don't have them, fetch them from `https://<your.cloud.server>:8443/`.
