@@ -17,9 +17,6 @@ Since you will only need to upload the image to Eucalyptus a single time (and wo
 mv appscale1.6.6 ~/
 ```
 
-
-= Uploading the Image into Eucalyptus =
-
 Adding the AppScale image into Eucalyptus is no different than adding any other image, so our directions for doing so will closely mirror those on the Eucalyptus [http://open.eucalyptus.com/wiki/Documentation page]. Begin by sourcing the `eucarc` file that came with your Eucalyptus admin credentials (if you don't have them, fetch them from `https://<your.cloud.server>:8443/`.
 
 ```
