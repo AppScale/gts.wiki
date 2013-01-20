@@ -129,7 +129,7 @@ more output goes here
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 6: Shutting Down AppScale and Terminating your Instance
+## Step 4: Shutting Down AppScale and Terminating your Instance
 
 Shut down your apps and AppScale deployment by running:
 
