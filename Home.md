@@ -1,13 +1,15 @@
-Welcome to the AppScale wiki! We're in a bit of a transition period from our older docs on [Google Code](http://code.google.com/p/appscale/w/list), but here's a list of what we've got hosted here:
-
-[[How to Contribute|Contribute!]]
-
-[[Building a Ubuntu Lucid Image]]
-
-[[Installing AppScale from source on GitHub]]
+Welcome to the AppScale wiki!
 
 Running AppScale on:
 * [[VirtualBox|AppScale-on-VirtualBox]]
+
+Building AppScale virtual machine images:
+* [[Building a Ubuntu Lucid Image]]
+* [[Installing AppScale from source on GitHub]]
+
+Customizing and Configuring AppScale:
+* [[Manual Service Placement|Advanced-Deployment]]
+* [[Extending AppScale to Run Arbitrary Code]]
 
 Learn about AppScale core components:
 * [[AppController]]
@@ -16,14 +18,12 @@ Learn about AppScale core components:
 * [[UserAppServer]]
 * [[ProtocolBufferServer]]
 * [[AppDB]]
+* [[How AppScale implements the Google App Engine APIs]]
 
-[[How AppScale implements the Google App Engine APIs]]
-
-[[Extending AppScale to Run Arbitrary Code]]
-
-[[Feature Wish List|Wish-List]]
-
-[[Troubleshooting]]
+Other:
+* [[How to Contribute|Contribute!]]
+* [[Feature Wish List|Wish-List]]
+* [[Troubleshooting]]
 
 People:
 * [[Chris Bunch]]
