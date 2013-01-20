@@ -61,7 +61,7 @@ root@ruby:~# euca-register AS-initrd-x86_64.kern-bucket/initrd.img-2.6.27-7-serv
 IMAGE   eri-16D118E2
 ```
 
-If you forget your eki-XXXX and eri-XXXX values, use `euca-describe-images` to obtain them.
+If you forget your `eki` and `eri` values, use `euca-describe-images` to obtain them.
 
 Finally, upload the disk image into Eucalyptus and note the disk image id you get back. This step takes significantly longer than the previous steps since the size of the disk image is substantially larger than the kernel and ramdisk images.
 Use this command to do so:
