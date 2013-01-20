@@ -1,5 +1,3 @@
-Note that this page is not deprecated -- we have marked it deprecated to avoid listing it (to clean up) the main AppScale wiki page.
-
 ### Table of Contents
 
 -   [Introduction](#Introduction)
