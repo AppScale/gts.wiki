@@ -19,8 +19,7 @@ In order to host your applications, AppScale employs the following components:
 
 The default deployment employs an `ips.yaml' that resembles the following:
 
-```
---- 
+```--- 
 :controller: 192.168.1.2
 :servers: 
 - 192.168.1.3
