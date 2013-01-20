@@ -68,7 +68,6 @@ Use this command to do so:
 
 ```
 euca-bundle-image -i appscale1.6.6/root.img --kernel eki-C98517F6 --ramdisk eri-16D118E2
-
 euca-upload-bundle -b AS.img-bucket -m /tmp/root.img.manifest.xml
 euca-register AS.img-bucket/root.img.manifest.xml
 ```
