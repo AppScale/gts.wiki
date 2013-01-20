@@ -1,10 +1,10 @@
 # Deploying AppScale on VirtualBox
 
-AppScale can deploy on VirtualBox to provide you with a quick, simple way to run AppScale on your laptop or deskside.  We refer to this machine as the host machine.  We refer to the virtual machines that run on the host machine as VMs. We step through the process of installing the necessary software, instantiating a single VM, and deploying AppScale using a 1-node virtualized deployment configuration using that VM.
+AppScale can deploy on VirtualBox to provide you with a quick, simple way to run AppScale on your laptop or deskside.  We refer to this machine as the host machine.  We refer to the virtual machines that run on the host machine as VMs. We step through the process of installing the necessary software, instantiating a single VM, and deploying AppScale using a one node virtualized deployment configuration using that VM.
 
-## Step 1: Install VirtualBox
+## Step 1: Install VirtualBox and
 
-Download and install VirtualBox on you host machine using [[these instructions|http://www.virtualbox.org/wiki/Downloads]].
+Download and install VirtualBox on your host machine using [[these instructions|http://www.virtualbox.org/wiki/Downloads]].
 
 ## Step 2: Install Vagrant
 ```
