@@ -26,9 +26,13 @@ vagrant init
 
 ## Step 4: Configure and start your virtual machine
 
-The `vagrant init` command above creates a `Vagrantfile` in the current directory. Next, we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open `Vagrantfile` and uncomment the line `# config.vm.network :hostonly, "192.168.33.10"` to set your VM's network to 192.168.33.10.  Note that you will not be able to ssh into the VM from outside of this local physical machine but you will have a network out and to other VMs (if any) that are running.
+The `vagrant init` command above creates a `Vagrantfile` in the current directory. Next, we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open `Vagrantfile` and uncomment the line 
 
-Next, start your AppScale virtual machine, ssh into it, and change the root password:
+```
+# config.vm.network :hostonly, "192.168.33.10"
+```
+
+which will set your VM's network to 192.168.33.10. Next, start your AppScale virtual machine, ssh into it, and change the root password:
 
 ```
 vagrant up
@@ -39,6 +43,24 @@ exit  # exit out of the VM and back to your local machine
 ```
 
 ## Step 5: Deploy AppScale over the VM
+
+Make sure you have the AppScale tools installed on your local machine. If you don't (or don't want to), the tools are installed on all AppScale virtual machines in `/root/appscale-tools`. Begin by creating an AppScale configuration file:
+
+```
+appscale init cluster
+```
+
+You only need to create this configuration file a single time. Modify this file so that only a single virtual machine is used:
+
+```
+ips_layout:
+  master : 192.168.33.10
+  appengine: 192.168.33.10
+  database: 192.168.33.10
+  zookeeper: 192.168.33.10
+```
+
+Next, start AppScale by running:
 
 ```
 appscale up
