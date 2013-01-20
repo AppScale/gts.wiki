@@ -2,7 +2,7 @@
 
 AppScale can deploy on Eucalyptus to provide you with a quick, simple way to run AppScale on a private cloud. Follow the directions below to deploy AppScale on a single node in Eucalyptus.
 
-## Step 1: Install the AppScale tools
+## Step 1: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
 
 ## Step 2: Upload an AppScale image to Eucalyptus
 
