@@ -19,7 +19,7 @@ In order to host your applications, AppScale employs the following components:
 
 The default deployment employs an `ips.yaml' that resembles the following:
 
-```--- 
+```
 :controller: 192.168.1.2
 :servers: 
 - 192.168.1.3
@@ -51,7 +51,6 @@ Also, as no machine has been specified as the `login` node, the `master` node au
 Let's look at another example:
 
 ```
---- 
 :master: 192.168.1.2
 :appengine: 
 - 192.168.1.3
@@ -70,7 +69,6 @@ In this example, one node (192.168.1.5) routes users to their App Engine applica
 But how do you use this placement support in Eucalyptus and Amazon EC2? It's simple - just replace each of the IPs in your `ips.yaml` with `node-X` (where `X` is an integer). Here's an example using the standard deployment:
 
 ```
---- 
 :controller: node-1
 :servers: 
 - node-2
@@ -92,7 +90,6 @@ And here's the second example again, but modified for use on cloud infrastructur
 And for completeness, here's the third example once more:
 
 ```
---- 
 :master: node-1
 :appengine: 
 - node-2
@@ -126,7 +123,6 @@ Here, performance is likely to be better under lower load due to having only one
 Let's look at another familiar example, the default deployment:
 
 ```
---- 
 :controller: node-1
 :servers: 
 - node-2
