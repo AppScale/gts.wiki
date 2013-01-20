@@ -2,9 +2,7 @@
 
 AppScale can deploy on Eucalyptus to provide you with a quick, simple way to run AppScale on a private cloud. Follow the directions below to deploy AppScale on a single node in Eucalyptus.
 
-## Step 1: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
-
-## Step 2: Upload an AppScale image to Eucalyptus
+## Step 1: Upload an AppScale image to Eucalyptus
 
 Download AppScale 1.6.6. It should contain the following:
   * `appscale1.6.6/root.img`: The AppScale disk image.
@@ -80,6 +78,10 @@ IMAGE   emi-CEDD1083
 ```
 
 Note that if you have any problems with this section, you should make sure to check the Eucalyptus site to ensure your Euca setup was done properly. After completing these steps, you should now have your image in Eucalyptus and the AppScale machine image (`emi-CEDD1083` above).
+
+## Step 2: Install the AppScale Tools
+
+You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `euca-run-instances emi-CEDD1083` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in Eucalyptus, don't forget to power it off when you're done using it!
 
 ## Step 3: Configure and start AppScale
 
