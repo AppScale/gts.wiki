@@ -20,7 +20,4 @@ cd appscale-tools/debian
 bash appscale_build.sh
 ```
 
-If you want to use this image for a Xen or KVM-style deployment, just reboot your virtual machine and you're good to go! If you want to use this image for Eucalyptus or Amazon EC2, upload/bundle/register your image in the standard fashion and use that machine image when you call `appscale-run-instances`.
-
-
-Then reboot your virtual machine and you're good to go!
+If you want to use this image for a Xen or KVM-style deployment, just reboot your virtual machine and you're good to go. If you want to use this image for Eucalyptus or Amazon EC2 please see either the [[Eucalptus page|AppScale-on-Eucalyptus]] or [[EC2 page|AppScale-on-Amazon-EC2]] for further instructions. 
