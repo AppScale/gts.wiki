@@ -5,7 +5,7 @@ Running AppScale on:
 * [[Amazon EC2|AppScale-on-Amazon-EC2]]
 * [[Eucalyptus|AppScale-on-Eucalyptus]]
 
-Building AppScale virtual machine images:
+Building AppScale Xen/KVM virtual machine images:
 * [[Building a Ubuntu Lucid Image]]
 * [[Installing AppScale from source on GitHub]]
 
