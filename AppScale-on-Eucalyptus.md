@@ -125,16 +125,6 @@ PERMISSION	appscalegroup	ALLOWS	tcp	1	65535	FROM	CIDR	0.0.0.0/0
 GROUP	appscalegroup
 PERMISSION	appscalegroup	ALLOWS	icmp	-1	-1	FROM	CIDR	0.0.0.0/0
 Ports set for security group appscalegroup
-RESERVATION	r-76134382	987481471386
-INSTANCE	i-B5CC4426	emi-70413AA0	10.40.13.35	10.40.13.35	terminated	appscalekey11	0		m1.xlarge	2013-01-19T01:23:38.876Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-RESERVATION	r-B3653C64	987481471386
-INSTANCE	i-143241E2	emi-70413AA0	10.40.13.63	10.40.13.63	terminated	appscalekey11	1		m1.xlarge	2013-01-19T01:25:31.501Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-19F83EC0	emi-70413AA0	10.40.13.113	10.40.13.113	terminated	appscalekey11	0		m1.xlarge	2013-01-19T01:25:31.468Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-22A844C6	emi-70413AA0	10.40.13.75	10.40.13.75	terminated	appscalekey11	4		m1.xlarge	2013-01-19T01:25:31.607Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-2FB041AC	emi-70413AA0	10.40.13.52	10.40.13.52	terminated	appscalekey11	5		m1.xlarge	2013-01-19T01:25:31.634Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-955040E0	emi-70413AA0	10.40.13.106	10.40.13.106	terminated	appscalekey11	6		m1.xlarge	2013-01-19T01:25:31.661Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-9B5B44CA	emi-70413AA0	10.40.13.108	10.40.13.108	terminated	appscalekey11	2		m1.xlarge	2013-01-19T01:25:31.546Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-DE9F40D6	emi-70413AA0	10.40.13.116	10.40.13.116	terminated	appscalekey11	3		m1.xlarge	2013-01-19T01:25:31.576Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
 Reported Public IPs: []
 Reported Private IPs: []
 euca-run-instances -k samplekey -n 1 --instance-type m1.xlarge --group appscalegroup emi-70413AA0
@@ -143,48 +133,18 @@ INSTANCE	i-523940AF	emi-70413AA0	0.0.0.0	0.0.0.0	pending	samplekey	0		m1.xlarge	
 ]
 Run instances message sent successfully. Waiting for the image to start up.
 [Sat Jan 19 22:13:43 -0800 2013] 2699.999994 seconds left until timeout...
-RESERVATION	r-76134382	987481471386
-INSTANCE	i-B5CC4426	emi-70413AA0	10.40.13.35	10.40.13.35	terminated	appscalekey11	0		m1.xlarge	2013-01-19T01:23:38.876Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
 RESERVATION	r-18BC3ECA	987481471386	appscalegroup
 INSTANCE	i-523940AF	emi-70413AA0	0.0.0.0	0.0.0.0	pending	samplekey	0		m1.xlarge	2013-01-20T06:13:46.872Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-RESERVATION	r-B3653C64	987481471386
-INSTANCE	i-143241E2	emi-70413AA0	10.40.13.63	10.40.13.63	terminated	appscalekey11	1		m1.xlarge	2013-01-19T01:25:31.501Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-19F83EC0	emi-70413AA0	10.40.13.113	10.40.13.113	terminated	appscalekey11	0		m1.xlarge	2013-01-19T01:25:31.468Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-22A844C6	emi-70413AA0	10.40.13.75	10.40.13.75	terminated	appscalekey11	4		m1.xlarge	2013-01-19T01:25:31.607Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-2FB041AC	emi-70413AA0	10.40.13.52	10.40.13.52	terminated	appscalekey11	5		m1.xlarge	2013-01-19T01:25:31.634Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-955040E0	emi-70413AA0	10.40.13.106	10.40.13.106	terminated	appscalekey11	6		m1.xlarge	2013-01-19T01:25:31.661Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-9B5B44CA	emi-70413AA0	10.40.13.108	10.40.13.108	terminated	appscalekey11	2		m1.xlarge	2013-01-19T01:25:31.546Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-DE9F40D6	emi-70413AA0	10.40.13.116	10.40.13.116	terminated	appscalekey11	3		m1.xlarge	2013-01-19T01:25:31.576Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
 Reported Public IPs: []
 Reported Private IPs: []
 [Sat Jan 19 22:14:04 -0800 2013] 2678.77971 seconds left until timeout...
-RESERVATION	r-76134382	987481471386
-INSTANCE	i-B5CC4426	emi-70413AA0	10.40.13.35	10.40.13.35	terminated	appscalekey11	0		m1.xlarge	2013-01-19T01:23:38.876Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
 RESERVATION	r-18BC3ECA	987481471386	appscalegroup
 INSTANCE	i-523940AF	emi-70413AA0	128.111.179.144	10.40.5.230	pending	samplekey	0		m1.xlarge	2013-01-20T06:13:46.872Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-RESERVATION	r-B3653C64	987481471386
-INSTANCE	i-143241E2	emi-70413AA0	10.40.13.63	10.40.13.63	terminated	appscalekey11	1		m1.xlarge	2013-01-19T01:25:31.501Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-19F83EC0	emi-70413AA0	10.40.13.113	10.40.13.113	terminated	appscalekey11	0		m1.xlarge	2013-01-19T01:25:31.468Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-22A844C6	emi-70413AA0	10.40.13.75	10.40.13.75	terminated	appscalekey11	4		m1.xlarge	2013-01-19T01:25:31.607Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-2FB041AC	emi-70413AA0	10.40.13.52	10.40.13.52	terminated	appscalekey11	5		m1.xlarge	2013-01-19T01:25:31.634Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-955040E0	emi-70413AA0	10.40.13.106	10.40.13.106	terminated	appscalekey11	6		m1.xlarge	2013-01-19T01:25:31.661Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-9B5B44CA	emi-70413AA0	10.40.13.108	10.40.13.108	terminated	appscalekey11	2		m1.xlarge	2013-01-19T01:25:31.546Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-DE9F40D6	emi-70413AA0	10.40.13.116	10.40.13.116	terminated	appscalekey11	3		m1.xlarge	2013-01-19T01:25:31.576Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
 Reported Public IPs: []
 Reported Private IPs: []
 [Sat Jan 19 22:14:25 -0800 2013] 2657.579715 seconds left until timeout...
-RESERVATION	r-76134382	987481471386
-INSTANCE	i-B5CC4426	emi-70413AA0	10.40.13.35	10.40.13.35	terminated	appscalekey11	0		m1.xlarge	2013-01-19T01:23:38.876Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
 RESERVATION	r-18BC3ECA	987481471386	appscalegroup
 INSTANCE	i-523940AF	emi-70413AA0	128.111.179.144	10.40.5.230	running	samplekey	0		m1.xlarge	2013-01-20T06:13:46.872Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-RESERVATION	r-B3653C64	987481471386
-INSTANCE	i-143241E2	emi-70413AA0	10.40.13.63	10.40.13.63	terminated	appscalekey11	1		m1.xlarge	2013-01-19T01:25:31.501Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-19F83EC0	emi-70413AA0	10.40.13.113	10.40.13.113	terminated	appscalekey11	0		m1.xlarge	2013-01-19T01:25:31.468Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-22A844C6	emi-70413AA0	10.40.13.75	10.40.13.75	terminated	appscalekey11	4		m1.xlarge	2013-01-19T01:25:31.607Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-2FB041AC	emi-70413AA0	10.40.13.52	10.40.13.52	terminated	appscalekey11	5		m1.xlarge	2013-01-19T01:25:31.634Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-955040E0	emi-70413AA0	10.40.13.106	10.40.13.106	terminated	appscalekey11	6		m1.xlarge	2013-01-19T01:25:31.661Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-9B5B44CA	emi-70413AA0	10.40.13.108	10.40.13.108	terminated	appscalekey11	2		m1.xlarge	2013-01-19T01:25:31.546Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-INSTANCE	i-DE9F40D6	emi-70413AA0	10.40.13.116	10.40.13.116	terminated	appscalekey11	3		m1.xlarge	2013-01-19T01:25:31.576Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
 Reported Public IPs: [128.111.179.144]
 Reported Private IPs: [10.40.5.230]
 Please wait for your instance to complete the bootup process.
