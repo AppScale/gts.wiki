@@ -93,7 +93,22 @@ No app uploaded. Use appscale-upload-app to upload an app later.
 The status of your AppScale instance is at the following URL: http://ec2-184-72-69-81.compute-1.amazonaws.com/status
 ```
 
-If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Next, you can deploy Google App Engine applications by running:
+If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Alternatively, you can see the status of your AppScale deployment via the tools by running `appscale status`, which tells us the following:
+
+```
+Status of node at ec2-184-72-69-81.compute-1.amazonaws.com:
+    Currently using 7.0 Percent CPU and 21.55 Percent Memory
+    Hard disk is 50 Percent full
+    Is currently: load_balancer, shadow, db_master, zookeeper, login, memcache, rabbitmq_master, appengine
+    Database is at ec2-184-72-69-81.compute-1.amazonaws.com
+    Is in cloud: cloud1
+    Current State: Preparing to run AppEngine apps if needed
+    Hosting the following apps: guestbook
+    The number of AppServers for app guestbook is: 1
+```
+
+
+Next, you can deploy Google App Engine applications by running:
 
 ```
 appscale deploy ~/path-to-your-app
@@ -102,7 +117,6 @@ appscale deploy ~/path-to-your-app
 And you should see output resembling the following:
 
 ```
-outer-haven:ec2 cgb$ appscale deploy ~/sample-apps/python/guestbook/
 Preparing to run AppEngine apps if needed
 
 Uploading guestbook...
