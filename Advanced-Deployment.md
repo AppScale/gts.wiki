@@ -10,7 +10,7 @@ In order to host your applications, AppScale employs the following components:
 -  **App Engine**: Our modified version of the non-scalable Google App Engine SDKs that adds in the ability to store data to and retrieve data from databases that support the Google Datastore API. Throughout this document, **we use the phrases "App Engine" and "AppServer" interchangeably** - this is because internally our modified version of the App Engine SDK is called the AppServer.
 -  **Database**: Runs all the services needed to host the chosen database.
 -  **Memcache**: Provides caching support for App Engine applications.
--  **Login**: The primary machine that is used to route users to their Google App Engine applications. Note that this differs from the load balancer - many machine can run load balancers and route users to their applications, but only one machine is reported to the cloud administrator when running `appscale-run-instances` and `appscale-upload-app`.
+-  **Login**: The primary machine that is used to route users to their Google App Engine applications. Note that this differs from the load balancer - many machine can run load balancers and route users to their applications, but only one machine is reported to the cloud administrator when running `appscale up` and `appscale deploy`.
 -  **ZooKeeper**: Hosts metadata needed to implement database-agnostic transaction support.
 -  **Shadow**: Queries the other nodes in the system to record their state and ensure that they are still running all the services they are supposed to be running.
 -  **RabbitMQ**: Implements Task Queue API support via the RabbitMQ message bus service.
@@ -18,7 +18,7 @@ In order to host your applications, AppScale employs the following components:
 
 ## What happens by default?
 
-The default deployment employs an `ips.yaml' that resembles the following:
+The default deployment employs an `ips_layout' in your AppScalefile that resembles the following:
 
 ```
 :controller: 192.168.1.2
@@ -36,7 +36,7 @@ This deployment employs a `controller` and a number of `servers`. These "aggrega
 
 ## How do I specify where they run?
 
-Change your `ips.yaml' to specify exactly what machines should run which services in your deployment. Here's an example:
+Change your `ips_layout' to specify exactly what machines should run which services in your deployment. Here's an example:
 
 ```
 :master: 192.168.1.2
@@ -47,7 +47,7 @@ Change your `ips.yaml' to specify exactly what machines should run which service
 - 192.168.1.5
 ```
 
-Also, as no machine has been specified as the `login` node, the `master` node automatically takes up this role. Therefore, one node (192.168.1.2) routes users to their App Engine applications, hosted at 192.168.1.3 and 192.168.1.4. Furthermore, in this style of deployment, these nodes only host App Engine applications, and not also databases as was the case in the standard deployment. Finally, one machine (192.168.1.5) hosts the database in the system. Graphically, this example looks like this:
+Also, as no machine has been specified as the `login` node, the `master` node automatically takes up this role. Therefore, one node (192.168.1.2) routes users to their App Engine applications, hosted at 192.168.1.3 and 192.168.1.4. Furthermore, in this deployment, these nodes only host App Engine applications, and not also databases as was the case in the standard deployment. Finally, one machine (192.168.1.5) hosts the database in the system. 
 
 Let's look at another example:
 
@@ -67,7 +67,7 @@ In this example, one node (192.168.1.5) routes users to their App Engine applica
 
 ## Using Placement Support in Cloud Deployments
 
-But how do you use this placement support in Eucalyptus and Amazon EC2? It's simple - just replace each of the IPs in your `ips.yaml` with `node-X` (where `X` is an integer). Here's an example using the standard deployment:
+But how do you use this placement support in Eucalyptus and Amazon EC2? It's simple - just replace each of the IPs in your `ips_layout` with `node-X` (where `X` is an integer). Here's an example using the standard deployment:
 
 ```
 :controller: node-1
