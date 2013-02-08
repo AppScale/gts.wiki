@@ -1,6 +1,6 @@
 # For the Upcoming Release:
 
-Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/12)
+Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/13)
 * [[Support Python 2.7 Google App Engine apps|https://github.com/AppScale/appscale/pull/200]] (merged into appscale/testing)
 * [[Fix ACID transaction support|https://github.com/AppScale/appscale/pull/234]] (merged into appscale/testing)
 * Fix AppScale to enable AppInventor to run (merged into appscale/testing)
