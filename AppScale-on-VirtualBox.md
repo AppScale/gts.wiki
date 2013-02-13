@@ -20,7 +20,7 @@ To download an AppScale VM, execute the following:
 ```
 mkdir -p ~/appscale
 cd ~/appscale
-vagrant box add appscale1.6.6 http://download.appscale.com/download/AppScale%201.6.6%20VirtualBox%20Image
+vagrant box add appscale1.6.7 http://download.appscale.com/download/AppScale%201.6.7%20VirtualBox%20Image
 vagrant init
 ```
 
