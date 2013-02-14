@@ -15,7 +15,7 @@ sudo gem install vagrant
 
 ## Step 3: Download an AppScale virtual machine
 
-To download an AppScale VM, execute the following:
+To download an AppScale virtual machine (VM), execute the following:
 
 ```
 mkdir -p ~/appscale
