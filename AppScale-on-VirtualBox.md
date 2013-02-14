@@ -32,7 +32,13 @@ The `vagrant init` command above creates a `Vagrantfile` in the current director
 # config.vm.network :hostonly, "192.168.33.10"
 ```
 
-which will set your VM's network to 192.168.33.10. Next, start your AppScale virtual machine, ssh into it, and change the root password:
+which will set your VM's network to 192.168.33.10. Configure your new VM to use the base box you downloaded above
+
+```
+config.vm.box = "appscale1.6.7"
+```
+
+Next, start your AppScale virtual machine, ssh into it, and change the root password:
 
 ```
 vagrant up
