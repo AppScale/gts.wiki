@@ -42,10 +42,11 @@ Next, start your AppScale virtual machine, ssh into it, and change the root pass
 
 ```
 vagrant up
-vagrant ssh  # now you're in the VM as the 'vagrant' user
-sudo -s # change to the root user
-passwd # change the root password
-exit  # exit out of the VM and back to your local machine
+vagrant ssh  # now you're in the VM as the "vagrant" user
+sudo su      # change to the root user
+passwd       # change the root password
+exit         # logout root user 
+exit         # exit out of the VM and back to your local machine
 ```
 
 ## Step 5: Deploy AppScale over the VM
