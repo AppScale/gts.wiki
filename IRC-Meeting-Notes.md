@@ -1,5 +1,6 @@
 Every Wednesday from 8am-9am PST we hold office hours on #appscale on freenode. Here's our meeting nodes from past meetings:
 
+* [[February 20, 2013|http://meetbot.appscale.com/meeting-logs/appscale/2013-02-20/irc_hour_02_20_13.2013-02-20-16.00.html]]
 * [[February 13, 2013|http://meetbot.appscale.com/meeting-logs/appscale/2013-02-13/irc_hour_02_13_13.2013-02-13-16.01.html]]
 * [[February 6, 2013|http://meetbot.appscale.com/meeting-logs/appscale/2013-02-06/irc_hour_02_06_13.2013-02-06-16.02.html]]
 * [[January 30, 2013|http://meetbot.appscale.com/meeting-logs/appscale/2013-01-30/irc_hour_01_30_13.2013-01-30-16.00.html]]
