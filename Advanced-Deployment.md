@@ -21,8 +21,8 @@ In order to host your applications, AppScale employs the following components:
 The default deployment employs an `ips_layout' in your AppScalefile that resembles the following:
 
 ```
-:controller: 192.168.1.2
-:servers: 
+controller: 192.168.1.2
+servers: 
 - 192.168.1.3
 - 192.168.1.4
 - 192.168.1.5
@@ -39,11 +39,11 @@ This deployment employs a `controller` and a number of `servers`. These "aggrega
 Change your `ips_layout' to specify exactly what machines should run which services in your deployment. Here's an example:
 
 ```
-:master: 192.168.1.2
-:appengine:
+master: 192.168.1.2
+appengine:
 - 192.168.1.3
 - 192.168.1.4
-:database:
+database:
 - 192.168.1.5
 ```
 
@@ -52,14 +52,14 @@ Also, as no machine has been specified as the `login` node, the `master` node au
 Let's look at another example:
 
 ```
-:master: 192.168.1.2
-:appengine: 
+master: 192.168.1.2
+appengine: 
 - 192.168.1.3
 - 192.168.1.4
-:database: 
+database: 
 - 192.168.1.3
 - 192.168.1.4
-:login:
+login:
 - 192.168.1.5
 ```
 
@@ -70,8 +70,8 @@ In this example, one node (192.168.1.5) routes users to their App Engine applica
 But how do you use this placement support in Eucalyptus and Amazon EC2? It's simple - just replace each of the IPs in your `ips_layout` with `node-X` (where `X` is an integer). Here's an example using the standard deployment:
 
 ```
-:controller: node-1
-:servers: 
+controller: node-1
+servers: 
 - node-2
 - node-3
 - node-4
@@ -80,25 +80,25 @@ But how do you use this placement support in Eucalyptus and Amazon EC2? It's sim
 And here's the second example again, but modified for use on cloud infrastructures:
 
 ```
-:master: node-1
-:appengine:
+master: node-1
+appengine:
 - node-2
 - node-3
-:database:
+database:
 - node-4
 ```
 
 And for completeness, here's the third example once more:
 
 ```
-:master: node-1
-:appengine: 
+master: node-1
+appengine: 
 - node-2
 - node-3
-:database: 
+database: 
 - node-2
 - node-3
-:login:
+login:
 - node-4
 ```
 
@@ -111,11 +111,11 @@ Some databases (Cassandra) run in a peer-to-peer fashion, so all database nodes 
 As AppScale is designed to be a platform for experimentation, this support allows cloud administrators to possibly gain better performance (or worse performance) as well as more or less fault tolerance in their system. Let's examine this through a familiar example:
 
 ```
-:master: node-1
-:appengine:
+master: node-1
+appengine:
 - node-2
 - node-3
-:database:
+database:
 - node-4
 ```
 
@@ -124,8 +124,8 @@ Here, performance is likely to be better under lower load due to having only one
 Let's look at another familiar example, the default deployment:
 
 ```
-:controller: node-1
-:servers: 
+controller: node-1
+servers: 
 - node-2
 - node-3
 - node-4
