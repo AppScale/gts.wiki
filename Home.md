@@ -29,5 +29,7 @@ Welcome to the AppScale wiki! Check out [[info on upcoming and past releases|Cha
 * [[Troubleshooting]]
 
 ## Check us out
+* [[Our Community Page|http://community.appscale.com]]
+* [[Google Groups|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]]
 * [[YouTube|http://www.youtube.com/user/AppScaleSystems]]
-* [[IRC|IRC-Meeting-Notes]]
+* [[IRC (#appscale on freenode.net)|http://webchat.freenode.net/?channels=appscale&uio=d4]]
