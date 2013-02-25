@@ -3,6 +3,8 @@ We've moved over to [[Trello|https://trello.com/board/1-6-8/5119884f4c06d0c06000
 * [[AppScale 1.6.8 (in progress)|https://trello.com/board/1-6-8/5119884f4c06d0c0600005d1]]
 * [[AppScale 1.6.7|https://trello.com/board/1-6-7/50f5bb310ba122ea1e000db7]]
 
+***
+
 # Older Releases (Pre-Trello)
 
 Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/13)
@@ -22,11 +24,7 @@ Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/13)
 * [[AppController does not revive properly|https://github.com/AppScale/appscale/issues/33]] [[(pull request closed)|https://github.com/AppScale/appscale/pull/215]](merged into appscale/testing)
 
 Release Status:
-* In QA
-
-***
-
-## For Old Releases:
+* Released!
 
 Issues Fixed in AppScale 1.6.5 (due on 12/18/12)
 * [[Update Java AppServer to 1.7.3|https://github.com/AppScale/appscale/issues/138]] (merged into appscale/testing)
