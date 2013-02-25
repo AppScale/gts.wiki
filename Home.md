@@ -2,6 +2,7 @@ Welcome to the AppScale wiki! Check out [[info on upcoming and past releases|Cha
 
 ## Running AppScale
 * [[VirtualBox|AppScale-on-VirtualBox]]
+* [[Virtualized Cluster|Virtualized-Cluster]]
 * [[Amazon EC2|AppScale-on-Amazon-EC2]]
 * [[Eucalyptus|AppScale-on-Eucalyptus]]
 
