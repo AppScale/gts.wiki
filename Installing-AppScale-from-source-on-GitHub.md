@@ -1,10 +1,17 @@
-In a clean Ubuntu Lucid virtual machine, begin by logging in as root and installing git:
+In a clean Ubuntu Lucid virtual machine, begin by running the following:
 
+```
+wget -O - http://bootstrap.appscale.com | sudo sh
+```
+
+This grabs a script which does the following:
+
+Installs `git`:
 ```
 apt-get install -y git-core
 ```
 
-Then, grab the latest stable AppScale from GitHub and build it:
+Grabs the latest stable AppScale from GitHub and builds it:
 
 ```
 git clone git://github.com/AppScale/appscale.git --branch master
@@ -12,7 +19,7 @@ cd appscale/debian
 bash appscale_build.sh
 ```
 
-Finally, install the AppScale tools in the virtual machine:
+Finally, it installs the AppScale tools in the virtual machine:
 
 ```
 git clone git://github.com/AppScale/appscale-tools.git --branch master
@@ -20,4 +27,4 @@ cd appscale-tools/debian
 bash appscale_build.sh
 ```
 
-If you want to use this image for a Xen or KVM-style deployment, just reboot your virtual machine and you're good to go. If you want to use this image for Eucalyptus see the [[Eucalptus page|AppScale-on-Eucalyptus]] for further instructions.
+If you want to use this image for a Xen or KVM-style deployment, just reboot your virtual machine and you're good to go. If you want to use this image for Eucalyptus see the [[Eucalyptus page|AppScale-on-Eucalyptus]] for further instructions.
