@@ -1,4 +1,9 @@
-# For the Upcoming Release:
+We've moved over to [[Trello|https://trello.com/board/1-6-8/5119884f4c06d0c0600005d1]]! Here's links to Trello boards with the features we're working on for the current release and for previous releases:
+
+* [[AppScale 1.6.8 (in progress)|https://trello.com/board/1-6-8/5119884f4c06d0c0600005d1]]
+* [[AppScale 1.6.7|https://trello.com/board/1-6-7/50f5bb310ba122ea1e000db7]]
+
+# Older Releases (Pre-Trello)
 
 Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/13)
 * [[Support Python 2.7 Google App Engine apps|https://github.com/AppScale/appscale/pull/200]] (merged into appscale/testing)
