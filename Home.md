@@ -5,6 +5,7 @@ Welcome to the AppScale wiki! Check out [[info on upcoming and past releases|Cha
 * [[Virtualized Cluster|Virtualized-Cluster]]
 * [[Amazon EC2|AppScale-on-Amazon-EC2]]
 * [[Eucalyptus|AppScale-on-Eucalyptus]]
+* [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
 
 ## Building AppScale Xen/KVM virtual machine images
 * [[Building a Ubuntu Lucid Image]]
