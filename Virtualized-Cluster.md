@@ -96,7 +96,7 @@ Your app can be reached at the following URL: http://192.168.33.10/apps/guestboo
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 7: Shutting Down AppScale and Terminating your Instance
+## Step 4: Shutting Down AppScale and Terminating your Instance
 
 Shut down your apps and AppScale deployment by running:
 
