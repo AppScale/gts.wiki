@@ -13,18 +13,20 @@ Download and install Vagrant on your host machine using [[these directions|http:
 sudo gem install vagrant
 ```
 
-## Step 3: Download an AppScale virtual machine
+## Step 3: [[Download the AppScale VirtualBox Image|http://download.appscale.com]]
 
-To download an AppScale virtual machine (VM), execute the following:
+## Step 4: Register the Image with Vagrant 
+
+To register an AppScale virtual machine (VM) with vagrant, execute the following (updating the version numbers as appropriate and specifying the path to the downloaded VM):
 
 ```
 mkdir -p ~/appscale
 cd ~/appscale
-vagrant box add appscale1.6.7 https://s3.amazonaws.com/appscale/releases/1.6.7/appscale-1.6.7.box
+vagrant box add appscale1.6.7 /your/path/to/appscale-1.6.7.box
 vagrant init
 ```
 
-## Step 4: Configure and start your virtual machine
+## Step 5: Configure and start your virtual machine
 
 The `vagrant init` command above creates a `Vagrantfile` in the current directory. Next, we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open `Vagrantfile` and uncomment the line 
 
@@ -47,7 +49,7 @@ sudo -s passwd  # change the root password
 exit            # exit out of the VM and back to your local machine
 ```
 
-## Step 5: Deploy AppScale over the VM
+## Step 6: Deploy AppScale over the VM
 
 Make sure you have the AppScale tools installed on your local machine. If you don't, [[install the AppScale tools before proceeding|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]. Alternatively, the tools are pre-installed on all AppScale virtual machines in `/root/appscale-tools`. Begin by creating an AppScale configuration file:
 
@@ -119,7 +121,7 @@ Your app can be reached at the following URL: http://192.168.33.10/apps/guestboo
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 6: Shutting Down AppScale and Terminating your Instance
+## Step 7: Shutting Down AppScale and Terminating your Instance
 
 Shut down your apps and AppScale deployment by running:
 
