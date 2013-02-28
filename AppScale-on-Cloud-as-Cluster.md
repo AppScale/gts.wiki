@@ -32,7 +32,13 @@ Make sure you have the AppScale tools installed on your local machine. If you do
 appscale init cluster
 ```
 
-You only need to create this configuration file a single time. Modify this file and put in the four IPs for your four VMs:
+You only need to create this configuration file a single time. Modify this file by running:
+
+```
+vi AppScalefile
+```
+
+and put in the four IPs for your four VMs:
 
 ```
 ips_layout:
