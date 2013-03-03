@@ -14,6 +14,7 @@ apt-get install -y git-core
 Grabs the latest stable AppScale from GitHub and builds it:
 
 ```
+cd /root
 git clone git://github.com/AppScale/appscale.git --branch master
 cd appscale/debian
 bash appscale_build.sh
@@ -22,6 +23,7 @@ bash appscale_build.sh
 Finally, it installs the AppScale tools in the virtual machine:
 
 ```
+cd /root
 git clone git://github.com/AppScale/appscale-tools.git --branch master
 cd appscale-tools/debian
 bash appscale_build.sh
