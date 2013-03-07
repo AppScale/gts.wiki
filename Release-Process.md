@@ -14,7 +14,7 @@ Update the version number on each of these files:
 Do the same for the tools, changing these files:
 
 * README
-* lib/common_functions.rb (change `VER_NUM`)
+* lib/local_state.py (change `APPSCALE_VERSION`)
 
 EC2 Image
 -------------
