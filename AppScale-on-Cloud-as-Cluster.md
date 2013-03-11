@@ -14,6 +14,8 @@ PasswordAuthentication yes
 
 If you had to change that line, restart ssh by running `/etc/init.d/ssh restart`.
 
+Also make sure that the VMs can talk to each other over any port. If you're in EC2, that just means to make sure that your VMs are in a security group that has all ports open on TCP and UDP, and that ICMP is enabled.
+
 ## Step 2: Install AppScale if necessary
 
 If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip this step - you've already got AppScale installed! Otherwise, log into each of your virtual machines and run:
