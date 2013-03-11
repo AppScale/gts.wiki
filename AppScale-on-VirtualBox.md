@@ -40,6 +40,12 @@ which will set your VM's network to 192.168.33.10. Configure your new VM to use 
 config.vm.box = "appscale1.6.7"
 ```
 
+and set it to use 2 GB of memory:
+
+```
+config.vm.customize ["modifyvm", :id, "--memory", 2048]
+```
+
 Next, start your AppScale virtual machine, ssh into it, and change the root password:
 
 ```
