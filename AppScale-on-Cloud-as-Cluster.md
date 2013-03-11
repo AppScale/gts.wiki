@@ -38,7 +38,7 @@ You only need to create this configuration file a single time. Modify this file 
 vi AppScalefile
 ```
 
-and put in the four IPs for your four VMs:
+and put in the four *private* IPs for your four VMs:
 
 ```
 ips_layout:
@@ -62,7 +62,7 @@ ips_layout:
 login_host: public-dns-1
 ```
 
-Next, start AppScale by running:
+Next, start AppScale *on the machine you've marked as `controller`* by running:
 
 ```
 appscale up
