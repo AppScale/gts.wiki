@@ -148,9 +148,9 @@ INSTANCE	i-523940AF	emi-70413AA0	129.111.179.144	10.40.5.230	running	samplekey	0
 Reported Public IPs: [129.111.179.144]
 Reported Private IPs: [10.40.5.230]
 Please wait for your instance to complete the bootup process.
-Log in to your head node: ssh -i /root/.appscale/samplekey.key root@128.111.179.144
+Log in to your head node: ssh -i /root/.appscale/samplekey.key root@129.111.179.144
 Copying over local copy of AppScale from ~/appscale
-{"autoscale"=>"true", "ec2_access_key"=>"*****************K2GU", "CLOUD_S3_URL"=>"http://129.111.179.130:8773/services/Walrus", "CLOUD_EC2_CERT"=>"/root/creds/euca2-admin-617213f9-cert.pem", "appengine"=>"1", "ec2_url"=>"http://129.111.179.130:8773/services/Eucalyptus", "keypath"=>"samplekey.key", "ips"=>"node-7--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-6--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-5--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-4--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-3--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-2--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-1--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave", "CLOUD_EC2_ACCESS_KEY"=>"*****************K2GU", "instance_type"=>"m1.xlarge", "replication"=>"3", "CLOUD_EC2_URL"=>"http://129.111.179.130:8773/services/Eucalyptus", "min_images"=>"8", "infrastructure"=>"euca", "CLOUD_EC2_PRIVATE_KEY"=>"/root/creds/euca2-admin-617213f9-pk.pem", "keyname"=>"samplekey", "table"=>"cassandra", "hostname"=>"128.111.179.144", "group"=>"appscalegroup", "ec2_secret_key"=>"************************************Y97a", "CLOUD_EC2_SECRET_KEY"=>"************************************Y97a", "max_images"=>"8", "machine"=>"emi-70413AA0"}
+{"autoscale"=>"true", "ec2_access_key"=>"*****************K2GU", "CLOUD_S3_URL"=>"http://129.111.179.130:8773/services/Walrus", "CLOUD_EC2_CERT"=>"/root/creds/euca2-admin-617213f9-cert.pem", "appengine"=>"1", "ec2_url"=>"http://129.111.179.130:8773/services/Eucalyptus", "keypath"=>"samplekey.key", "ips"=>"node-7--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-6--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-5--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-4--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-3--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-2--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-1--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave", "CLOUD_EC2_ACCESS_KEY"=>"*****************K2GU", "instance_type"=>"m1.xlarge", "replication"=>"3", "CLOUD_EC2_URL"=>"http://129.111.179.130:8773/services/Eucalyptus", "min_images"=>"8", "infrastructure"=>"euca", "CLOUD_EC2_PRIVATE_KEY"=>"/root/creds/euca2-admin-617213f9-pk.pem", "keyname"=>"samplekey", "table"=>"cassandra", "hostname"=>"129.111.179.144", "group"=>"appscalegroup", "ec2_secret_key"=>"************************************Y97a", "CLOUD_EC2_SECRET_KEY"=>"************************************Y97a", "max_images"=>"8", "machine"=>"emi-70413AA0"}
 Head node successfully created at 129.111.179.144. It is now starting up cassandra via the command line arguments given.
 Generating certificate and private key
 Copying over credentials for cloud
@@ -196,7 +196,7 @@ Status of node at 129.111.179.147:
     Currently using 4.4 Percent CPU and 11.09 Percent Memory
     Hard disk is 25 Percent full
     Is currently: db_slave, memcache, rabbitmq_slave, appengine
-    Database is at 128.111.179.147
+    Database is at 129.111.179.147
     Is in cloud: cloud1
     Current State: Preparing to run AppEngine apps if needed
     Hosting the following apps: guestbook
@@ -205,7 +205,7 @@ Status of node at 129.111.179.149:
     Currently using 4.7 Percent CPU and 12.22 Percent Memory
     Hard disk is 23 Percent full
     Is currently: db_slave, memcache, rabbitmq_slave, appengine
-    Database is at 128.111.179.149
+    Database is at 129.111.179.149
     Is in cloud: cloud1
     Current State: Preparing to run AppEngine apps if needed
     Hosting the following apps: guestbook
@@ -223,7 +223,7 @@ Status of node at 129.111.179.145:
     Currently using 4.6 Percent CPU and 11.13 Percent Memory
     Hard disk is 25 Percent full
     Is currently: db_slave, memcache, rabbitmq_slave, appengine
-    Database is at 128.111.179.145
+    Database is at 129.111.179.145
     Is in cloud: cloud1
     Current State: Preparing to run AppEngine apps if needed
     Hosting the following apps: guestbook
