@@ -20,7 +20,7 @@ Welcome to the AppScale wiki! Check out [[info on upcoming and past releases|Cha
 * [[NeptuneManager]]
 * [[InfrastructureManager]]
 * [[UserAppServer]]
-* [[ProtocolBufferServer]]
+* [[DatastoreServer]]
 * [[AppDB]]
 * [[How AppScale implements the Google App Engine APIs]]
 
