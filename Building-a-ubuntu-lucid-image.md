@@ -267,3 +267,4 @@ You can instantiate your image via ```virsh start lucid```, replacing lucid with
 
 ----
 ## Next Steps: Image Configuration
+https://github.com/AppScale/appscale/wiki/Installing-AppScale-from-source-on-GitHub
