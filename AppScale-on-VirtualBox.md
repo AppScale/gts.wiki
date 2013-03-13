@@ -22,7 +22,7 @@ To register an AppScale virtual machine (VM) with vagrant, execute the following
 ```
 mkdir -p ~/appscale
 cd ~/appscale
-vagrant box add appscale1.6.7 /your/path/to/appscale-1.6.7.box
+vagrant box add appscale1.6.8 /your/path/to/appscale-1.6.8.box
 vagrant init
 ```
 
@@ -37,7 +37,7 @@ The `vagrant init` command above creates a `Vagrantfile` in the current director
 which will set your VM's network to 192.168.33.10. Configure your new VM to use the base box you downloaded above
 
 ```
-config.vm.box = "appscale1.6.7"
+config.vm.box = "appscale1.6.8"
 ```
 
 and set it to use 2 GB of memory:
