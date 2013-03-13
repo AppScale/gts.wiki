@@ -37,7 +37,7 @@ And you should see output resembling the following:
 
 ```
 outer-haven:ec2 cgb$ appscale up
-About to start AppScale 1.6.6 over a cloud environment with the ec2 tools with instance type m1.large.
+About to start AppScale 1.6.8 over a cloud environment with the ec2 tools with instance type m1.large.
 New secret key is ****************************sjQA
 Creating security group appscalecgb122
 GROUP   sg-e661618e     appscalecgb122  appscalecgb122
