@@ -4,15 +4,15 @@ AppScale can deploy on Eucalyptus to provide you with a quick, simple way to run
 
 ## Step 1: Upload an AppScale image to Eucalyptus
 
-Download AppScale 1.6.6. It should contain the following:
-  * `appscale1.6.6/root.img`: The AppScale disk image.
-  * `appscale1.6.6/vmlinuz-2.6.27-7-server`: The kernel image for Linux 2.6.27-7
-  * `appscale1.6.6/initrd.img-2.6.27-7-server`: The ramdisk image for Linux 2.6.27-7
+Download AppScale 1.6.8. It should contain the following:
+  * `appscale1.6.8/root.img`: The AppScale disk image.
+  * `appscale1.6.8/vmlinuz-2.6.27-7-server`: The kernel image for Linux 2.6.27-7
+  * `appscale1.6.8/initrd.img-2.6.27-7-server`: The ramdisk image for Linux 2.6.27-7
 
 Since you will only need to upload the image to Eucalyptus a single time (and won't need it afterwards), we place it in ~/Desktop for now:
 
 ```
-mv appscale1.6.6 ~/Desktop/
+mv appscale1.6.8 ~/Desktop/
 ```
 
 Adding the AppScale image into Eucalyptus is no different than adding any other image, so our directions for doing so will closely mirror those on the [[Eucalyptus page|http://open.eucalyptus.com/wiki/Documentation]]. Begin by sourcing the `eucarc` file that came with your Eucalyptus admin credentials (if you don't have them, fetch them from `https://<your.cloud.server>:8443/`).
@@ -30,7 +30,7 @@ Also, Eucalyptus will unload the image you give it to /tmp by default. Therefore
 Upload the kernel image to Eucalyptus (specify `arch` to be `x86_64` and respond with `y` to any `Are you sure` questions):
 
 ```
-euca-bundle-image -i appscale1.6.6/vmlinuz-2.6.27-7-server --kernel true
+euca-bundle-image -i appscale1.6.8/vmlinuz-2.6.27-7-server --kernel true
 euca-upload-bundle -b AS-kernel-x86_64.kern-bucket -m /tmp/vmlinuz-2.6.27-7-server.manifest.xml
 euca-register AS-kernel-x86_64.kern-bucket/vmlinuz-2.6.27-7-server.manifest.xml
 ```
@@ -47,7 +47,7 @@ IMAGE   eki-C98517F6
 Remember this kernel image id for later use (here it is `eki-C98517F6`). Next, upload your ramdisk image into Eucalyptus:
 
 ```
-euca-bundle-image -i appscale1.6.6/initrd.img-2.6.27-7-server --ramdisk true
+euca-bundle-image -i appscale1.6.8/initrd.img-2.6.27-7-server --ramdisk true
 euca-upload-bundle -b AS-initrd-x86_64.kern-bucket -m /tmp/initrd.img-2.6.27-7-server.manifest.xml
 euca-register AS-initrd-x86_64.kern-bucket/initrd.img-2.6.27-7-server.manifest.xml
 ```
@@ -65,7 +65,7 @@ Finally, upload the disk image into Eucalyptus and note the disk image id you ge
 Use this command to do so:
 
 ```
-euca-bundle-image -i appscale1.6.6/root.img --kernel eki-C98517F6 --ramdisk eri-16D118E2
+euca-bundle-image -i appscale1.6.8/root.img --kernel eki-C98517F6 --ramdisk eri-16D118E2
 euca-upload-bundle -b AS.img-bucket -m /tmp/root.img.manifest.xml
 euca-register AS.img-bucket/root.img.manifest.xml
 ```
@@ -113,7 +113,7 @@ appscale up
 And you should see output resembling the following:
 
 ```
-About to start AppScale 1.6.6 over a cloud environment with the euca tools with instance type m1.xlarge.
+About to start AppScale 1.6.8 over a cloud environment with the euca tools with instance type m1.xlarge.
 New secret key is ****************************9jxn
 Creating security group appscalegroup
 GROUP	appscalegroup	appscalegroup
@@ -139,22 +139,22 @@ Reported Public IPs: []
 Reported Private IPs: []
 [Sat Jan 19 22:14:04 -0800 2013] 2678.77971 seconds left until timeout...
 RESERVATION	r-18BC3ECA	987481471386	appscalegroup
-INSTANCE	i-523940AF	emi-70413AA0	128.111.179.144	10.40.5.230	pending	samplekey	0		m1.xlarge	2013-01-20T06:13:46.872Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
+INSTANCE	i-523940AF	emi-70413AA0	129.111.179.144	10.40.5.230	pending	samplekey	0		m1.xlarge	2013-01-20T06:13:46.872Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
 Reported Public IPs: []
 Reported Private IPs: []
 [Sat Jan 19 22:14:25 -0800 2013] 2657.579715 seconds left until timeout...
 RESERVATION	r-18BC3ECA	987481471386	appscalegroup
-INSTANCE	i-523940AF	emi-70413AA0	128.111.179.144	10.40.5.230	running	samplekey	0		m1.xlarge	2013-01-20T06:13:46.872Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
-Reported Public IPs: [128.111.179.144]
+INSTANCE	i-523940AF	emi-70413AA0	129.111.179.144	10.40.5.230	running	samplekey	0		m1.xlarge	2013-01-20T06:13:46.872Z	cluster1	eki-95B53CB6	eri-2F4C3F9B
+Reported Public IPs: [129.111.179.144]
 Reported Private IPs: [10.40.5.230]
 Please wait for your instance to complete the bootup process.
 Log in to your head node: ssh -i /root/.appscale/samplekey.key root@128.111.179.144
 Copying over local copy of AppScale from ~/appscale
-{"autoscale"=>"true", "ec2_access_key"=>"*****************K2GU", "CLOUD_S3_URL"=>"http://128.111.179.130:8773/services/Walrus", "CLOUD_EC2_CERT"=>"/root/creds/euca2-admin-617213f9-cert.pem", "appengine"=>"1", "ec2_url"=>"http://128.111.179.130:8773/services/Eucalyptus", "keypath"=>"samplekey.key", "ips"=>"node-7--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-6--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-5--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-4--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-3--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-2--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-1--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave", "CLOUD_EC2_ACCESS_KEY"=>"*****************K2GU", "instance_type"=>"m1.xlarge", "replication"=>"3", "CLOUD_EC2_URL"=>"http://128.111.179.130:8773/services/Eucalyptus", "min_images"=>"8", "infrastructure"=>"euca", "CLOUD_EC2_PRIVATE_KEY"=>"/root/creds/euca2-admin-617213f9-pk.pem", "keyname"=>"samplekey", "table"=>"cassandra", "hostname"=>"128.111.179.144", "group"=>"appscalegroup", "ec2_secret_key"=>"************************************Y97a", "CLOUD_EC2_SECRET_KEY"=>"************************************Y97a", "max_images"=>"8", "machine"=>"emi-70413AA0"}
-Head node successfully created at 128.111.179.144. It is now starting up cassandra via the command line arguments given.
+{"autoscale"=>"true", "ec2_access_key"=>"*****************K2GU", "CLOUD_S3_URL"=>"http://129.111.179.130:8773/services/Walrus", "CLOUD_EC2_CERT"=>"/root/creds/euca2-admin-617213f9-cert.pem", "appengine"=>"1", "ec2_url"=>"http://129.111.179.130:8773/services/Eucalyptus", "keypath"=>"samplekey.key", "ips"=>"node-7--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-6--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-5--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-4--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-3--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-2--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave..node-1--appengine:memcache:database:rabbitmq:db_slave:rabbitmq_slave", "CLOUD_EC2_ACCESS_KEY"=>"*****************K2GU", "instance_type"=>"m1.xlarge", "replication"=>"3", "CLOUD_EC2_URL"=>"http://129.111.179.130:8773/services/Eucalyptus", "min_images"=>"8", "infrastructure"=>"euca", "CLOUD_EC2_PRIVATE_KEY"=>"/root/creds/euca2-admin-617213f9-pk.pem", "keyname"=>"samplekey", "table"=>"cassandra", "hostname"=>"128.111.179.144", "group"=>"appscalegroup", "ec2_secret_key"=>"************************************Y97a", "CLOUD_EC2_SECRET_KEY"=>"************************************Y97a", "max_images"=>"8", "machine"=>"emi-70413AA0"}
+Head node successfully created at 129.111.179.144. It is now starting up cassandra via the command line arguments given.
 Generating certificate and private key
 Copying over credentials for cloud
-Starting server at 128.111.179.144
+Starting server at 129.111.179.144
 Please wait for the controller to finish pre-processing tasks.
 
 Please wait for AppScale to prepare your machines for use.
@@ -162,37 +162,37 @@ Spawning up 7 virtual machines
 Copying over needed files and starting the AppController on the other VMs
 Setting up database configuration files
 Starting up SOAP Server and PBServer
-Run instances: UserAppServer is at 128.111.179.144
+Run instances: UserAppServer is at 129.111.179.144
 
 Your user account has been created successfully.
 
 Your user account has been created successfully.
-Your XMPP username is a@128.111.179.144
+Your XMPP username is a@129.111.179.144
 Please wait for AppScale to finish starting up.
 No app uploaded. Use appscale-upload-app to upload an app later.
-The status of your AppScale instance is at the following URL: http://128.111.179.144/status
+The status of your AppScale instance is at the following URL: http://129.111.179.144/status
 ```
 
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Alternatively, you can query the status of your AppScale deployment via the command-line interface, by running `appscale status`:
 
 ```
-Status of node at 128.111.179.144:
+Status of node at 129.111.179.144:
     Currently using 12.1 Percent CPU and 14.33 Percent Memory
     Hard disk is 25 Percent full
     Is currently: load_balancer, shadow, db_master, zookeeper, login, memcache, rabbitmq_master
-    Database is at 128.111.179.144
+    Database is at 129.111.179.144
     Is in cloud: cloud1
     Current State: Preparing to run AppEngine apps if needed
-Status of node at 128.111.179.151:
+Status of node at 129.111.179.151:
     Currently using 4.4 Percent CPU and 11.38 Percent Memory
     Hard disk is 25 Percent full
     Is currently: db_slave, memcache, rabbitmq_slave, appengine
-    Database is at 128.111.179.151
+    Database is at 129.111.179.151
     Is in cloud: cloud1
     Current State: Preparing to run AppEngine apps if needed
     Hosting the following apps: guestbook
     The number of AppServers for app guestbook is: 1
-Status of node at 128.111.179.147:
+Status of node at 129.111.179.147:
     Currently using 4.4 Percent CPU and 11.09 Percent Memory
     Hard disk is 25 Percent full
     Is currently: db_slave, memcache, rabbitmq_slave, appengine
@@ -201,7 +201,7 @@ Status of node at 128.111.179.147:
     Current State: Preparing to run AppEngine apps if needed
     Hosting the following apps: guestbook
     The number of AppServers for app guestbook is: 1
-Status of node at 128.111.179.149:
+Status of node at 129.111.179.149:
     Currently using 4.7 Percent CPU and 12.22 Percent Memory
     Hard disk is 23 Percent full
     Is currently: db_slave, memcache, rabbitmq_slave, appengine
@@ -210,16 +210,16 @@ Status of node at 128.111.179.149:
     Current State: Preparing to run AppEngine apps if needed
     Hosting the following apps: guestbook
     The number of AppServers for app guestbook is: 1
-Status of node at 128.111.179.146:
+Status of node at 129.111.179.146:
     Currently using 4.7 Percent CPU and 11.81 Percent Memory
     Hard disk is 25 Percent full
     Is currently: db_slave, memcache, rabbitmq_slave, appengine
-    Database is at 128.111.179.146
+    Database is at 129.111.179.146
     Is in cloud: cloud1
     Current State: Preparing to run AppEngine apps if needed
     Hosting the following apps: guestbook
     The number of AppServers for app guestbook is: 1
-Status of node at 128.111.179.145:
+Status of node at 129.111.179.145:
     Currently using 4.6 Percent CPU and 11.13 Percent Memory
     Hard disk is 25 Percent full
     Is currently: db_slave, memcache, rabbitmq_slave, appengine
@@ -228,20 +228,20 @@ Status of node at 128.111.179.145:
     Current State: Preparing to run AppEngine apps if needed
     Hosting the following apps: guestbook
     The number of AppServers for app guestbook is: 1
-Status of node at 128.111.179.150:
+Status of node at 129.111.179.150:
     Currently using 4.8 Percent CPU and 11.52 Percent Memory
     Hard disk is 25 Percent full
     Is currently: db_slave, memcache, rabbitmq_slave, appengine
-    Database is at 128.111.179.150
+    Database is at 129.111.179.150
     Is in cloud: cloud1
     Current State: Preparing to run AppEngine apps if needed
     Hosting the following apps: guestbook
     The number of AppServers for app guestbook is: 1
-Status of node at 128.111.179.148:
+Status of node at 129.111.179.148:
     Currently using 4.2 Percent CPU and 11.19 Percent Memory
     Hard disk is 25 Percent full
     Is currently: db_slave, memcache, rabbitmq_slave, appengine
-    Database is at 128.111.179.148
+    Database is at 129.111.179.148
     Is in cloud: cloud1
     Current State: Preparing to run AppEngine apps if needed
     Hosting the following apps: guestbook
@@ -267,7 +267,7 @@ Copying over app
 Updating AppController
 Please wait for your app to start up.
 
-Your app can be reached at the following URL: http://128.111.179.144/apps/guestbook
+Your app can be reached at the following URL: http://129.111.179.144/apps/guestbook
 ```
 
 Navigate on your host machine's browser to this address to interact with your app.
