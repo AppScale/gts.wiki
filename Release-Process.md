@@ -64,17 +64,6 @@ Image is ready:
 outer-haven:~ cgb$ ec2-describe-images -o self | grep ami-52912a3b
 IMAGE   ami-52912a3b    userid/appscale1.6.3      userid    available       private         x86_64  machine aki-6a0cf803                    ebs     paravirtual     xen
 ```
-Xen Image
--------------
-TODO
-
-KVM Image
--------------
-TODO
-
-VirtualBox Image
--------------
-TODO
 
 Version Tags
 -------------
