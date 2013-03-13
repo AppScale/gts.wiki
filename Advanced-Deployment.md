@@ -13,7 +13,7 @@ In order to host your applications, AppScale employs the following components:
 -  **Login**: The primary machine that is used to route users to their Google App Engine applications. Note that this differs from the load balancer - many machine can run load balancers and route users to their applications, but only one machine is reported to the cloud administrator when running `appscale up` and `appscale deploy`.
 -  **ZooKeeper**: Hosts metadata needed to implement database-agnostic transaction support.
 -  **Shadow**: Queries the other nodes in the system to record their state and ensure that they are still running all the services they are supposed to be running.
--  **RabbitMQ**: Implements Task Queue API support via the RabbitMQ message bus service.
+-  **TaskQueue**: Implements Task Queue API support via the RabbitMQ message bus service and celery scheduling service.
 -  **Open**: The machine runs nothing by default, but the shadow machine can dynamically take over this node to use it as needed.
 
 ## What happens by default?
