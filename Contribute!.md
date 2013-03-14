@@ -1,6 +1,6 @@
 Contributions are gladly welcomed for AppScale. Here's the process to follow when making contributions:
 
-1. Find an issue [[(from this list)|https://trello.com/board/1-6-7/50f5bb310ba122ea1e000db7]] that we currently aren't working on that you want to take on. Create an account, assign it to yourself, and drag it to "Checked out". Feel free to ask us on #appscale on freenode.net if any of the issues there are unclear.
+1. Find an issue [[(from this list)|https://trello.com/board/1-6-9/513f57d7d9d10aba2d00351c]] that we currently aren't working on that you want to take on. Create an account, assign it to yourself, and drag it to "Checked out". Feel free to ask us on #appscale on freenode.net if any of the issues there are unclear.
 2. Clone down your fork
 3. Create a thoughtfully named topic branch to contain your change
 4. Hack away
