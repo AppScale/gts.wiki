@@ -22,7 +22,7 @@ To register an AppScale virtual machine (VM) with vagrant, execute the following
 ```
 mkdir -p ~/appscale
 cd ~/appscale
-vagrant box add appscale1.6.8 /your/path/to/appscale-1.6.8.box
+vagrant box add appscale1.6.8 http://download.appscale.com/download/AppScale%201.6.8%20VirtualBox%20Image
 vagrant init
 ```
 
