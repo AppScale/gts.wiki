@@ -21,7 +21,8 @@ Also make sure that the VMs can talk to each other over any port. If you're in E
 If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip this step - you've already got AppScale installed! Otherwise, log into each of your virtual machines and run:
 
 ```
-wget -O - http://bootstrap.appscale.com | sudo sh
+sudo su
+wget -O - http://bootstrap.appscale.com | sh
 ```
 
 to install AppScale from source. Grab a cup of coffee while this runs, as it can take between 20-45 minutes (depending on the speed of your VMs and network).
