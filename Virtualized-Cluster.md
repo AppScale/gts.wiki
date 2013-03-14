@@ -8,10 +8,11 @@ Begin by launching as many virtual machines as you'd like to use for your AppSca
 
 ## Step 2: Install AppScale if necessary
 
-If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip this step - you've already got AppScale installed! Otherwise, log into each of your virtual machines (lucid 64 bit) and run:
+If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip this step - you've already got AppScale installed! Otherwise, log into each of your virtual machines (Ubuntu Lucid 64-bit) and run:
 
 ```
-wget -O - http://bootstrap.appscale.com | sudo sh
+sudo su
+wget -O - http://bootstrap.appscale.com | sh
 ```
 
 to install AppScale from source. Grab a cup of coffee while this runs, as it can take between 20-45 minutes (depending on the speed of your VMs and network).
