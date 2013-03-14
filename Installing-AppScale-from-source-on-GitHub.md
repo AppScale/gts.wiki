@@ -1,7 +1,8 @@
 In a clean Ubuntu Lucid virtual machine, begin by running the following:
 
 ```
-wget -O - http://bootstrap.appscale.com | sudo sh
+sudo su
+wget -O - http://bootstrap.appscale.com | sh
 ```
 
 This grabs a script which does the following:
