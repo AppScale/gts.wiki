@@ -1,6 +1,7 @@
-We've moved over to [[Trello|https://trello.com/board/1-6-8/5119884f4c06d0c0600005d1]]! Here's links to Trello boards with the features we're working on for the current release and for previous releases:
+We've moved over to [[Trello|https://trello.com/board/1-6-9/513f57d7d9d10aba2d00351c]]! Here's links to Trello boards with the features we're working on for the current release and for previous releases:
 
-* [[AppScale 1.6.8 (in progress)|https://trello.com/board/1-6-8/5119884f4c06d0c0600005d1]]
+* [[AppScale 1.6.9 (in progress) |https://trello.com/board/1-6-9/513f57d7d9d10aba2d00351c]]
+* [[AppScale 1.6.8|https://trello.com/board/1-6-8/5119884f4c06d0c0600005d1]]
 * [[AppScale 1.6.7|https://trello.com/board/1-6-7/50f5bb310ba122ea1e000db7]]
 
 ***
