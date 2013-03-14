@@ -17,7 +17,7 @@ sudo gem install vagrant
 
 ## Step 4: Register the Image with Vagrant 
 
-To register an AppScale virtual machine (VM) with vagrant, execute the following (updating the version numbers as appropriate and specifying the path to the downloaded VM):
+To register an AppScale virtual machine (VM) with vagrant, execute the following:
 
 ```
 mkdir -p ~/appscale
