@@ -23,6 +23,26 @@ Now that you know what transactions look like to users, let's talk about how we 
 
 ## Transaction Support
 
+In AppScale, we want to provide transactions with the same semantics that Google App Engine provides, but for any database that our database-agnostic layer (AppDB) supports. To do this, we need to be able to atomically acquire and release locks, so we leverage [[ZooKeeper|http://zookeeper.apache.org/]] to do this for us.
+
+Let's look at a transaction a user writes and see how this gets converted to calls to our database-agnostic layer. Suppose we have a transaction that gets a counter, increments its value by one, and stores it back in the Datastore:
+
+```
+def boo():
+  counter1 = Counter.get_by_key_name("key1")
+  counter1.counter += 1
+  counter1.put()
+
+db.run_in_transaction(boo)
+```
+
+This transaction gets reduced into the following steps:
+
+1. BeginTransaction (called when `run_in_transaction` starts)
+2. Zero or more Puts, Gets, Queries, or Deletes (called by the user's function).
+3. CommitTransaction (called when `run_in_transaction` ends)
+
 ## Extending this for Cross-Group Transactions
+
 
 ## Conclusion
