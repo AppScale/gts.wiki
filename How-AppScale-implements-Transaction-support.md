@@ -42,7 +42,40 @@ This transaction gets reduced into the following steps:
 2. Zero or more Puts, Gets, Queries, or Deletes (called by the user's function).
 3. CommitTransaction (called when `run_in_transaction` ends)
 
+Let's break down each of those steps from the AppDB point of view.
+
+### Step 1: BeginTransaction
+
+Transactions are identified by the entity group that they operate on. AppDB begins by asking ZooKeeper for a sequential node (a node whose name ends in a monotonically increasing ID) with the following path:
+
+```
+/appscale/apps/appid/txn_ids/tx001
+```
+
+where `appid` is the name of the application we're running the transaction for, and `tx001` means this is the first transaction being performed (the `001` is sequentially given to us by ZooKeeper).
+
+### Step 2: Put, Get, Query, Delete
+
+`BeginTransaction` sets up the ZooKeeper path for the transaction, but doesn't actually acquire any locks. We acquire locks in response to puts, gets, and deletes. When a put, get, query, or delete happens, AppDB looks at the entity the operation is occurring on. If we don't have the lock for that entity, we check the "lock path" for the transaction, located at:
+
+```
+/appscale/apps/appid/txn_ids/tx001/lockpath
+```
+
+If the lock path doesn't exist (which it doesn't for the first operation), then we create it and set its value to the entity group we're operating on. If the lock path does exist, we look at its value and see if it's the same as the entity group we're operating on. If it is, we have the entity group locked and can safely operate on it. If it isn't the same, then that means we're trying to operate on more than one entity group, which isn't allowed in the standard transaction model, so we rollback the transaction and abort it.
+
+In our counter example, the `get_by_key_name` will call `get`, which causes the lock path to be created and set to `key1`. When the `put` happens, we look at the lock path, see that it exists and is set to `key1`, and thus proceed with the `put` operation.
+
+### Step 3: CommitTransaction
+
+Finally, the last step of a `db.run_in_transaction` is to commit the transaction. This is essentially the opposite of the `BeginTransaction` step, so we clean up all the transaction state we created earlier. We start by deleting the lock path from our transaction, as well as the sequential node we created earlier. Presuming that those delete operations succeed, we're good to go! 
+
+### Omitted Details
+
+For the sake of brevity and clarity, this example assumes that everything succeeded without any problems. We do implement rollback and transaction ID blacklisting for scenarios when there are problems acquiring ZooKeeper locks, or when a transaction tries to touch multiple entity groups. For the interested, we refer them to our detailed writeup on the transaction system.
+
 ## Extending this for Cross-Group Transactions
 
+Now that we've shown how AppScale implements transaction support within a single entity group, let's look at how we've expanded it to work on multiple entity groups (XG).
 
 ## Conclusion
