@@ -78,4 +78,51 @@ For the sake of brevity and clarity, this example assumes that everything succee
 
 Now that we've shown how AppScale implements transaction support within a single entity group, let's look at how we've expanded it to work on multiple entity groups (XG).
 
+Let's look at a cross-group transaction a user writes and see how this gets converted to calls to our database-agnostic layer. Suppose we have a transaction that gets two counters, in different entity groups, increments each one's value by one, and stores it back in the Datastore:
+
+```
+def boo():
+  counter1 = Counter.get_by_key_name("key1")
+  counter1.counter += 1
+  counter1.put()
+  counter2 = Counter.get_by_key_name("key2")
+  counter2.counter += 1
+  counter2.put()
+
+xg_on = db.create_transaction_options(xg=True)
+db.run_in_transaction_options(xg_on, boo)
+```
+
+Like before, this transaction gets reduced into the following steps:
+
+1. BeginTransaction
+2. Zero or more Puts, Gets, Queries, or Deletes
+3. CommitTransaction
+
+Let's break down what we change in AppDB to support cross-group transactions.
+
+### Step 1: BeginTransaction
+
+This step is mostly the same as before, but after we create the transaction path (with the sequential ID), we look in the BeginTransaction request and see if the user has specified `xg=True`. If they have, we create a ZooKeeper node at the following path and set its value to True:
+
+```
+/appscale/apps/appid/txn_ids/tx001/is_xg
+```
+
+### Step 2: Put, Get, Query, Delete
+
+Datastore operations occur very similarly as before, but now, instead of there being a lock path, we change it to be a "lock list path", which instead of being a pointer to one entity group, is now a list of pointers to entity groups. The new path is called:
+
+```
+/appscale/apps/appid/txn_ids/tx001/lock_list_path
+```
+
+Like before, if the lock path doesn't exist (which it doesn't for the first operation), then we create it and set its value to the entity group we're operating on. If the lock path does exist, we look at its value and see if it's the same as the entity group we're operating on. If it is, we have the entity group locked and can safely operate on it. If it isn't the same, then we look at the `is_xg` node we set earlier. If it doesn't exist, we're not in a XG transaction and this isn't allowed, so we abort. If it does exist and is set to True, then we are in an XG transaction. We then look at the number of locks in the lock list and see how many locks have been acquired (Google App Engine limits you to 5 locks for XG transactions). If acquiring this lock would push us over the limit, we abort the transaction. Otherwise, we add it to the lock list and write the new list back to ZooKeeper.
+
+In our counter example, the first `get_by_key_name` will call `get`, which causes the lock path to be created and set to `key1`. When the first `put` happens, we look at the lock list path, see that it exists and is set to `key1`, and thus proceed with the `put` operation. When the second `get_by_key_name` happens, we see that our entity group `key2` isn't in the lock list, but since `xg=True` is set, that's ok and we add `key2` to the lock list and proceed. The second `put` occurs, and we see that `key2` is in the lock list, so we proceed.
+
+### Step 3: CommitTransaction
+
+This step is also similar to the non-XG version, but here, instead of deleting the lock path, we delete the lock list path. Presuming that those delete operations succeed, we're good to go! 
+
 ## Conclusion
