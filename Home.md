@@ -30,6 +30,7 @@ Welcome to the AppScale wiki! Check out [[info on upcoming and past releases|Cha
 * [[Troubleshooting]]
 
 ## Check us out
+* [[Commercial Page|http://www.appscale.com]]
 * [[Our Community Page|http://community.appscale.com]]
 * [[Google Groups|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]]
 * [[YouTube|http://www.youtube.com/user/AppScaleSystems]]
