@@ -17,7 +17,9 @@ Here, our Counter has only one field, `counter`, which is an integer. This isn't
 counter = Counter(key_name=key, counter=0) 
 ```
 
-## Technologies Used
+And this instantiated object is referred to as an Entity. Entities are organized into Entity Groups, so we could implement a [[sharded counter|https://developers.google.com/live/shows/6969158/]] by creating a dozen counters within a single entity group (whose combined value is the current counter value). Standard transactions within Google App Engine operate within a single entity group, so you could operate on your individual counters for one sharded counter within a transaction, but you can't operate on counters for two sharded counters within one transaction.
+
+Now that you know what transactions look like to users, let's talk about how we make them work in AppScale.
 
 ## Transaction Support
 
