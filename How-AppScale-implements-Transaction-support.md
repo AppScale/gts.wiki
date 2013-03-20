@@ -126,3 +126,11 @@ In our counter example, the first `get_by_key_name` will call `get`, which cause
 This step is also similar to the non-XG version, but here, instead of deleting the lock path, we delete the lock list path. Presuming that those delete operations succeed, we're good to go! 
 
 ## Conclusion
+
+So that's a quick writeup on how transactions work in AppScale. For the adventurous who are looking to operate on more than 5 entity groups at a time, check out `appscale/AppDB/zkappscale/zktransaction.py` and look for:
+
+```
+MAX_GROUPS_FOR_XG = 5
+```
+
+and change that to your heart's content :)
