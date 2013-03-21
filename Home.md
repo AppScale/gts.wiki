@@ -11,9 +11,10 @@ Welcome to the AppScale wiki! Check out [[info on upcoming and past releases|Cha
 * [[Building a Ubuntu Lucid Image]]
 * [[Installing AppScale from source on GitHub]]
 
-## Customizing and Configuring AppScale
+## Advanced Topics
 * [[Manual Service Placement|Advanced-Deployment]]
 * [[Extending AppScale to Run Arbitrary Code]]
+* [[Using Spot Instances in EC2]]
 
 ## Learn about AppScale core components
 * [[AppController]]
@@ -23,6 +24,7 @@ Welcome to the AppScale wiki! Check out [[info on upcoming and past releases|Cha
 * [[DatastoreServer]]
 * [[AppDB]]
 * [[How AppScale implements the Google App Engine APIs]]
+* [[How AppScale implements Transaction support]]
 
 ## Other
 * [[How to Contribute|Contribute!]]
