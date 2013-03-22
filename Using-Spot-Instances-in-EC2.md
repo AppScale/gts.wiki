@@ -16,7 +16,7 @@ use_spot_instances: True
 Of course, if you don't want to run on an "m1.large" instance, change that to any of the [[instance names on this list|http://aws.amazon.com/ec2/instance-types/]]. Setting "use_spot_instances" to True is the key difference - this tells AppScale that we want to use Spot Instances, and to find out the optimal bid price on your behalf. Let's look at what happens when you start AppScale with "appscale up" as usual:
 
 ```
-
+boo
 ```
 
 You can see that the average price for a "m1.large" instance when I ran this was $0.08, and that we got our instance with a max bid price of $0.09 - both of these are quite a bit better than the On-Demand price of $0.24! You'll also note that these instances take quite a bit longer to get than their On-Demand equivalent - XXX seconds for the Spot Instance here versus about 30 seconds for an On-Demand Instance.
@@ -28,8 +28,10 @@ So that's how we can use Spot Instances in EC2, but what if I want to manually s
 ```
 instance_type: m1.large
 use_spot_instances: True
-max_spot_price: 
+max_spot_price: 2.00
 ```
+
+You'll still pay the market price for your instances, but if that increases, you won't lose your machines (instead, you'll just pay the increased price). The AWS video details this as being useful if you just need extra compute capacity and aren't too concerned with the price (as opposed to our Automatic Bidding scheme, in which we are concerned with price).
 
 ## A Caveat
 
