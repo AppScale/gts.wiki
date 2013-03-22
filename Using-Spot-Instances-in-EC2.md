@@ -89,3 +89,5 @@ No public IPs were able to be procured within the time limit
 In this case, we log into the AWS Console, click on "EC2", and then click on "Spot Instances". That shows the reason why we couldn't get Spot Instances - in the example above, it was "Capacity not available". We cancel our Spot Instance Request by clicking "Cancel" so that we don't get the instance (and thus get billed for it).
 
 ## Conclusion
+
+So that's a quick writeup on how to have AppScale use Spot Instances instead of On-Demand Instances in Amazon EC2. Since AppScale is open source, you can also change how the Automatic Billing scheme works, if you find that bidding 10% more than average doesn't suit your use case (or you'd like something more complex but still automated). For the adventurous, check out "appscale-tools/lib/agents/ec2_agent.py" and look at "get_optimal_spot_price". In there, you can make it do anything you like, as long as it returns a float (the price to use).
