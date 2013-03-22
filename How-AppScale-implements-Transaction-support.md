@@ -7,17 +7,17 @@ AppScale provides support for pluggable databases, allowing users to run their G
 The Google App Engine Datastore API lets users write Python, Java, or Go code to save and retrieve data. Let's start off with an example. First, we define a Model, representing a class we want to store in the Datastore:
 
 ```
-class Counter(db.Model):
-  counter = db.IntegerProperty(required=True)
+class BlogComment(db.Model):
+  text = db.StringProperty(required=True)
 ```
 
-Here, our Counter has only one field, `counter`, which is an integer. This isn't a new concept - ORM has been around for a while now, which is why it's nice that Google took this on instead of creating something drastically new. You can make a new Counter in your app by typing:
+Here, our Counter has only one field, `text`, which is a string. This isn't a new concept - ORM has been around for a while now, which is why it's nice that Google took this on instead of creating something drastically new. You can make a new BlogComment in your app by typing:
 
 ```
-counter = Counter(key_name=key, counter=0) 
+comment = BlogComment(key_name=key, text="hello") 
 ```
 
-And this instantiated object is referred to as an Entity. Entities are organized into Entity Groups, so we could implement a [[sharded counter|https://developers.google.com/live/shows/6969158/]] by creating a dozen counters within a single entity group (whose combined value is the current counter value). Standard transactions within Google App Engine operate within a single entity group, so you could operate on your individual counters for one sharded counter within a transaction, but you can't operate on counters for two sharded counters within one transaction.
+And this instantiated object is referred to as an Entity. Entities are organized into Entity Groups. Standard transactions within Google App Engine operate within a single entity group, so you could add and delete BlogComments for a single BlogPost within a transaction, but you can't operate on BlogComments across two BlogPosts within one transaction.
 
 Now that you know what transactions look like to users, let's talk about how we make them work in AppScale.
 
@@ -25,13 +25,13 @@ Now that you know what transactions look like to users, let's talk about how we 
 
 In AppScale, we want to provide transactions with the same semantics that Google App Engine provides, but for any database that our database-agnostic layer (AppDB) supports. To do this, we need to be able to atomically acquire and release locks, so we leverage [[ZooKeeper|http://zookeeper.apache.org/]] to do this for us.
 
-Let's look at a transaction a user writes and see how this gets converted to calls to our database-agnostic layer. Suppose we have a transaction that gets a counter, increments its value by one, and stores it back in the Datastore:
+Let's look at a transaction a user writes and see how this gets converted to calls to our database-agnostic layer. Suppose we have a transaction that retrieves a comment, changes its value, and stores it back in the Datastore:
 
 ```
 def boo():
-  counter1 = Counter.get_by_key_name("key1")
-  counter1.counter += 1
-  counter1.put()
+ comment1 = BlogComment.get_by_key_name("key1")
+ comment1.text = "new text"
+ comment1.put()
 
 db.run_in_transaction(boo)
 ```
@@ -72,7 +72,7 @@ Finally, the last step of a `db.run_in_transaction` is to commit the transaction
 
 ### Omitted Details
 
-For the sake of brevity and clarity, this example assumes that everything succeeded without any problems. We do implement rollback and transaction ID blacklisting for scenarios when there are problems acquiring ZooKeeper locks, or when a transaction tries to touch multiple entity groups. For the interested, we refer them to our detailed writeup on the transaction system.
+For the sake of brevity and clarity, this example assumes that everything succeeded without any problems. We do implement rollback and transaction ID blacklisting for scenarios when there are problems acquiring ZooKeeper locks, or when a transaction tries to touch multiple entity groups. For the interested, we refer them to our [[detailed writeup on the transaction system|http://cs.ucsb.edu/~ckrintz/abstracts/ieeecloud11.html]].
 
 ## Extending this for Cross-Group Transactions
 
@@ -82,12 +82,12 @@ Let's look at a cross-group transaction a user writes and see how this gets conv
 
 ```
 def boo():
-  counter1 = Counter.get_by_key_name("key1")
-  counter1.counter += 1
-  counter1.put()
-  counter2 = Counter.get_by_key_name("key2")
-  counter2.counter += 1
-  counter2.put()
+  comment1 = BlogComment.get_by_key_name("key1")
+  comment1.text = "new text 1"
+  comment1.put()
+  comment2 = BlogComment.get_by_key_name("key2")
+  comment2.text = "new text 2"
+  comment2.put()
 
 xg_on = db.create_transaction_options(xg=True)
 db.run_in_transaction_options(xg_on, boo)
