@@ -1,10 +1,10 @@
-AppScale is designed to make it easy to run over different databases. It does so by abstracting away the database itself through two interfaces: one that defines how the database should be started, and one that defines how to save and retrieve data. This document details how these interfaces are defined and how to extend AppScale to support a new database via an example (which we will call `mydb`).
+AppScale is designed to make it easy to run over different databases. It does so by abstracting away the database itself through two interfaces: one that defines how the database should be started, and one that defines how to save and retrieve data. This document details how these interfaces are defined and how to extend AppScale to support a new database via an example (which we will call "mydb").
 
-** Tip: In addition to these directions, check out how we implement support for HBase (`appscale/AppDB/hbase`), Hypertable (`appscale/AppDB/hypertable`), and Cassandra (`appscale/AppDB/cassandra`) for best practices when adding support for your database. **
+ProTip: In addition to these directions, check out how we implement support for HBase (appscale/AppDB/hbase), Hypertable (appscale/AppDB/hypertable`), and Cassandra (appscale/AppDB/cassandra) for best practices when adding support for your database.
 
 ## Step 1: Change the Build Script to Install Your Database
 
-When we build an AppScale virtual machine from source, we need to automatically build your new database as well. Open up `appscale/debian/appscale_install_functions.sh` and add a function named `installmydb`, which should define how to install your database. Next, open `appscale/debian/appscale_build.sh` and change this line:
+When we build an AppScale virtual machine from source, we need to automatically build your new database as well. Open up appscale/debian/appscale_install_functions.sh and add a function named "installmydb", which should define how to install your database. Next, open "appscale/debian/appscale_build.sh" and change this line:
 
 ```
 supported_dbs=(hbase hypertable mysql cassandra)
@@ -16,7 +16,7 @@ to be:
 supported_dbs=(hbase hypertable mysql cassandra mydb)
 ```
 
-to tell the build script that your database is officially supported. Continue by opening `appscale/debian/appscale_install.sh` and after the `core)` section, add in your database:
+to tell the build script that your database is officially supported. Continue by opening appscale/debian/appscale_install.sh and after the "core)" section, add in your database:
 
 ```
   core)
@@ -32,7 +32,7 @@ to tell the build script that your database is officially supported. Continue by
     installcassandra # and the other DBs
 ```
 
-Of course, be sure to actually test that this works! Build a clean Ubuntu Lucid VM, run `bash appscale_build.sh` and make sure your database is installed.
+Of course, be sure to actually test that this works! Build a clean Ubuntu Lucid VM, run "bash appscale_build.sh" and make sure your database is installed.
 
 ## Step 2: Tell AppScale How to Configure, Start, and Stop Your Database
 
@@ -42,7 +42,7 @@ Begin by creating a directory in AppDB named after your database:
 mkdir appscale/AppDB/mydb
 ```
 
-Next, create a file in that directory named `mydb_helper.rb`. This Ruby file needs to define the following functions:
+Next, create a file in that directory named "mydb_helper.rb". This Ruby file needs to define the following functions:
 
 
 `get_uaserver_ip()`
@@ -63,13 +63,13 @@ Next, create a file in that directory named `mydb_helper.rb`. This Ruby file nee
 
 ## Step 3: Tell AppScale How to Read and Write to Your Database
 
-Begin by creating an empty `__init__.py` file in your app's interface directory:
+Begin by creating an empty "__init__.py" file in your app's interface directory:
 
 ```
 touch appscale/AppDB/mydb/__init__.py
 ```
 
-Next, create a file named `mydb_interface.py` and create a class called `MyDBInterface` that subclasses `AppDBInterface`. Be sure to import that interface from [[dbinterface_batch|https://github.com/AppScale/appscale/blob/testing/AppDB/dbinterface_batch.py]] and not the older, slower dbinterface. Next, implement the following methods for your database:
+Next, create a file named "mydb_interface.py" and create a class called "MyDBInterface" that subclasses "AppDBInterface". Be sure to import that interface from [[dbinterface_batch|https://github.com/AppScale/appscale/blob/testing/AppDB/dbinterface_batch.py]] and not the older, slower dbinterface. Next, implement the following methods for your database:
 
 
 `batch_get_entity(self, table_name, row_key, column_names)`
@@ -86,7 +86,7 @@ Next, create a file named `mydb_interface.py` and create a class called `MyDBInt
 
 ## Step 4: Tell the AppScale Tools About Your Database
 
-To prevent users from running with a misspelled database name, the AppScale Tools only let users run databases that match a whitelist. Open up `appscale-tools/lib/common_functions.rb` and change this line:
+To prevent users from running with a misspelled database name, the AppScale Tools only let users run databases that match a whitelist. Open up appscale-tools/lib/common_functions.rb and change this line:
 
 ```
 VALID_TABLE_TYPES = ["hbase", "hypertable", "mysql", "cassandra"]
@@ -98,7 +98,7 @@ to include your database:
 VALID_TABLE_TYPES = ["hbase", "hypertable", "mysql", "cassandra", "mydb"]
 ```
 
-You then will be good to go when you execute `appscale-run-instances` or `appscale up` with your new database name specified! Make sure that you can run AppScale with your database on one node and four nodes, in a cluster deployment and in a cloud deployment. Try the guestbook app for an easy app that does puts and queries, and the hawkeye-python app for a more sophisticated app that does puts, gets, queries, and deletes.
+You then will be good to go when you execute "appscale-run-instances" or "appscale up" with your new database name specified! Make sure that you can run AppScale with your database on one node and four nodes, in a cluster deployment and in a cloud deployment. Try the guestbook app for an easy app that does puts and queries, and the hawkeye-python app for a more sophisticated app that does puts, gets, queries, and deletes.
 
 ## Step 5: Send Us a Pull Request!
 
