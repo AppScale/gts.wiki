@@ -15,6 +15,7 @@ Welcome to the AppScale wiki! Check out [[info on upcoming and past releases|Cha
 * [[Manual Service Placement|Advanced-Deployment]]
 * [[Extending AppScale to Run Arbitrary Code]]
 * [[Using Spot Instances in EC2]]
+* [[Adding an Additional Database]]
 
 ## Learn about AppScale core components
 * [[AppController]]
