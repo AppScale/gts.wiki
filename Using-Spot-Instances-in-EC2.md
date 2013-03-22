@@ -9,11 +9,11 @@ Before continuing, you should be familiar with [[how to deploy AppScale with On-
 Spot Instances in EC2 require the user to specify what the maximum price they're willing to pay for the machines is. Choosing a price is a bit of a black art - this YouTube video from AWS talks about when you'd want to bid very low compared to the On-Demand price, near the On-Demand price, and when you'd bid much more than it. In general, the video details a number of AWS customers who bid "whatever everyone else is bidding", which tends to be about 80% less than the On-Demand price (quite a bit of savings!). With this piece of knowledge, we've implemented Spot Instance support in AppScale with what we call "Automatic Bidding". Here, we query the average bid price for the instance type you want to run on, and to avoid market fluctuations resulting in you losing your machines, we bid slightly higher than that (10%, to be specific). All you need to do is set these two variables in your AppScalefile:
 
 ```
-instance_type: m1.large
+instance_type: c1.xlarge
 use_spot_instances: True
 ```
 
-Of course, if you don't want to run on an "m1.large" instance, change that to any of the [[instance names on this list|http://aws.amazon.com/ec2/instance-types/]]. Setting "use_spot_instances" to True is the key difference - this tells AppScale that we want to use Spot Instances, and to find out the optimal bid price on your behalf. Let's look at what happens when you start AppScale with "appscale up" as usual:
+Of course, if you don't want to run on an "c1.xlarge" instance, change that to any of the [[instance names on this list|http://aws.amazon.com/ec2/instance-types/]]. Setting "use_spot_instances" to True is the key difference - this tells AppScale that we want to use Spot Instances, and to find out the optimal bid price on your behalf. Let's look at what happens when you start AppScale with "appscale up" as usual:
 
 ```
 outer-haven:ec2 cgb$ appscale up
@@ -51,7 +51,7 @@ AppScale successfully started!
 View status information about your AppScale deployment at http://ec2-184-73-112-3.compute-1.amazonaws.com/status
 ```
 
-You can see that the average price for a "m1.large" instance when I ran this was $0.08, and that we got our instance with a max bid price of $0.09 - both of these are quite a bit better than the On-Demand price of $0.24! You'll also note that these instances take quite a bit longer to get than their On-Demand equivalent - 321 seconds for the Spot Instance here versus about 30 seconds for an On-Demand Instance.
+You can see that the average price for a "c1.xlarge" instance when I ran this was $0.08, and that we got our instance with a max bid price of $0.09 - both of these are quite a bit better than the On-Demand price of $0.24! You'll also note that these instances take quite a bit longer to get than their On-Demand equivalent - 321 seconds for the Spot Instance here versus about 30 seconds for an On-Demand Instance.
 
 ## Spot Instance Support With Manual Bidding
 
