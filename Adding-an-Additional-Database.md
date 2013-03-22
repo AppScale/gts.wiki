@@ -86,7 +86,7 @@ Next, create a file named "mydb_interface.py" and create a class called "MyDBInt
 
 ## Step 4: Tell the AppScale Tools About Your Database
 
-To prevent users from running with a misspelled database name, the AppScale Tools only let users run databases that match a whitelist. Open up [[appscale-tools/lib/common_functions.rb|https://github.com/AppScale/appscale-tools/blob/master/lib/parse_args.py]] and change this line:
+To prevent users from running with a misspelled database name, the AppScale Tools only let users run databases that match a whitelist. Open up [[appscale-tools/lib/parse_args.py|https://github.com/AppScale/appscale-tools/blob/master/lib/parse_args.py]] and change this line:
 
 ```
 ALLOWED_DATASTORES = ["hbase", "hypertable", "cassandra"]
