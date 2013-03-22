@@ -95,7 +95,7 @@ ALLOWED_DATASTORES = ["hbase", "hypertable", "cassandra"]
 to include your database:
 
 ```
-VALID_TABLE_TYPES = ["hbase", "hypertable", "cassandra", "mydb"]
+ALLOWED_DATASTORES = ["hbase", "hypertable", "cassandra", "mydb"]
 ```
 
 You then will be good to go when you execute "appscale-run-instances" or "appscale up" with your new database name specified! Make sure that you can run AppScale with your database on one node and four nodes, in a cluster deployment and in a cloud deployment. Try the guestbook app for an easy app that does puts and queries.
