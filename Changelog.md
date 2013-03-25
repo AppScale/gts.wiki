@@ -1,4 +1,4 @@
-We've moved over to [[Trello|https://trello.com/board/1-6-9/513f57d7d9d10aba2d00351c]]! Here's links to Trello boards with the features we're working on for the current release and for previous releases:
+We've moved over to [[Trello|https://trello.com/board/1-6-9/513f57d7d9d10aba2d00351c]]. Here's links to Trello boards with the features we're working on for the current release and for previous releases:
 
 * [[AppScale 1.6.9 (in progress) |https://trello.com/board/1-6-9/513f57d7d9d10aba2d00351c]]
 * [[AppScale 1.6.8|https://trello.com/board/1-6-8/5119884f4c06d0c0600005d1]]
@@ -25,7 +25,7 @@ Issues Slated for Fixing in AppScale 1.6.6 (due on 01/21/13)
 * [[AppController does not revive properly|https://github.com/AppScale/appscale/issues/33]] [[(pull request closed)|https://github.com/AppScale/appscale/pull/215]](merged into appscale/testing)
 
 Release Status:
-* Released!
+* Released
 
 Issues Fixed in AppScale 1.6.5 (due on 12/18/12)
 * [[Update Java AppServer to 1.7.3|https://github.com/AppScale/appscale/issues/138]] (merged into appscale/testing)
@@ -38,7 +38,7 @@ Issues Fixed in AppScale 1.6.5 (due on 12/18/12)
 * [[Hypertable does not start when db_master != node1|https://github.com/AppScale/appscale/issues/158]] (merged into appscale/testing)
 
 Release Status:
-* Released!
+* Released
 * [[Xen|http://appscale.cs.ucsb.edu/appscale_files/appscale-1.6.5-xen.tar.gz]], [[KVM|http://appscale.cs.ucsb.edu/appscale_files/appscale-1.6.5-kvm.tar.gz]], and [[Eucalyptus 3|http://appscale.cs.ucsb.edu/appscale_files/appscale-1.6.5-euca.tar.gz]] images available
 * Public EC2 ami is ami-0d21ac64
 
@@ -55,7 +55,7 @@ Issues Fixed in AppScale 1.6.4 (due on 11/21/12):
 * [[Datastore v2, with scalable query support|https://github.com/AppScale/appscale/pull/89]]
 
 Release Status:
-* All issues above fixed, merged into appscale/testing
+* Released
 * Testing done on Xen, Euca3, EC2
 * Building public AMI (ami-cfdc5aa6)
 * Released on 11/20/12
@@ -67,8 +67,7 @@ Issues Fixed in AppScale 1.6.3 (due on 10/31/12):
 * [[Bad applications crash appscale|https://github.com/AppScale/appscale/issues/57]]
 
 Release Status: 
-* All issues above fixed, merged into appscale/testing
+* Released
 * Golden Commit Picked (3f957d034d5d0017526393010c97e01b9d6e80d0)
 * Testing done on Xen, Euca3, EC2
 * Building public AMI (done)
-* Released on 10/31/12
