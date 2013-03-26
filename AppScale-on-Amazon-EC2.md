@@ -8,7 +8,7 @@ You'll need a machine that has the AppScale Tools installed on it to run AppScal
 
 ## Step 2: Configure and start AppScale
 
-Begin by creating an AppScale configuration file:
+In the machine on which the tools are installed, create an AppScale configuration file:
 
 ```
 appscale init cloud
