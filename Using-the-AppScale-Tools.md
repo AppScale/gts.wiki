@@ -46,7 +46,15 @@ View status information about your AppScale deployment at http://192.168.10.2/st
 This produces output similar to the following:
 
 ```
-boo
+outer-haven:two-vms cgb$ appscale deploy ~/sample-apps/python/guestbook
+Enter your desired e-mail address: chris@appscale.com
+Uploading guestbook
+We have reserved guestbook for your app
+Creating remote directory to copy app into
+Tarring application
+Copying over application
+Please wait for your app to start serving.
+Your app can be reached at the following URL: http://192.168.10.2:8080
 ```
 
 ## Removing Apps from AppScale
@@ -54,7 +62,18 @@ boo
 This produces output similar to the following:
 
 ```
-boo
+outer-haven:two-vms cgb$ appscale remove guestbook
+Are you sure you want to remove this application? (Y/N) yes
+Please wait for your app to shut down.
+Done shutting down guestbook
+```
+
+Of course, if you remove an application that doesn't exist or isn't running, that will fail:
+
+```
+outer-haven:two-vms cgb$ appscale remove guestbook2
+Are you sure you want to remove this application? (Y/N) yes
+The given application is not currently running.
 ```
 
 ## Seeing How AppScale is Doing
@@ -62,7 +81,17 @@ boo
 This produces output similar to the following:
 
 ```
-boo
+outer-haven:two-vms cgb$ appscale status
+Status of node at 192.168.10.2:
+    Currently using 6.5 Percent CPU and 66.33 Percent Memory
+    Hard disk is 7 Percent full
+    Is currently: load_balancer, shadow, db_master, zookeeper, login, memcache, taskqueue_master, appengine
+    Database is at 192.168.10.2
+    Is in cloud: cloud1
+    Current State: Preparing to run AppEngine apps if needed
+    Hosting the following apps: none
+
+View status information about your AppScale deployment at http://192.168.10.2/status
 ```
 
 ## Logging into Your AppScale VMs
@@ -70,7 +99,23 @@ boo
 This produces output similar to the following:
 
 ```
-boo
+outer-haven:two-vms cgb$ appscale ssh
+Linux appscale-image0 2.6.32-38-server #83-Ubuntu SMP Wed Jan 4 11:26:59 UTC 2012 x86_64 GNU/Linux
+Ubuntu 10.04.4 LTS
+
+Welcome to the Ubuntu Server!
+ * Documentation:  http://www.ubuntu.com/server/doc
+
+53 packages can be updated.
+45 updates are security updates.
+
+New release 'precise' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+Welcome to your Vagrant-built virtual machine.
+You have new mail.
+Last login: Wed Mar 27 15:38:13 2013 from 192.168.10.1
+root@appscale-image0:~#
 ```
 
 ## Getting Logs from Your AppScale Deployment
@@ -78,7 +123,42 @@ boo
 This produces output similar to the following:
 
 ```
-boo
+outer-haven:two-vms cgb$ appscale logs ~/Desktop/my-logs
+Successfully copied logs to /Users/cgb/Desktop/my-logs
+outer-haven:two-vms cgb$ tree ~/Desktop/my-logs/
+/Users/cgb/Desktop/my-logs/
+└── 192.168.10.2
+    └── appscale
+        ├── app___apichecker-19997.log
+        ├── app___apichecker-19998.log
+        ├── app___apichecker-19999.log
+        ├── app___guestbook-20000.log
+        ├── appmanagerserver-49934.log
+        ├── autoscale.log
+        ├── blobstore-6106.log
+        ├── celery-apichecker-9999.log
+        ├── celery-guestbook-9999.log
+        ├── celery_workers
+        │   ├── apichecker.log
+        │   └── guestbook.log
+        ├── controller-17443.log
+        ├── datastore_server-4000.log
+        ├── datastore_server-4001.log
+        ├── ejabberd-4369.log
+        ├── haproxy-9999.log
+        ├── iaas_manager-17444.log
+        ├── loadbalancer-8000.log
+        ├── loadbalancer-8001.log
+        ├── loadbalancer-8002.log
+        ├── memcached-11211.log
+        ├── monitr-8003.log
+        ├── neptune_manager-17445.log
+        ├── rabbitmq-5672.log
+        ├── taskqueue-64839.log
+        ├── uaserver-4343.log
+        └── zoo_keeper-2181.log
+
+3 directories, 27 files
 ```
 
 ## Stopping AppScale
@@ -86,7 +166,11 @@ boo
 This produces output similar to the following:
 
 ```
-boo
+outer-haven:two-vms cgb$ appscale down
+Terminating instances in a virtualized cluster with keyname appscale
+Shutting down AppScale API services at 192.168.10.2
+Terminated AppScale on 1 machines.
+Successfully shut down your AppScale deployment.
 ```
 
 ## Conclusion
