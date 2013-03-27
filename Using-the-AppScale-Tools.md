@@ -172,6 +172,24 @@ outer-haven:two-vms cgb$ tree ~/Desktop/my-logs/
 
 Typically if you're having problems starting AppScale, you'll want to check out the "controller-17443.log" file on each node to make sure that the AppController was able to start up all the needed API services on its own machine. If you're running into problems with your App Engine app, check out "app___appname*.log", where "appname" is the app id you set for your app in your app.yaml or appengine-web.xml file.
 
+If you want to "tail" logs instead of copying them over, you can use "appscale tail id file", where "id" is an integer corresponding to the id of the VM you want to tail from and "file-regex" is the file in "/var/log/appscale" you want to tail. So if you want to tail the AppController logs on your head node, you could run "appscale tail 0 'controller*'" (since "controller-17443.log" matches "controller*"). Since tailing the AppController logs on the head node is the most common use case of this command, just running "appscale tail" is shorthand for "appscale tail 0 'controller*'". Let's demonstrate with an example:
+
+```
+
+outer-haven:two-vms cgb$ appscale tail
+/usr/lib/ruby/1.8/openssl/ssl.rb:166: warning: using default DH parameters.
+/usr/lib/ruby/1.8/webrick/https.rb:25: warning: SSL session is not started yet.
+warning: peer certificate won't be verified in this SSL session
+/usr/lib/ruby/1.8/openssl/ssl.rb:166: warning: using default DH parameters.
+/usr/lib/ruby/1.8/webrick/https.rb:25: warning: SSL session is not started yet.
+scp: /tmp/*.log: No such file or directory
+[Wed Mar 27 21:52:36 +0100 2013] UAServer port open on 192.168.10.2 - using it!
+[Wed Mar 27 21:52:36 +0100 2013] Starting appengine - pbserver is at [192.168.10.2]
+[Wed Mar 27 21:52:36 +0100 2013] CPU used: 6.9, mem used: 92.15
+[Wed Mar 27 21:52:36 +0100 2013] Not enough memory is free to spawn up a new python27 AppServer (92.15 memory used > 90.0 maximum)
+-- Control-C --
+```
+
 ## Stopping AppScale
 
 Once you're done running AppScale and you want to tear it down, run "appscale down". If running in a cloud deployment, this terminates the machines that "appscale up" created, but if running in a cluster deployment, this stops all the API services we started when we ran "appscale up". This produces output similar to the following:
