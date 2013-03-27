@@ -174,7 +174,7 @@ Typically if you're having problems starting AppScale, you'll want to check out 
 
 ## Stopping AppScale
 
-This produces output similar to the following:
+Once you're done running AppScale and you want to tear it down, run "appscale down". If running in a cloud deployment, this terminates the machines that "appscale up" created, but if running in a cluster deployment, this stops all the API services we started when we ran "appscale up". This produces output similar to the following:
 
 ```
 outer-haven:two-vms cgb$ appscale down
@@ -183,5 +183,3 @@ Shutting down AppScale API services at 192.168.10.2
 Terminated AppScale on 1 machines.
 Successfully shut down your AppScale deployment.
 ```
-
-## Conclusion
