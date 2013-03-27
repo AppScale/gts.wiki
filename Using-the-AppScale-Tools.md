@@ -129,7 +129,7 @@ root@appscale-image0:~#
 
 ## Getting Logs from Your AppScale Deployment
 
-This produces output similar to the following:
+For debugging AppScale (or if you're just curious what AppScale does to host your apps), you can take a look at the logs that AppScale creates. These logs are stored at "/var/log/appscale" on each of your VMs, so you could use "appscale ssh" to log into each of your machines and examine the logs individually there. However, this can be a bit of a hassle, especially if you want to e-mail us the logs to look over, so we provide "appscale logs location" to automatically gather your logs and copy them to "location". This produces output similar to the following:
 
 ```
 outer-haven:two-vms cgb$ appscale logs ~/Desktop/my-logs
@@ -169,6 +169,8 @@ outer-haven:two-vms cgb$ tree ~/Desktop/my-logs/
 
 3 directories, 27 files
 ```
+
+Typically if you're having problems starting AppScale, you'll want to check out the "controller-17443.log" file on each node to make sure that the AppController was able to start up all the needed API services on its own machine. If you're running into problems with your App Engine app, check out "app___appname*.log", where "appname" is the app id you set for your app in your app.yaml or appengine-web.xml file.
 
 ## Stopping AppScale
 
