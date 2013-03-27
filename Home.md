@@ -20,6 +20,7 @@ Get [[info on upcoming releases|https://trello.com/board/1-6-9/513f57d7d9d10aba2
 * [[Installing AppScale from source on GitHub]]
 
 ## Advanced Topics
+* [[Using the AppScale Tools]]
 * [[Manual Service Placement|Advanced-Deployment]]
 * [[Extending AppScale to Run Arbitrary Code]]
 * [[Using Spot Instances in EC2]]
