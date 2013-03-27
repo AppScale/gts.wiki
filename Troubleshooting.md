@@ -20,7 +20,11 @@ If you're using Spot Instances (you've set "use_spot_instances : True" in your A
 
 ## AppScale on Eucalyptus
 
+When running on Eucalyptus, if there are no virtual machines available, AppScale won't be able to start up. For example, if you tell AppScale to run over 8 machines, and you only have 6 available, then that won't work! In this case, you'll see a message from the tools saying "Spawning 7 virtual machines" (since we spawn one machine and delegate the responsibility of starting up the other 7 to it), and the tools will eventually crash, since the AppController won't be able to get the remaining 7 machines. In this case, the solution is simple - make sure you have enough virtual machines available before you start AppScale! In Eucalyptus, an administrator can find out how many virtual machines are free by running "euca-describe-availability-zones verbose".
+
 ## Forcefully cleaning up AppScale state
+
+If, for some reason, running "appscale down" isn't able to terminate your AppScale deployment, you can 
 
 Log into all nodes and run the following:
 
