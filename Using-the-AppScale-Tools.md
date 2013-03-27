@@ -4,6 +4,7 @@ We strive to make it really easy to run Google App Engine applications over your
 
 ## Making an AppScalefile
 
+The AppScale Tools use a configuration file, that we call an AppScalefile, to let you specify how many machines you want to run over, how to set up API services, and so on. To create an AppScalefile, run "appscale init cloud" if you're deploying over Amazon EC2 or Eucalyptus, or "appscale init cluster" if running over a virtualized cluster. That will create an AppScalefile in the current working directory, which you can edit if you want to change how AppScale is deployed.
 
 ## Starting AppScale
 
