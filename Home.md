@@ -13,6 +13,7 @@ Get [[info on upcoming and past releases|Changelog]] and other info here!
 * [[Amazon EC2|AppScale-on-Amazon-EC2]]
 * [[Eucalyptus|AppScale-on-Eucalyptus]]
 * [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
+* [[Troubleshooting]]
 
 ## Building AppScale Xen/KVM virtual machine images
 * [[Building a Ubuntu Lucid Image]]
@@ -37,7 +38,6 @@ Get [[info on upcoming and past releases|Changelog]] and other info here!
 ## Other
 * [[How to Contribute|Contribute!]]
 * [[Feature Wish List|Wish-List]]
-* [[Troubleshooting]]
 
 ## Check us out
 * [[Commercial Page|http://www.appscale.com]]
