@@ -46,7 +46,7 @@ View status information about your AppScale deployment at http://192.168.10.2/st
 This produces output similar to the following:
 
 ```
-
+boo
 ```
 
 ## Removing Apps from AppScale
@@ -54,7 +54,7 @@ This produces output similar to the following:
 This produces output similar to the following:
 
 ```
-
+boo
 ```
 
 ## Seeing How AppScale is Doing
@@ -62,7 +62,7 @@ This produces output similar to the following:
 This produces output similar to the following:
 
 ```
-
+boo
 ```
 
 ## Logging into Your AppScale VMs
@@ -70,7 +70,7 @@ This produces output similar to the following:
 This produces output similar to the following:
 
 ```
-
+boo
 ```
 
 ## Getting Logs from Your AppScale Deployment
@@ -78,7 +78,7 @@ This produces output similar to the following:
 This produces output similar to the following:
 
 ```
-
+boo
 ```
 
 ## Stopping AppScale
@@ -86,7 +86,7 @@ This produces output similar to the following:
 This produces output similar to the following:
 
 ```
-
+boo
 ```
 
 ## Conclusion
