@@ -43,7 +43,7 @@ View status information about your AppScale deployment at http://192.168.10.2/st
 
 ## Deploying Apps to AppScale
 
-This produces output similar to the following:
+Once you've got AppScale started, you can deploy Google App Engine applications to it. This produces output similar to the following:
 
 ```
 outer-haven:two-vms cgb$ appscale deploy ~/sample-apps/python/guestbook
@@ -57,9 +57,18 @@ Please wait for your app to start serving.
 Your app can be reached at the following URL: http://192.168.10.2:8080
 ```
 
+Of course, the app has to exist at the path you're pointing "deploy" at. If it doesn't exist, you'll get a message like this:
+
+```
+outer-haven:two-vms cgb$ appscale deploy ~/baz
+Couldn't find an app.yaml or appengine-web.xml file in /Users/cgb/baz
+```
+
+For Java apps, make sure you point "appscale deploy" at the directory that contains your "war" directory (not the "war" directory itself). If you don't, you'll get the same error message as above.
+
 ## Removing Apps from AppScale
 
-This produces output similar to the following:
+Once you decide you no longer want to have AppScale host an application, you can run "appscale remove appname" to remove that app (presuming that your app was called "appname"). This produces output similar to the following:
 
 ```
 outer-haven:two-vms cgb$ appscale remove guestbook
@@ -68,7 +77,7 @@ Please wait for your app to shut down.
 Done shutting down guestbook
 ```
 
-Of course, if you remove an application that doesn't exist or isn't running, that will fail:
+If you remove an application that doesn't exist or isn't running, that will fail:
 
 ```
 outer-haven:two-vms cgb$ appscale remove guestbook2
@@ -78,7 +87,7 @@ The given application is not currently running.
 
 ## Seeing How AppScale is Doing
 
-This produces output similar to the following:
+You can also use the AppScale Tools to query the status of your AppScale deployment, by running "appscale status". This produces output similar to the following:
 
 ```
 outer-haven:two-vms cgb$ appscale status
@@ -96,7 +105,7 @@ View status information about your AppScale deployment at http://192.168.10.2/st
 
 ## Logging into Your AppScale VMs
 
-This produces output similar to the following:
+AppScale runs over Ubuntu Lucid virtual machines. Should you need to log into the machines for any reason, you can run "appscale ssh integer" to log into the machine with id "integer" as root. Since "appscale ssh 0" is the most common machine to log into, you can also use "appscale ssh" as shorthand for "appscale ssh 0". This produces output similar to the following:
 
 ```
 outer-haven:two-vms cgb$ appscale ssh
