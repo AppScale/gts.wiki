@@ -18,7 +18,27 @@ AppScalefile successfully created! Be sure to customize it for your particular c
 Once you've got your AppScalefile set up, you can start a new AppScale deployment by running "appscale up". This produces output similar to the following:
 
 ```
+outer-haven:two-vms cgb$ appscale up
+Starting AppScale 1.6.8 over a virtualized cluster.
+Log in to your head node: ssh -i /Users/cgb/.appscale/appscale.key root@192.168.10.2
+Copying over local copy of AppScale from ~/appscale
+Head node successfully initialized at 192.168.10.2. It is now starting up cassandra.
+Copying over deployment credentials
+Starting AppController at 192.168.10.2
+Please wait for the AppController to finish pre-processing tasks.
 
+Please wait for AppScale to prepare your machines for use.
+AppController just started
+UserAppServer is at 192.168.10.2
+Enter your desired admin e-mail address: chris@appscale.com
+Enter new password:
+Confirm password:
+Creating new user account chris@appscale.com
+Creating new user account chris@192.168.10.2
+Your XMPP username is chris@192.168.10.2
+Granting admin privileges to chris@appscale.com
+AppScale successfully started!
+View status information about your AppScale deployment at http://192.168.10.2/status
 ```
 
 ## Deploying Apps to AppScale
@@ -70,4 +90,3 @@ This produces output similar to the following:
 ```
 
 ## Conclusion
-
