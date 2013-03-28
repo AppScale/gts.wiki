@@ -2,7 +2,7 @@
 
 We strive to make it really easy to run Google App Engine applications over your virtualized clusters, private clouds, or in public clouds. To do this, we give you a simple tool set, called the AppScale Tools, that will handle starting up App Engine apps for you as well as all the services that they need to run at scale. This post details how to use the AppScale Tools and what functions they provide to administer your AppScale cloud.
 
-Of course, if you run into any problems with the AppScale Tools, feel free to join us on IRC (#appscale on freenode.net) and ask away!
+Of course, if you run into any problems with the AppScale Tools, feel free to join us on [[IRC (#appscale on freenode.net)|http://webchat.freenode.net/?channels=appscale&uio=d4]] and ask away!
 
 ## Making an AppScalefile
 
