@@ -207,8 +207,8 @@ Successfully shut down your AppScale deployment.
 If you'd like to use any of the above commands but don't want to have an AppScalefile in your current working directory, you can use the following commands:
 
 ```
-appscale init --> N/A
-appscale up --> appscale-run-instances
+appscale init --> N/A (since AppScalefiles aren't used here)
+appscale up --> appscale-add-keypair (if on a virtualized cluster), then appscale-run-instances
 appscale deploy --> appscale-upload-app
 appscale remove --> appscale-remove-app
 appscale status --> appscale-describe-instance
