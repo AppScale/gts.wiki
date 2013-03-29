@@ -11,7 +11,7 @@ class BlogComment(db.Model):
   text = db.StringProperty(required=True)
 ```
 
-Here, our Counter has only one field, `text`, which is a string. This isn't a new concept - ORM has been around for a while now, which is why it's nice that Google took this on instead of creating something drastically new. You can make a new BlogComment in your app by typing:
+Here, our BlogComment has only one field, `text`, which is a string. This isn't a new concept - ORM has been around for a while now, which is why it's nice that Google took this on instead of creating something drastically new. You can make a new BlogComment in your app by typing:
 
 ```
 comment = BlogComment(key_name=key, text="hello") 
