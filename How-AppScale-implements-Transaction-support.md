@@ -64,7 +64,7 @@ where `appid` is the name of the application we're running the transaction for, 
 
 If the lock path doesn't exist (which it doesn't for the first operation), then we create it and set its value to the entity group we're operating on. If the lock path does exist, we look at its value and see if it's the same as the entity group we're operating on. If it is, we have the entity group locked and can safely operate on it. If it isn't the same, then that means we're trying to operate on more than one entity group, which isn't allowed in the standard transaction model, so we rollback the transaction and abort it.
 
-In our counter example, the `get_by_key_name` will call `get`, which causes the lock path to be created and set to `key1`. When the `put` happens, we look at the lock path, see that it exists and is set to `key1`, and thus proceed with the `put` operation.
+In our BlogComment example, the `get_by_key_name` will call `get`, which causes the lock path to be created and set to `key1`. When the `put` happens, we look at the lock path, see that it exists and is set to `key1`, and thus proceed with the `put` operation.
 
 ### Step 3: CommitTransaction
 
@@ -78,7 +78,7 @@ For the sake of brevity and clarity, this example assumes that everything succee
 
 Now that we've shown how AppScale implements transaction support within a single entity group, let's look at how we've expanded it to work on multiple entity groups (XG).
 
-Let's look at a cross-group transaction a user writes and see how this gets converted to calls to our database-agnostic layer. Suppose we have a transaction that gets two counters, in different entity groups, increments each one's value by one, and stores it back in the Datastore:
+Let's look at a cross-group transaction a user writes and see how this gets converted to calls to our database-agnostic layer. Suppose we have a transaction that gets two comments, in different entity groups, updates their text, and stores it back in the Datastore:
 
 ```
 def boo():
@@ -119,7 +119,7 @@ Datastore operations occur very similarly as before, but now, instead of there b
 
 Like before, if the lock path doesn't exist (which it doesn't for the first operation), then we create it and set its value to the entity group we're operating on. If the lock path does exist, we look at its value and see if it's the same as the entity group we're operating on. If it is, we have the entity group locked and can safely operate on it. If it isn't the same, then we look at the `is_xg` node we set earlier. If it doesn't exist, we're not in a XG transaction and this isn't allowed, so we abort. If it does exist and is set to True, then we are in an XG transaction. We then look at the number of locks in the lock list and see how many locks have been acquired (Google App Engine limits you to 5 locks for XG transactions). If acquiring this lock would push us over the limit, we abort the transaction. Otherwise, we add it to the lock list and write the new list back to ZooKeeper.
 
-In our counter example, the first `get_by_key_name` will call `get`, which causes the lock path to be created and set to `key1`. When the first `put` happens, we look at the lock list path, see that it exists and is set to `key1`, and thus proceed with the `put` operation. When the second `get_by_key_name` happens, we see that our entity group `key2` isn't in the lock list, but since `xg=True` is set, that's ok and we add `key2` to the lock list and proceed. The second `put` occurs, and we see that `key2` is in the lock list, so we proceed.
+In our comment example, the first `get_by_key_name` will call `get`, which causes the lock path to be created and set to `key1`. When the first `put` happens, we look at the lock list path, see that it exists and is set to `key1`, and thus proceed with the `put` operation. When the second `get_by_key_name` happens, we see that our entity group `key2` isn't in the lock list, but since `xg=True` is set, that's ok and we add `key2` to the lock list and proceed. The second `put` occurs, and we see that `key2` is in the lock list, so we proceed.
 
 ### Step 3: CommitTransaction
 
