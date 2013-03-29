@@ -6,7 +6,7 @@ Before continuing, you should be familiar with [[how to deploy AppScale with On-
 
 ## Spot Instance Support With Automatic Bidding
 
-Spot Instances in EC2 require the user to specify what the maximum price they're willing to pay for the machines is. Choosing a price is a bit of a black art as [[this YouTube video from AWS|http://www.youtube.com/watch?v=WD9N73F3Fao]] describes. Using our "Automatic Bidding" support, the AppScale Tools query the current bid price and adds 10% (to improve your chance of acquiring the machines you need for your AppScale cloud).  To use this option, update these two variables in the AppScalefile that is automatically generated for you via the *appscale init* command.
+Spot Instances in EC2 require the user to specify what the maximum price they're willing to pay for the machines is. Choosing a price is a bit of a black art as [[this YouTube video from AWS|http://www.youtube.com/watch?v=WD9N73F3Fao]] describes. Using our "Automatic Bidding" support, the AppScale Tools query the current bid price and adds 10% (to improve your chance of acquiring the machines you need for your AppScale cloud).  To use this option, update these two variables in the AppScalefile that is automatically generated for you via the *appscale init cloud* command.
 
 ```
 instance_type: c1.xlarge
