@@ -67,4 +67,6 @@ IMAGE   ami-52912a3b    userid/appscale1.6.3      userid    available       priv
 
 Version Tags
 -------------
-Create tags for appscale and appscale-tools with the new version number.
+Create tags for appscale and appscale-tools with the new version number
+
+Also update the appscale-bootstrap app with the new version number once the release has gone live.
