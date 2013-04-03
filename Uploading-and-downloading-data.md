@@ -1,7 +1,7 @@
 This document describes how to use the bulk uploader and downloader for AppScale. This includes being able to download data from Google App Engine and moving data into AppScale, and vice versa. This feature has been supported since AppScale 1.6.5. To download and upload data in GAE see [[here|https://developers.google.com/appengine/docs/python/tools/uploadingdata]].
 
 ##Download Data##
-To download entities of a specific kind from AppScale run the following command (either on a VM that has AppScale on it, or checkout the code on your local machine):
+To download entities of a specific kind from AppScale run the following command (either on a VM that has AppScale installed on it, or [[checkout the code on your local machine|https://github.com/AppScale/appscale]]):
 ```
  $> $APPSCALE_HOME/AppServer/appcfg.py download_data 
                   --filename <output_filename> 
