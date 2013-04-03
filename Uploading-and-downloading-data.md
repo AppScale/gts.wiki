@@ -45,4 +45,4 @@ $> $APPSCALE_HOME/AppServer/appcfg.py upload_data
 ```
 
 ##Current Limitations##
-AppScale does not have application statistics (coming soon!) so you have to specify the entity kind. The lack of statistics means that it does sequential downloading of the entities, so it may take a while if you have a boatload of entities.
+AppScale does not have application statistics (coming soon!) so you have to specify the entity kind. The lack of statistics means that it does sequential downloading of the entities, so it may take a while if you have a boatload of entities. Parallel downloading will be supported as soon as we get kind statistics.
