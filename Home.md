@@ -21,13 +21,14 @@ Get [[info on upcoming releases|https://trello.com/board/1-6-9/513f57d7d9d10aba2
 
 ## Advanced Topics
 * [[Using the AppScale Tools]]
+* [[Uploading and downloading data]]
 * [[Manual Service Placement|Advanced-Deployment]]
 * [[Extending AppScale to Run Arbitrary Code]]
 * [[Using Spot Instances in EC2]]
 * [[Adding an Additional Database]]
 * [[How AppScale implements the Google App Engine APIs]]
 * [[How AppScale implements Transaction support]]
-* [[App Isolation]]
+
 
 ## Learn about AppScale core components
 * [[AppController]]
