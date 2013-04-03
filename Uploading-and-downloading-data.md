@@ -34,7 +34,7 @@ $> $APPSCALE_HOME/AppServer/appcfg.py upload_data
                   --auth_domain appscale
 ```
 ###Example###
-For the sample guestbook application using the download file from the previous example:
+For the sample guestbook application using the download file from the previous example to another deployment of AppScale:
 ```
 $> $APPSCALE_HOME/AppServer/appcfg.py upload_data 
                   --filename guestbook_Greeting.dat
