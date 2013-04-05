@@ -26,13 +26,13 @@ When running on Eucalyptus, if there are no virtual machines available, AppScale
 
 ## Forcefully cleaning up AppScale state
 
-If, for some reason, running "appscale down" isn't able to terminate your AppScale deployment, you can bring your VMs back to a pristine state by logging into each of your VMs and running:
+If, for some reason, running "appscale down" isn't able to terminate your AppScale deployment, you can bring your VMs back to a pristine state by running:
 
 ```
-ruby /root/appscale/AppController/terminate.rb
+appscale clean
 ```
 
-This script forcefully kills all of the AppScale-related processes, and you can ignore the output it produces. You can double-check that AppScale has been stopped by verifying that there are no Python, Java, or Ruby processes running (by running "ps ax | grep python"). Since it doesn't clean up local state wherever you ran the AppScale Tools from, they may complain that you need to set the "force" flag to continue. You can do this by setting "force : True" in your AppScalefile.
+This script forcefully kills all of the AppScale-related processes.
 
 ## Debugging AppScale Deployments
 
