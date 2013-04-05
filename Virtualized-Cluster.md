@@ -52,7 +52,7 @@ And you should see output resembling the following:
 ```
 Starting AppScale 1.6.9 over a virtualized cluster.
 Log in to your head node: ssh -i /Users/cgb/.appscale/appscale.key root@192.168.33.10
-Head node successfully initialized at 192.168.33.10. It is now starting up hypertable.
+Head node successfully initialized at 192.168.33.10. It is now starting up cassandra.
 Copying over deployment credentials
 Starting AppController at 192.168.33.10
 Please wait for the AppController to finish pre-processing tasks.
