@@ -21,7 +21,7 @@ Be sure to store the auto-generated root password in a safe and secure place.
 ## Step 2: Connecting to your Rackspace VM
 SSH into your newly created cloud server
   1. The SSH link located on the right will launch your default terminal with an SSH session
-  1. Accept the RSA key and enter the server’s root password
+  1. Accept the RSA key and enter the server’s root password.
      Note: You may also SSH into your server by finding the public IP address and using your terminal to create a secure connection. 
 
 ## Step 3: Cloning AppScale and AppScale Tools
