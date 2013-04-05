@@ -8,10 +8,7 @@ Download and install VirtualBox on your host machine using [[these instructions|
 
 ## Step 2: Install Vagrant
 
-Download and install Vagrant on your host machine using [[these directions|http://docs.vagrantup.com/v1/docs/getting-started/index.html]]. In most cases, it's as simple as running:
-```
-sudo gem install vagrant
-```
+Download and install Vagrant on your host machine using [[these directions|http://docs.vagrantup.com/v2/installation/]].
 
 ## Step 3: Register the Image with Vagrant 
 
