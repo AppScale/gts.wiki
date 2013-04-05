@@ -11,6 +11,7 @@ Get [[info on upcoming releases|https://trello.com/board/1-6-9/513f57d7d9d10aba2
 * [[VirtualBox|AppScale-on-VirtualBox]]
 * [[Virtualized Cluster|Virtualized-Cluster]]
 * [[Amazon EC2|AppScale-on-Amazon-EC2]]
+* [[Rackspace|AppScale-on-Rackspace]]
 * [[Eucalyptus|AppScale-on-Eucalyptus]]
 * [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
 * [[Troubleshooting]]
