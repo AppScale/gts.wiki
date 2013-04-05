@@ -1,3 +1,6 @@
+AppScale can deploy on Rackspace Cloud to provide you with a quick, simple way to run AppScale on a public cloud. Follow the directions below to deploy AppScale on a single node in Rackspace.
+
+
 ## Step 1: Setting up your Rackspace VM
 1. Sign up / Sign in to the Rackspace Cloud Control Panel
 
