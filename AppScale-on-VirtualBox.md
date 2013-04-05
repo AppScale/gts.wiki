@@ -20,7 +20,7 @@ To register an AppScale virtual machine (VM) with vagrant, execute the following
 ```
 mkdir -p ~/appscale
 cd ~/appscale
-vagrant box add appscale1.6.8 http://download.appscale.com/download/AppScale%201.6.8%20VirtualBox%20Image
+vagrant box add appscale1.6.9 http://download.appscale.com/download/AppScale%201.6.9%20VirtualBox%20Image
 vagrant init
 ```
 
@@ -80,25 +80,25 @@ appscale up
 And you should see output resembling the following:
 
 ```
-About to start AppScale over a non-cloud environment.
-New secret key is ****************************C0nY
-Log in to your head node: ssh -i /root/.appscale/appscale.key root@192.168.33.10
-{"table"=>"cassandra", "replication"=>"1", "keypath"=>"appscale.key", "keyname"=>"appscale", "hostname"=>"192.168.33.10", "autoscale"=>"true", "ips"=>"", "group"=>"appscale", "appengine"=>"1"}
-Head node successfully created at 192.168.33.10. It is now starting up cassandra via the command line arguments given.
-Generating certificate and private key
-Starting server at 192.168.33.10
-Please wait for the controller to finish pre-processing tasks.
+Starting AppScale 1.6.9 over a virtualized cluster.
+Log in to your head node: ssh -i /Users/cgb/.appscale/appscale.key root@192.168.33.10
+Head node successfully initialized at 192.168.33.10. It is now starting up hypertable.
+Copying over deployment credentials
+Starting AppController at 192.168.33.10
+Please wait for the AppController to finish pre-processing tasks.
 
 Please wait for AppScale to prepare your machines for use.
 AppController just started
-Starting up Load Balancer
-Run instances: UserAppServer is at 192.168.33.10
-...
-Your user account has been created successfully.
-Your XMPP username is a@192.168.33.10
-Please wait for AppScale to finish starting up.
-No app uploaded. Use appscale-upload-app to upload an app later.
-The status of your AppScale instance is at the following URL: http://192.168.33.10/status
+UserAppServer is at 192.168.33.10
+Enter your desired admin e-mail address: chris@appscale.com
+Enter new password:
+Confirm password:
+Creating new user account chris@appscale.com
+Creating new user account chris@192.168.33.10
+Your XMPP username is chris@192.168.33.10
+Granting admin privileges to chris@appscale.com
+AppScale successfully started!
+View status information about your AppScale deployment at http://192.168.33.10/status
 ```
 
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Next, you can deploy Google App Engine applications by running:
