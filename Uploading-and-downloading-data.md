@@ -26,7 +26,7 @@ To download entities of a specific kind from AppScale run the following command 
                   --batch_size <max_batch_size>
 ```
 ###Flags explained###
-filename: The name of the file to which the data will be place. If the file already exists the download will fail.
+filename: The name of the file to which the data will be placed. If the file already exists the download will fail.
 
 url: The remote_api path of your application. Go to your application first to find out what IP/port you're using.
 
