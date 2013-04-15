@@ -51,6 +51,12 @@ For the guestbook sample application:
 ```
 Here we are downloading the Greeting kind from our guestbook application. The url points to the remote_api path. In this example guestbook was the first application that was uploaded to AppScale so it's on port 8080 (subsequent apps increment this port by one). We are downloading in batches of 10 entities. 
 
+### Generating Kind Statistics ###
+As of AppScale 1.7.0 you no longer have to specify the kind. The caveat is that statistics must be generated first. AppScale does this generation every 24 hours, or you can force a tabulation by ssh'ing into your head node and do the following:
+```
+cd /root/appscale/AppDB
+python groomer.py
+```
 ##Upload Data##
 To upload data to your AppScale application:
 ```
@@ -80,8 +86,5 @@ $> $APPSCALE_HOME/AppServer/appcfg.py upload_data
                   --kind Greeting
                   --auth_domain appscale
 ```
-
-##Current Limitations##
-AppScale does not have application statistics (coming soon!) so you have to specify the entity kind. The lack of statistics means that it does sequential downloading of the entities, so it may take a while if you have a boatload of entities. Parallel downloading will be supported as soon as we get kind statistics.
 
 Please report any issues you have to our issues page or tell someone on our IRC channel at #appscale on freenode.net.
