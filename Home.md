@@ -5,7 +5,7 @@ Eucalyptus as well as Xen and KVM. It has been developed and is maintained
 by AppScale Systems, Inc., in Santa Barbara. It supports the Python, Java, and Go
 Google App Engine platforms.
 
-Get [[info on upcoming releases|https://trello.com/board/1-7-0/515f17ce976f70e80e0049db]] here!
+Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 
 ## Running AppScale
 * [[VirtualBox|AppScale-on-VirtualBox]]
