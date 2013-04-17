@@ -70,3 +70,5 @@ Version Tags
 Create tags for appscale and appscale-tools with the new version number
 
 Also update the appscale-bootstrap app with the new version number once the release has gone live.
+
+Update the "Fast Start" page on http://www.appscale.com/whyappscale with the new AMI.
