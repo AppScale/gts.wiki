@@ -29,7 +29,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Adding an Additional Database]]
 * [[How AppScale implements the Google App Engine APIs]]
 * [[How AppScale implements Transaction support]]
-
+* [[Logging in AppScale]]
 
 ## Learn about AppScale core components
 * [[AppController]]
