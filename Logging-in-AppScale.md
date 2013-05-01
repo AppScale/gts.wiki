@@ -91,11 +91,72 @@ So here, we skip sending the logs if we're in the API Checker app (which gets st
 Shipping off logs in the Java AppServer happens in a very similar fashion as in the Python AppServer, with the main difference being that the Java AppServer doesn't buffer up all the log lines for a single web request. That means we have to send them off one at a time, which does not perform as nicely as the Python version, but is not the end of the world. The code looks pretty similar (in [[LocalLogService.java|https://github.com/AppScale/appscale/blob/testing/AppServer_Java/src/com/google/appengine/api/log/dev/LocalLogService.java]]):
 
 ```
-boo
+  public synchronized void addAppLogLine(String requestId, long time, int level, String message)
+  {
+    if (message == null)
+    {
+      return;
+    }
+    LogServicePb.LogLine line = new LogServicePb.LogLine();
+    line.setTime(time);
+    line.setLevel(level);
+    line.setLogMessage(message);
+
+    // Send the log to the Admin Console for later viewing
+    HashMap<String, Object> logHash = new HashMap<String, Object>();
+    logHash.put("timestamp", time / 1e6);
+    logHash.put("level", level);
+    logHash.put("message", message);
+    HashMap<String, Object>[] logList = new HashMap[1];
+    logList[0] = logHash;
+
+    Gson gson = new Gson();
+    HashMap<String, Object> data = new HashMap<String, Object>();
+    data.put("service_name", System.getProperty("APPLICATION_ID"));
+    data.put("logs", logList);
+
+    InputStream inStream = null;
+    BufferedInputStream buf = null;
+    InputStreamReader inStreamReader = null;
+    BufferedReader bufferedReader = null;
+    Runtime r = Runtime.getRuntime();
+    String result = null;
+    String base64Data = DatatypeConverter.printBase64Binary(gson.toJson(data).getBytes());
+    // finally, send the logs!
+    // omitted for space concerns
 ```
+
+This Java code once again packages up the log level, message, and timestamp, sending it off to the AppDashboard. As each Python or Java App Engine app uniquely identifies itself via its appid, we can use it to pass logs from any App Engine app to the AppDashboard and not have to worry about anything else!
 
 ## Logging in the AppController
 
-## Future Work
+The above scheme is great for web service applications, but we thought it would be great if other services could leverage the automation that this system provides. With that, we expand our dispatching service, the AppController, to also send its logs to the AppDashboard. We augment our logger to batch up its logs into an Array, which it can then send to the AppDashboard:
 
-## Conclusion
+```
+  # Sends all of the logs that have been buffered up to the Admin Console for
+  # viewing in a web UI.
+  def flush_log_buffer()
+    APPS_LOCK.synchronize {
+      encoded_logs = JSON.dump({
+        'service_name' => 'appcontroller',
+        'host' => my_node.public_ip,
+        'logs' => @@logs_buffer,
+      })
+
+      url = URI.parse("https://#{get_login.private_ip}/logs/upload")
+      http = Net::HTTP.new(url.host, url.port)
+      http.use_ssl = true
+      response = http.post(url.path, encoded_logs,
+        {'Content-Type'=>'application/json'})
+
+      Djinn.log_debug("Wrote #{@@logs_buffer.length} logs!")
+      @@logs_buffer = []
+    }
+  end
+```
+
+This code is fairly straightforward - just like before, it grabs all the logs (which have been nicely batched up for us), gets them into the right JSON format for the AppDashboard, and ships them off. As the AppController is service-aware, it batches up logs until the AppDashboard is started, and then ships them off. This means that when AppScale starts up, there's initially about 200 logs batched up, but once AppScale gets to a steady state, it sends only about half a dozen log messages every 30 seconds. We're working on optimizations here to not send all these logs at once, but like in the Python AppServer, split them up into batches.
+
+## Conclusion and Future Work
+
+This covers how the Python and Java AppServers send their logs to the new AppDashboard web UI, as well as how we extend this to also include support for our AppController daemon. In the future, we're looking to expand this to include other AppScale system services, like our database-agnostic layer ([[AppDB]]). We'd love to have a hand on it, so feel free to join us in [[#appscale on freenode.net|http://webchat.freenode.net/?channels=appscale&uio=d4]] and let us know what you think!
