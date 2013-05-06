@@ -14,6 +14,21 @@ handlers:
 - url: /.*
   script: guestbook.py
 ```
+
+If you are running a java application then you need to update your web.xml to contain the following in your web-app xml tags:
+```
+     <servlet>
+        <display-name>Remote API Servlet</display-name>
+        <servlet-name>RemoteApiServlet</servlet-name>
+        <servlet-class>com.google.apphosting.utils.remoteapi.RemoteApiServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RemoteApiServlet</servlet-name>
+        <url-pattern>/_ah/remote_api</url-pattern>
+    </servlet-mapping>
+```
+
 ##Download Data##
 To download entities of a specific kind from AppScale run the following command (either on a VM that has AppScale installed on it, or [[checkout the code on your local machine|https://github.com/AppScale/appscale]]):
 ```
