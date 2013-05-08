@@ -42,22 +42,9 @@ Once the source files have successfully downloaded, start the build process by n
   bash appscale_build.sh
 ```
 
-You have successfully installed AppScale on Rackspace! To initialize AppScale navigate to `~/appscale-tools/bin` and execute command `./appscale init cluster` to create your AppScalefile. Edit your AppScalefile with the appropriate configuration variables save and quit. Run command `./appscale up` and AppScale will automatically deploy with the configuration you supplied. 
-
-
 ## Step 5: Configure and start AppScale
 
-In the machine on which the tools are installed, create an AppScale configuration file:
-
-```
-appscale init cloud
-```
-
-Next, start AppScale by running:
-
-```
-appscale up
-```
+You have successfully installed AppScale on Rackspace! To initialize AppScale navigate to `~/appscale-tools/bin` and execute command `./appscale init cluster` to create your AppScalefile. Edit your AppScalefile with the appropriate configuration variables save and quit. Run command `./appscale up` and AppScale will automatically deploy with the configuration you supplied. 
 
 Next, you can deploy Google App Engine applications by running:
 
