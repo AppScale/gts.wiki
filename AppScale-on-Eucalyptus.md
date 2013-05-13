@@ -4,15 +4,15 @@ AppScale can deploy on Eucalyptus to provide you with a quick, simple way to run
 
 ## Step 1: Upload an AppScale image to Eucalyptus
 
-[[Download AppScale 1.6.9|http://download.appscale.com/download/AppScale%201.6.9%20Eucalyptus%20Image]]. It should contain the following:
-  * `appscale1.6.9/root.img`: The AppScale disk image.
-  * `appscale1.6.9/vmlinuz-2.6.27-7-server`: The kernel image for Linux 2.6.27-7
-  * `appscale1.6.9/initrd.img-2.6.27-7-server`: The ramdisk image for Linux 2.6.27-7
+[[Download AppScale 1.7.0|http://download.appscale.com/download/AppScale%201.7.0%20Eucalyptus%20Image]]. It should contain the following:
+  * `appscale1.7.0/root.img`: The AppScale disk image.
+  * `appscale1.7.0/vmlinuz-2.6.27-7-server`: The kernel image for Linux 2.6.27-7
+  * `appscale1.7.0/initrd.img-2.6.27-7-server`: The ramdisk image for Linux 2.6.27-7
 
 Since you will only need to upload the image to Eucalyptus a single time (and won't need it afterwards), we place it in ~/Desktop for now:
 
 ```
-mv appscale1.6.9 ~/Desktop/
+mv appscale1.7.0 ~/Desktop/
 ```
 
 Adding the AppScale image into Eucalyptus is no different than adding any other image, so our directions for doing so will closely mirror those on the [[Eucalyptus page|http://open.eucalyptus.com/wiki/Documentation]]. Begin by sourcing the `eucarc` file that came with your Eucalyptus admin credentials (if you don't have them, fetch them from `https://<your.cloud.server>:8443/`).
@@ -30,7 +30,7 @@ Also, Eucalyptus will unload the image you give it to /tmp by default. Therefore
 Upload the kernel image to Eucalyptus (specify `arch` to be `x86_64` and respond with `y` to any `Are you sure` questions):
 
 ```
-euca-bundle-image -i appscale1.6.9/vmlinuz-2.6.27-7-server --kernel true
+euca-bundle-image -i appscale1.7.0/vmlinuz-2.6.27-7-server --kernel true
 euca-upload-bundle -b AS-kernel-x86_64.kern-bucket -m /tmp/vmlinuz-2.6.27-7-server.manifest.xml
 euca-register AS-kernel-x86_64.kern-bucket/vmlinuz-2.6.27-7-server.manifest.xml
 ```
@@ -47,7 +47,7 @@ IMAGE   eki-C98517F6
 Remember this kernel image id for later use (here it is `eki-C98517F6`). Next, upload your ramdisk image into Eucalyptus:
 
 ```
-euca-bundle-image -i appscale1.6.9/initrd.img-2.6.27-7-server --ramdisk true
+euca-bundle-image -i appscale1.7.0/initrd.img-2.6.27-7-server --ramdisk true
 euca-upload-bundle -b AS-initrd-x86_64.kern-bucket -m /tmp/initrd.img-2.6.27-7-server.manifest.xml
 euca-register AS-initrd-x86_64.kern-bucket/initrd.img-2.6.27-7-server.manifest.xml
 ```
@@ -65,7 +65,7 @@ Finally, upload the disk image into Eucalyptus and note the disk image id you ge
 Use this command to do so:
 
 ```
-euca-bundle-image -i appscale1.6.9/root.img --kernel eki-C98517F6 --ramdisk eri-16D118E2
+euca-bundle-image -i appscale1.7.0/root.img --kernel eki-C98517F6 --ramdisk eri-16D118E2
 euca-upload-bundle -b AS.img-bucket -m /tmp/root.img.manifest.xml
 euca-register AS.img-bucket/root.img.manifest.xml
 ```
@@ -113,7 +113,7 @@ appscale up
 And you should see output resembling the following:
 
 ```
-About to start AppScale 1.6.9 over a cloud environment with the euca tools with instance type m1.xlarge.
+About to start AppScale 1.7.0 over a cloud environment with the euca tools with instance type m1.xlarge.
 New secret key is ****************************9jxn
 Creating security group appscalegroup
 GROUP	appscalegroup	appscalegroup
