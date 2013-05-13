@@ -67,7 +67,7 @@ IMAGE   ami-52912a3b    userid/appscale1.6.3      userid    available       priv
 
 Version Tags
 -------------
-Create tags for appscale and appscale-tools with the new version number
+Send a pull request for appscale and appscale-tools to merge in the testing branch with the master branch. Once it's accepted, do a `git fetch org && git tag 1.X.Y && git push org --tags` on both appscale and appscale-tools.
 
 Also update the appscale-bootstrap app with the new version number once the release has gone live.
 
