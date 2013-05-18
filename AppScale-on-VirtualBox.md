@@ -32,7 +32,7 @@ The `vagrant init` command above creates a `Vagrantfile` in the current director
 which will set your VM's network to 192.168.33.10. Configure your new VM to use the base box you downloaded above
 
 ```
-config.vm.box = "appscale1.6.9"
+config.vm.box = "appscale1.7.0"
 ```
 
 and set it to use 2 GB of memory:
