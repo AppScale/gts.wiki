@@ -22,6 +22,7 @@ If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip t
 
 ```
 sudo su
+cd /root
 wget -O - http://bootstrap.appscale.com | sh
 ```
 
