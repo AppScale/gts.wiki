@@ -23,10 +23,10 @@ vagrant init
 
 ## Step 4: Configure and start your virtual machine
 
-The `vagrant init` command above creates a `Vagrantfile` in the current directory. Next, we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open `Vagrantfile` and uncomment the line 
+The `vagrant init` command above creates a `Vagrantfile` in the current directory. Next, we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open `Vagrantfile` and add the line
 
 ```
-# config.vm.network :hostonly, "192.168.33.10"
+config.vm.network :private_network, ip: "192.168.33.10"
 ```
 
 which will set your VM's network to 192.168.33.10. Configure your new VM to use the base box you downloaded above
@@ -38,7 +38,9 @@ config.vm.box = "appscale1.7.0"
 and set it to use 2 GB of memory:
 
 ```
-config.vm.customize ["modifyvm", :id, "--memory", 2048]
+config.vm.provider :virtualbox do |vb|
+  vb.customize ["modifyvm", :id, "--memory", "2048"]
+end
 ```
 
 Next, start your AppScale virtual machine, ssh into it, and change the root password:
