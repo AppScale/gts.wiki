@@ -8,7 +8,7 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 
 ## Step 3: Install the AppScale Tools
 
-You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `ec2-run-instances ami-b58be4dc` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in EC2, don't forget to power it off when you're done using it!
+You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `gcutil addinstance appscale1.7.0` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in EC2, don't forget to power it off when you're done using it!
 
 ## Step 4: Configure and start AppScale
 
