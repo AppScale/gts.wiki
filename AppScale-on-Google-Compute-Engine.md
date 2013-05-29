@@ -2,11 +2,15 @@
 
 AppScale can deploy on Google Compute Engine to provide you with a quick, simple way to run AppScale on a public cloud. Follow the directions below to deploy AppScale on a single node in Compute Engine, or see a YouTube version of these directions.
 
-## Step 1: Install the AppScale Tools
+## Step 1: Create an 'Installed' OAuth2.0 Credential
+
+## Step 2: Add the AppScale Image to Your Repository
+
+## Step 3: Install the AppScale Tools
 
 You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `ec2-run-instances ami-b58be4dc` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in EC2, don't forget to power it off when you're done using it!
 
-## Step 2: Configure and start AppScale
+## Step 4: Configure and start AppScale
 
 In the machine on which the tools are installed, create an AppScale configuration file:
 
@@ -21,10 +25,24 @@ min: 1
 max: 1
 ```
 
-Also, indicate that you want to use the public AppScale AMI:
+Specify that you want to use Google Compute Engine:
 
 ```
-machine: ami-b58be4dc
+infrastructure: 'gce'
+```
+
+Also, indicate that you want to use the AppScale machine image you added:
+
+```
+machine: appscale-1.7.0
+```
+
+Finally, include your credentials:
+
+```
+project: 'your alphanumeric project number'
+
+client_secrets: '~/my_installed_client_secrets.json'
 ```
 
 Next, start AppScale by running:
@@ -36,53 +54,13 @@ appscale up
 And you should see output resembling the following:
 
 ```
-outer-haven:ec2 cgb$ appscale up
-Machine image ami-b58be4dc does exist
-Starting AppScale 1.7.0 over the ec2 cloud.
-Verifying that keyname appscalecgb233 is not already registered.
-Creating key pair: appscalecgb233
-Creating security group: appscalecgb233
-Starting 1 machines with machine id ami-b58be4dc, with instance type m1.large, keyname appscalecgb233, in security group appscalecgb233
-Using on-demand instances
-Waiting for your instances to start...
-Waiting for your instances to start...
-Waiting for your instances to start...
-Started 1 on-demand instances in 44 seconds
-Please wait for your instance to boot up.
-Root login not enabled - enabling it now.
-Log in to your head node: ssh -i /Users/cgb/.appscale/appscalecgb233.key root@ec2-54-243-5-73.compute-1.amazonaws.com
-Head node successfully initialized at ec2-54-243-5-73.compute-1.amazonaws.com. It is now starting up cassandra.
-Copying over deployment credentials
-Starting AppController at ec2-54-243-5-73.compute-1.amazonaws.com
-Please wait for the AppController to finish pre-processing tasks.
 
-Please wait for AppScale to prepare your machines for use.
-UserAppServer is at ec2-54-243-5-73.compute-1.amazonaws.com
-Enter your desired admin e-mail address: chris@appscale.com
-Enter new password:
-Confirm password:
-Creating new user account chris@appscale.com
-Creating new user account chris@ec2-54-243-5-73.compute-1.amazonaws.com
-Your XMPP username is chris@ec2-54-243-5-73.compute-1.amazonaws.com
-Granting admin privileges to chris@appscale.com
-AppScale successfully started!
-View status information about your AppScale deployment at http://ec2-54-243-5-73.compute-1.amazonaws.com/status
 ```
 
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Alternatively, you can see the status of your AppScale deployment via the tools by running `appscale status`, which tells us the following:
 
 ```
 outer-haven:ec2 cgb$ appscale status
-Status of node at ec2-54-243-5-73.compute-1.amazonaws.com:
-    Currently using 9.5 Percent CPU and 19.68 Percent Memory
-    Hard disk is 51 Percent full
-    Is currently: load_balancer, shadow, db_master, zookeeper, login, memcache, taskqueue_master, appengine
-    Database is at ec2-54-243-5-73.compute-1.amazonaws.com
-    Is in cloud: cloud1
-    Current State: Preparing to run AppEngine apps if needed
-    Hosting the following apps: none
-
-View status information about your AppScale deployment at http://ec2-54-243-5-73.compute-1.amazonaws.com/status
 ```
 
 
@@ -97,18 +75,11 @@ And you should see output resembling the following:
 ```
 outer-haven:ec2 cgb$ appscale deploy ~/sample-apps/python/guestbook
 Enter your desired e-mail address: chris@appscale.com
-Uploading guestbook
-We have reserved guestbook for your app
-Creating remote directory to copy app into
-Tarring application
-Copying over application
-Please wait for your app to start serving.
-Your app can be reached at the following URL: http://ec2-54-243-5-73.compute-1.amazonaws.com:8080
 ```
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 3: Shutting Down AppScale and Terminating your Instance
+## Step 5: Shutting Down AppScale and Terminating your Instance
 
 Shut down your apps and AppScale deployment by running:
 
@@ -120,11 +91,6 @@ which will produce the following:
 
 ```
 outer-haven:ec2 cgb$ appscale down
-About to terminate instances spawned with keyname appscalecgb233
-Terminating instances: i-6446e708
-Deleting keyname appscalecgb233
-Deleting security group appscalecgb233
-Successfully shut down your AppScale deployment.
 ```
 
 ## Getting Help
