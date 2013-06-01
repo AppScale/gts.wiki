@@ -8,7 +8,7 @@ Begin by logging into the [[Google APIs Console|https://code.google.com/apis/con
 
 ## Step 2: Add the AppScale Image to Your Repository
 
-[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Next, add the AppScale 1.7.0 image to your image repository by running:
+[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.7.0 image to your image repository by running:
 
 ```
 gcutil addimage appscale-1.7.0 gs://appscale-gce-test-3/714e96417393513b00af91cd9ea1750148356edc.image.tar.gz
