@@ -4,11 +4,19 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 
 ## Step 1: Create an 'Installed' OAuth2.0 Credential
 
+Begin by logging into the [[Google APIs Console|https://code.google.com/apis/console]] and click on "Services". Make sure that Google Compute Engine is set to "ON". Next, click on "API Access". Click "Create an OAuth 2.0 client ID", and choose "Installed Application" for the Application Type. Make sure that the Installed Application Type is set to "Other" and click "Create Client ID". You should see a new entry added called "Client ID for installed applications". Click "Download JSON" and note where you download this file.
+
 ## Step 2: Add the AppScale Image to Your Repository
+
+[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Next, add the AppScale 1.7.0 image to your image repository by running:
+
+```
+gcutil addimage appscale-1.7.0 gs://appscale-gce-test-3/714e96417393513b00af91cd9ea1750148356edc.image.tar.gz
+```
 
 ## Step 3: Install the AppScale Tools
 
-You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `gcutil addinstance appscale1.7.0` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in EC2, don't forget to power it off when you're done using it!
+You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `gcutil addinstance appscale-1.7.0` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in EC2, don't forget to power it off when you're done using it!
 
 ## Step 4: Configure and start AppScale
 
@@ -40,8 +48,10 @@ machine: appscale-1.7.0
 Finally, include your credentials:
 
 ```
-project: 'your alphanumeric project number'
+# You can find this value at https://code.google.com/apis/console under "Project Number"
+project: 'your project number'
 
+# Set this to wherever you downloaded your client secrets in Step 1
 client_secrets: '~/my_installed_client_secrets.json'
 ```
 
