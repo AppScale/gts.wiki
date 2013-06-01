@@ -64,15 +64,58 @@ appscale up
 And you should see output resembling the following:
 
 ```
+outer-haven:gce cgb$ appscale up
+Your browser has been opened to visit:
 
+    https://accounts.google.com/o/oauth2/auth?scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcompute&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&response_type=code&client_id=projectid.apps.googleusercontent.com&access_type=offline
+
+If your browser is on a different machine then exit and re-run this
+application with the command-line parameter
+
+  --noauth_local_webserver
+
+Authentication successful.
+No handlers could be found for logger "oauth2client.util"
+Starting AppScale 1.7.0 over the gce cloud.
+Verifying that SSH key exists locally
+Starting 1 machines with machine id appscale-gce-test-3, with instance type n1-standard-1, keyname appscalecgb45, in security group appscalecgb45
+Waiting for your instances to start...
+Started 1 on-demand instances in 39 seconds
+Please wait for your instance to boot up.
+Root login not enabled - enabling it now.
+Log in to your head node: ssh -i /Users/cgb/.appscale/appscalecgb45.key root@173.255.114.30
+Copying over local copy of AppScale from ~/appscale
+Head node successfully initialized at 173.255.114.30. It is now starting up cassandra.
+Copying over deployment credentials
+Starting AppController at 173.255.114.30
+Please wait for the AppController to finish pre-processing tasks.
+
+Please wait for AppScale to prepare your machines for use.
+UserAppServer is at 173.255.114.30
+Using default admin username/password
+Creating new user account chris@appscale.com
+Creating new user account chris@173.255.114.30
+Your XMPP username is chris@173.255.114.30
+Granting admin privileges to chris@appscale.com
+AppScale successfully started!
+View status information about your AppScale deployment at http://173.255.114.30/status
 ```
 
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Alternatively, you can see the status of your AppScale deployment via the tools by running `appscale status`, which tells us the following:
 
 ```
-outer-haven:ec2 cgb$ appscale status
-```
+outer-haven:gce cgb$ appscale status
+Status of node at 173.255.114.30:
+    Currently using 12.3 Percent CPU and 54.17 Percent Memory
+    Hard disk is 44 Percent full
+    Is currently: load_balancer, shadow, db_master, zookeeper, login, memcache, taskqueue_master, appengine
+    Database is at 173.255.114.30
+    Is in cloud: cloud1
+    Current State: Preparing to run AppEngine apps if needed
+    Hosting the following apps: none
 
+View status information about your AppScale deployment at http://173.255.114.30/status
+```
 
 Next, you can deploy Google App Engine applications by running:
 
@@ -83,8 +126,15 @@ appscale deploy ~/path-to-your-app
 And you should see output resembling the following:
 
 ```
-outer-haven:ec2 cgb$ appscale deploy ~/sample-apps/python/guestbook
+outer-haven:gce cgb$ appscale deploy ~/sample-apps/python/guestbook
 Enter your desired e-mail address: chris@appscale.com
+Uploading initial version of app guestbook
+We have reserved guestbook for your app
+Creating remote directory to copy app into
+Tarring application
+Copying over application
+Please wait for your app to start serving.
+Your app can be reached at the following URL: http://173.255.114.30:8080
 ```
 
 Navigate on your host machine's browser to this address to interact with your app.
@@ -100,7 +150,10 @@ appscale down
 which will produce the following:
 
 ```
-outer-haven:ec2 cgb$ appscale down
+outer-haven:gce cgb$ appscale down
+About to terminate instances spawned with keyname appscalecgb45
+No handlers could be found for logger "oauth2client.util"
+Successfully shut down your AppScale deployment.
 ```
 
 ## Getting Help
