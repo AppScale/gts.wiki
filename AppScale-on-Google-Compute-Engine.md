@@ -4,7 +4,13 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 
 ## Step 1: Create an 'Installed' OAuth2.0 Credential
 
-Begin by logging into the [[Google APIs Console|https://code.google.com/apis/console]] and click on "Services". Make sure that Google Compute Engine is set to "ON". Next, click on "API Access". Click "Create an OAuth 2.0 client ID", and choose "Installed Application" for the Application Type. Make sure that the Installed Application Type is set to "Other" and click "Create Client ID". You should see a new entry added called "Client ID for installed applications". Click "Download JSON" and note where you download this file.
+* Begin by logging into the [[Google APIs Console|https://code.google.com/apis/console]] and click on "Services".
+* Make sure that Google Compute Engine is set to "ON".
+* Next, click on "API Access".
+* Click "Create an OAuth 2.0 client ID", and choose "Installed Application" for the Application Type.
+* Make sure that the Installed Application Type is set to "Other" and click "Create Client ID".
+* You should see a new entry added called "Client ID for installed applications".
+* Click "Download JSON" and note where you download this file.
 
 ## Step 2: Add the AppScale Image to Your Repository
 
