@@ -12,7 +12,15 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 * You should see a new entry added called "Client ID for installed applications".
 * Click "Download JSON" and note where you download this file.
 
-## Step 2: Add the AppScale Image to Your Repository
+## Step 2: Upload Your SSH Key to Google Compute Engine
+
+* Log into the [[Google APIs Console|https://code.google.com/apis/console/]] and click on "Google Compute Engine".
+* Click on the link that says "new cloud console".
+* Click on "Metadata" in the navigation bar.
+* Enter in anything you like in the "key" section, and paste your public SSH key (the contents of `~/.ssh/id_rsa.pub`) in the "value" section.
+* Click on "Add Metadata".
+
+## Step 3: Add the AppScale Image to Your Repository
 
 [[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.7.0 image to your image repository by running:
 
@@ -20,11 +28,11 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 gcutil addimage appscale-1.7.0 gs://appscale-gce-test-3/714e96417393513b00af91cd9ea1750148356edc.image.tar.gz
 ```
 
-## Step 3: Install the AppScale Tools
+## Step 4: Install the AppScale Tools
 
 You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `gcutil addinstance appscale-1.7.0` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in EC2, don't forget to power it off when you're done using it!
 
-## Step 4: Configure and start AppScale
+## Step 5: Configure and start AppScale
 
 In the machine on which the tools are installed, create an AppScale configuration file:
 
@@ -145,7 +153,7 @@ Your app can be reached at the following URL: http://173.255.114.30:8080
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 5: Shutting Down AppScale and Terminating your Instance
+## Step 6: Shutting Down AppScale and Terminating your Instance
 
 Shut down your apps and AppScale deployment by running:
 
