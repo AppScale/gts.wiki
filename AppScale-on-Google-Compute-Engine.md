@@ -19,6 +19,7 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 * Click on "Metadata" in the navigation bar.
 * Enter in anything you like in the "key" section, and paste your public SSH key (the contents of `~/.ssh/id_rsa.pub`) in the "value" section.
 * Click on "Add Metadata".
+* In a terminal window, run `cp ~/.ssh/id_rsa ~/.ssh/google_compute_engine; cp ~/.ssh/id_rsa.pub ~/.ssh/google_compute_engine.pub`, to copy your SSH key to a location that is used for Google Compute Engine.
 
 ## Step 3: Add the AppScale Image to Your Repository
 
