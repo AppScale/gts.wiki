@@ -48,7 +48,7 @@ infrastructure: 'gce'
 Also, indicate that you want to use the AppScale machine image you added:
 
 ```
-machine: appscale-1.7.0
+machine: 'appscale-1.7.0'
 ```
 
 Finally, include your credentials:
