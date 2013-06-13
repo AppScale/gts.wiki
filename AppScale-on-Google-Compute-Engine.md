@@ -21,6 +21,8 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 * If you do have a key named "sshKeys", copy the value there to your clipboard, delete the value, and create a new value with the contents of your clipboard, and name the key "sshKeys" like before. Then hit the spacebar and paste in your public SSH key. Click on "Add Metadata".
 * In a terminal window, run `cp ~/.ssh/id_rsa ~/.ssh/google_compute_engine; cp ~/.ssh/id_rsa.pub ~/.ssh/google_compute_engine.pub`, to copy your SSH key to a location that is used for Google Compute Engine.
 
+** Note that if you now run the AppScale Tools as a different user, you'll have a different SSH key, and will need to follow the directions in Step 2 again. **
+
 ## Step 3: Add the AppScale Image to Your Repository
 
 [[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.7.0 image to your image repository by running:
