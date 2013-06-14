@@ -72,9 +72,10 @@ Start up a blank lucid image:
 ```
 gcutil addinstance baz # choose lucid64 as the image type
 gcutil ssh
+sudo su
 ```
 
-Tell your instance that it's a Lucid instance, by opening /etc/lsb-release and replacing its contents with:
+Tell your instance that it's a Lucid instance, by opening `/etc/lsb-release` and replacing its contents with:
 
 ```
 DISTRIB_ID=Ubuntu
@@ -83,7 +84,72 @@ DISTRIB_CODENAME=lucid
 DISTRIB_DESCRIPTION="Ubuntu 10.04.4 LTS"
 ```
 
-Enable root login over ssh, in /etc/ssh/sshd_config (set `PermitRootLogin yes`). Update /etc/apt/sources.list to match a lucid image's /etc/apt/sources.list, and run `chmod +r /etc/hosts`. Then install AppScale on the image:
+Next, replace the contents of `/etc/apt/sources.list` with:
+
+```
+#
+# deb cdrom:[Ubuntu-Server 10.04.4 LTS _Lucid Lynx_ - Release amd64 (20120214.2)]/ lucid main restricted
+
+# deb cdrom:[Ubuntu-Server 10.04.4 LTS _Lucid Lynx_ - Release amd64 (20120214.2)]/ lucid main restricted
+# See http://help.ubuntu.com/community/UpgradeNotes for how to upgrade to
+# newer versions of the distribution.
+
+deb http://us.archive.ubuntu.com/ubuntu/ lucid main restricted
+deb-src http://us.archive.ubuntu.com/ubuntu/ lucid main restricted
+
+## Major bug fix updates produced after the final release of the
+## distribution.
+deb http://us.archive.ubuntu.com/ubuntu/ lucid-updates main restricted
+deb-src http://us.archive.ubuntu.com/ubuntu/ lucid-updates main restricted
+
+## N.B. software from this repository is ENTIRELY UNSUPPORTED by the Ubuntu
+## team. Also, please note that software in universe WILL NOT receive any
+## review or updates from the Ubuntu security team.
+deb http://us.archive.ubuntu.com/ubuntu/ lucid universe
+deb-src http://us.archive.ubuntu.com/ubuntu/ lucid universe
+deb http://us.archive.ubuntu.com/ubuntu/ lucid-updates universe
+deb-src http://us.archive.ubuntu.com/ubuntu/ lucid-updates universe
+
+## N.B. software from this repository is ENTIRELY UNSUPPORTED by the Ubuntu
+## team, and may not be under a free licence. Please satisfy yourself as to
+## your rights to use the software. Also, please note that software in
+## multiverse WILL NOT receive any review or updates from the Ubuntu
+## security team.
+deb http://us.archive.ubuntu.com/ubuntu/ lucid multiverse
+deb-src http://us.archive.ubuntu.com/ubuntu/ lucid multiverse
+deb http://us.archive.ubuntu.com/ubuntu/ lucid-updates multiverse
+deb-src http://us.archive.ubuntu.com/ubuntu/ lucid-updates multiverse
+
+## Uncomment the following two lines to add software from the 'backports'
+## repository.
+## N.B. software from this repository may not have been tested as
+## extensively as that contained in the main release, although it includes
+## newer versions of some applications which may provide useful features.
+## Also, please note that software in backports WILL NOT receive any review
+## or updates from the Ubuntu security team.
+# deb http://us.archive.ubuntu.com/ubuntu/ lucid-backports main restricted universe multiverse
+# deb-src http://us.archive.ubuntu.com/ubuntu/ lucid-backports main restricted universe multiverse
+
+## Uncomment the following two lines to add software from Canonical's
+## 'partner' repository.
+## This software is not part of Ubuntu, but is offered by Canonical and the
+## respective vendors as a service to Ubuntu users.
+# deb http://archive.canonical.com/ubuntu lucid partner
+# deb-src http://archive.canonical.com/ubuntu lucid partner
+
+deb http://security.ubuntu.com/ubuntu lucid-security main restricted
+deb-src http://security.ubuntu.com/ubuntu lucid-security main restricted
+deb http://security.ubuntu.com/ubuntu lucid-security universe
+deb-src http://security.ubuntu.com/ubuntu lucid-security universe
+deb http://security.ubuntu.com/ubuntu lucid-security multiverse
+deb-src http://security.ubuntu.com/ubuntu lucid-security multiverse
+deb http://ppa.launchpad.net/fkrull/deadsnakes/ubuntu lucid main
+deb-src http://ppa.launchpad.net/fkrull/deadsnakes/ubuntu lucid main
+deb http://archive.canonical.com/ lucid partner
+deb http://www.rabbitmq.com/debian/ testing main
+```
+
+Enable root login over ssh, in `/etc/ssh/sshd_config` (set `PermitRootLogin yes`). Next, run `chmod +r /etc/hosts`. Then install AppScale on the image:
 
 ```
 cd /root
