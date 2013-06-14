@@ -65,6 +65,50 @@ outer-haven:~ cgb$ ec2-describe-images -o self | grep ami-52912a3b
 IMAGE   ami-52912a3b    userid/appscale1.6.3      userid    available       private         x86_64  machine aki-6a0cf803                    ebs     paravirtual     xen
 ```
 
+GCE Image
+-------------
+Start up a blank lucid image:
+
+```
+gcutil addinstance baz # choose lucid64 as the image type
+gcutil ssh
+```
+
+Tell your instance that it's a Lucid instance, by opening /etc/lsb-release and replacing its contents with:
+
+```
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=10.04
+DISTRIB_CODENAME=lucid
+DISTRIB_DESCRIPTION="Ubuntu 10.04.4 LTS"
+```
+
+Enable root login over ssh, in /etc/ssh/sshd_config (set `PermitRootLogin yes`). Update /etc/apt/sources.list to match a lucid image's /etc/apt/sources.list, and run `chmod +r /etc/hosts`. Then install AppScale on the image:
+
+```
+cd /root
+wget -O - http://bootstrap.appscale.com | sh
+```
+
+Next, bundle the image:
+
+```
+python /usr/share/imagebundle/image_bundle.py -r / -o /tmp/ --log_file=/tmp/abc.log
+```
+
+Upload it to Google Cloud Storage:
+```
+gsutil config
+gsutil mb appscale-1-8-0
+mv /tmp/uuid.image.tar.gz /tmp/release.image.tar.gz  # replace uuid with the actual uuid
+gsutil cp /tmp/release.image.tar.gz gs://appscale-1-8-0/
+```
+
+Log out and register your image:
+```
+gcutil addimage appscale-1-8-0 gs://appscale-1-8-0/release.image.tar.gz
+```
+
 Version Tags
 -------------
 Send a pull request for appscale and appscale-tools to merge in the testing branch with the master branch. Once it's accepted, do a `git fetch org && git tag 1.X.Y && git push org --tags` on both appscale and appscale-tools.
