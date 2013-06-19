@@ -28,6 +28,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Using Spot Instances in EC2]]
 * [[Adding an Additional Database]]
 * [[How AppScale implements the Google App Engine APIs]]
+* [[The Life of a Datastore Write]]
 * [[How AppScale implements Transaction support]]
 * [[Logging in AppScale]]
 
