@@ -11,6 +11,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[VirtualBox|AppScale-on-VirtualBox]]
 * [[Virtualized Cluster|Virtualized-Cluster]]
 * [[Amazon EC2|AppScale-on-Amazon-EC2]]
+* [[Google Compute Engine|AppScale-on-Google-Compute-Engine]]
 * [[Rackspace|AppScale-on-Rackspace]]
 * [[Eucalyptus|AppScale-on-Eucalyptus]]
 * [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
