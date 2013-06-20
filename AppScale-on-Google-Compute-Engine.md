@@ -25,15 +25,15 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 
 ## Step 3: Add the AppScale Image to Your Repository
 
-[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.7.0 image to your image repository by running:
+[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.8.0 image to your image repository by running:
 
 ```
-gcutil addimage appscale-1.7.0 gs://appscale-gce-test-3/714e96417393513b00af91cd9ea1750148356edc.image.tar.gz
+gcutil addimage appscale-1.8.0 gs://appscale-1-8-0/release.image.tar.gz
 ```
 
 ## Step 4: Install the AppScale Tools
 
-You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `gcutil addinstance appscale-1.7.0` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in EC2, don't forget to power it off when you're done using it!
+You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `gcutil addinstance appscale-1.8.0` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in EC2, don't forget to power it off when you're done using it!
 
 ## Step 5: Configure and start AppScale
 
@@ -59,7 +59,7 @@ infrastructure: 'gce'
 Also, indicate that you want to use the AppScale machine image you added:
 
 ```
-machine: 'appscale-1.7.0'
+machine: 'appscale-1.8.0'
 ```
 
 Finally, include your credentials:
@@ -93,9 +93,9 @@ application with the command-line parameter
 
 Authentication successful.
 No handlers could be found for logger "oauth2client.util"
-Starting AppScale 1.7.0 over the gce cloud.
+Starting AppScale 1.8.0 over the gce cloud.
 Verifying that SSH key exists locally
-Starting 1 machines with machine id appscale-gce-test-3, with instance type n1-standard-1, keyname appscalecgb45, in security group appscalecgb45
+Starting 1 machines with machine id appscale-1.8.0, with instance type n1-standard-1, keyname appscalecgb45, in security group appscalecgb45
 Waiting for your instances to start...
 Started 1 on-demand instances in 39 seconds
 Please wait for your instance to boot up.
