@@ -1,6 +1,6 @@
 ## Introduction
 
-AppScale lets you deploy to On-Demand Instances in Amazon EC2, and AppScale 1.6.9 expands this support to also include Spot Instances. Spot Instances cost dramatically less than their On-Demand counterparts (although they often take much longer to acquire), and thus can save you money when deploying AppScale in AWS. This post details how to use this new Spot Instance support within AppScale.
+AppScale lets you deploy to On-Demand Instances in Amazon EC2, and since AppScale 1.6.9 we've expanded this support to also include Spot Instances. Spot Instances cost dramatically less than their On-Demand counterparts (although they often take much longer to acquire), and thus can save you money when deploying AppScale in AWS. This post details how to use this new Spot Instance support within AppScale.
 
 Before continuing, you should be familiar with [[how to deploy AppScale with On-Demand Instances in EC2|https://github.com/AppScale/appscale/wiki/AppScale-on-Amazon-EC2]].
 
@@ -19,7 +19,7 @@ The following is example output from an AppScale deployment using these options.
 ```
 outer-haven:ec2 cgb$ appscale up
 Machine image ami-74fa641d does exist
-Starting AppScale 1.6.8 over the ec2 cloud.
+Starting AppScale 1.8.0 over the ec2 cloud.
 Secret key is c330ede601b84f538537c37f6c69ea9d
 Verifying that keyname appscalecgb212 is not already registered.
 Creating key pair: appscalecgb212
@@ -73,7 +73,7 @@ One thing to know about Spot Instances is that when you put in a bid for instanc
 ```
 outer-haven:ec2 cgb$ appscale up
 Machine image ami-74fa641d does exist
-Starting AppScale 1.6.8 over the ec2 cloud.
+Starting AppScale 1.8.0 over the ec2 cloud.
 Secret key is 1da5fec42dcc43e7993c213201d6529d
 Verifying that keyname appscalecgb210 is not already registered.
 Creating key pair: appscalecgb210
