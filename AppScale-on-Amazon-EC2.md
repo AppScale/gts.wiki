@@ -4,7 +4,7 @@ AppScale can deploy on Amazon EC2 to provide you with a quick, simple way to run
 
 ## Step 1: Install the AppScale Tools
 
-You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `ec2-run-instances ami-b58be4dc` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in EC2, don't forget to power it off when you're done using it!
+You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `ec2-run-instances ami-11463778` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in EC2, don't forget to power it off when you're done using it!
 
 ## Step 2: Configure and start AppScale
 
@@ -24,7 +24,7 @@ max: 1
 Also, indicate that you want to use the public AppScale AMI:
 
 ```
-machine: ami-b58be4dc
+machine: ami-11463778
 ```
 
 Next, start AppScale by running:
@@ -37,12 +37,12 @@ And you should see output resembling the following:
 
 ```
 outer-haven:ec2 cgb$ appscale up
-Machine image ami-b58be4dc does exist
-Starting AppScale 1.7.0 over the ec2 cloud.
+Machine image ami-11463778 does exist
+Starting AppScale 1.8.0 over the ec2 cloud.
 Verifying that keyname appscalecgb233 is not already registered.
 Creating key pair: appscalecgb233
 Creating security group: appscalecgb233
-Starting 1 machines with machine id ami-b58be4dc, with instance type m1.large, keyname appscalecgb233, in security group appscalecgb233
+Starting 1 machines with machine id ami-11463778, with instance type m1.large, keyname appscalecgb233, in security group appscalecgb233
 Using on-demand instances
 Waiting for your instances to start...
 Waiting for your instances to start...
