@@ -197,10 +197,8 @@ Although we do not have the manpower to fully support other virtual image config
 First, check that kvm and virsh are installed and working (commands such as ```kvm-ok''' or ```virsh list --all''' may tell you).  We recommend you instantiate a KVM image that is known to work before proceeding.
 
 Once you are sure that your KVM installation is configured correctly and working, then
-create 20GB (16GB for root + 4GB for swap) Ubuntu Lucid x86_64 image using the interactive system virt-install.
+create 20GB (16GB for root + 4GB for swap) Ubuntu Lucid x86_64 image.  We recommend using the interactive system virt-install (virtinst) which you may need to first install via your package manager.
 ```
-apt-get -y install virtinst
-
 export IMAGEHOME="/local/images/kvm/lucid/16GB"
 export FILENAME="root.img"
 mkdir -p ${IMAGEHOME}
