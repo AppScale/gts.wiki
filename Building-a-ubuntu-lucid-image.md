@@ -231,14 +231,7 @@ When asked, add a user called appscale and set its password.  Choose "No Automat
 
 Next, *as root* and from *within the running instance*, finish setting up the basic system:
 ```
-cat > /etc/apt/sources.list << EOF
-deb http://archive.ubuntu.com/ubuntu lucid main restricted universe multiverse
-deb http://archive.ubuntu.com/ubuntu lucid-updates main restricted universe
-deb http://security.ubuntu.com/ubuntu lucid-security main restricted universe
-EOF
-
 apt-get update; apt-get -y upgrade; apt-get -y dist-upgrade; apt-get -y autoremove
-
 apt-get -y --force-yes install linux-image-server vim xterm wget openssh-server
 resize
 echo resize >> /root/.bashrc
