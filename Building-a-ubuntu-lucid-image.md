@@ -194,18 +194,9 @@ Update the kernel and ramdisk entries in your xen.conf file with the newly copie
 
 Although we do not have the manpower to fully support other virtual image configuration, we do provide steps for creating an image on a Ubuntu Lucid x86_64 system for the Kernel Virtual Machine (KVM) that implements the Ubuntu Lucid x86_64 system that AppScale requires.  For other OS distributions, the steps are likely similar and can be found on online at sites other than ours.  We make a 16GB image with 4GB of swap in this example.
 
-First, check that kvm and virsh are installed and working:
-```
-\# kvm-ok
-INFO: Your CPU supports KVM extensions
-INFO: /dev/kvm exists
-KVM acceleration can be used
-# virsh list --all
- Id Name                 State
-----------------------------------
+First, check that kvm and virsh are installed and working (commands such as ```kvm-ok''' or ```virsh list --all''' may tell you).  We recommend you instantiate a KVM image that is known to work before proceeding.
 
-```
-If they are, then
+Once you are sure that your KVM installation is configured correctly and working, then
 create 20GB (16GB for root + 4GB for swap) Ubuntu Lucid x86_64 image using the interactive system virt-install.
 ```
 apt-get -y install virtinst
