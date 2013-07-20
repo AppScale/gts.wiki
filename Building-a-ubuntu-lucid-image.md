@@ -240,6 +240,10 @@ cp /root/.ssh/id_rsa.pub /root/.ssh/authorized_keys
 ifconfig
 ```
 Note the IP address and ssh into the node from the node itself as root.  Type exit to exit this login shell.
+Remove the udev rules so that you can copy the VM to others:
+```
+rm -f /etc/udev/rules.d/70-persistent-net.rules
+```
 
 Halt the system when you are done and save off the configuration file for safe keeping:
 ```
