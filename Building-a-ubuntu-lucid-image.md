@@ -157,11 +157,12 @@ apt-get update; apt-get -y upgrade; apt-get -y dist-upgrade; apt-get -y autoremo
 resize
 echo resize >> /root/.bashrc
 ssh-keygen
-ssh-add
+cp /root/.ssh/id_rsa.pub /root/.ssh/authorized_keys
+ifconfig
 ```
+Note the IP address and ssh into the node from the node itself as root.  Type exit to exit this login shell.
 
-
-Use the command **ifconfig** to get the IP address of the node.  Verify that you can ssh into the instance as root, using your new password.  To shutdown the VM, use **halt** as sudo/root from within the instance. Alternatively, from outside the instance, in the host (exit the console of the guestVM via CTRL-]), you can shutdown the instance via xm the command
+To shutdown the VM, use **halt** as sudo/root from within the instance. Alternatively, from outside the instance, in the host (exit the console of the guestVM via CTRL-]), you can shutdown the instance via xm the command
 ```
 xm shutdown domainID
 ```
@@ -242,8 +243,10 @@ apt-get -y --force-yes install linux-image-server vim xterm wget openssh-server
 resize
 echo resize >> /root/.bashrc
 ssh-keygen
-ssh-add
+cp /root/.ssh/id_rsa.pub /root/.ssh/authorized_keys
+ifconfig
 ```
+Note the IP address and ssh into the node from the node itself as root.  Type exit to exit this login shell.
 
 Halt the system when you are done and save off the configuration file for safe keeping:
 ```
