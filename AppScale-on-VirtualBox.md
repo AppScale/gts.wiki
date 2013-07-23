@@ -32,7 +32,7 @@ config.vm.network :private_network, ip: "192.168.33.10"
 which will set your VM's network to 192.168.33.10. Configure your new VM to use the base box you downloaded above
 
 ```
-config.vm.box = "appscale1.8.0"
+config.vm.box = "appscale1.9.0"
 ```
 
 and set it to use 2 GB of memory:
