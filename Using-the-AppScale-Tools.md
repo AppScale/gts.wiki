@@ -19,7 +19,7 @@ Once you've got your AppScalefile set up, you can start a new AppScale deploymen
 
 ```
 cgb$ appscale up
-Starting AppScale 1.8.0 over a virtualized cluster.
+Starting AppScale 1.9.0 over a virtualized cluster.
 Log in to your head node: ssh -i /Users/cgb/.appscale/appscale.key root@192.168.10.2
 Copying over local copy of AppScale from ~/appscale
 Head node successfully initialized at 192.168.10.2. It is now starting up cassandra.
