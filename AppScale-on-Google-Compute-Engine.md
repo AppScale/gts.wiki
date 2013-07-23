@@ -12,28 +12,17 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 * You should see a new entry added called "Client ID for installed applications".
 * Click "Download JSON" and note where you download this file.
 
-## Step 2: Upload Your SSH Key to Google Compute Engine
-
-* Log into the [[Google APIs Console|https://code.google.com/apis/console/]] and click on "Google Compute Engine".
-* Click on the link that says "new cloud console".
-* Click on "Metadata" in the navigation bar, and look for the key named "sshKeys".
-* If you don't have a key named "sshKeys", enter in "sshKeys" in the "key" section, and paste your public SSH key (the contents of `~/.ssh/id_rsa.pub`) in the "value" section. Click on "Add Metadata".
-* If you do have a key named "sshKeys", copy the value there to your clipboard, delete the value, and create a new value with the contents of your clipboard, and name the key "sshKeys" like before. Then hit the spacebar and paste in your public SSH key. Click on "Add Metadata".
-* In a terminal window, run `cp ~/.ssh/id_rsa ~/.ssh/google_compute_engine; cp ~/.ssh/id_rsa.pub ~/.ssh/google_compute_engine.pub`, to copy your SSH key to a location that is used for Google Compute Engine.
-
-**Note that if you now run the AppScale Tools as a different user, you'll have a different SSH key, and will need to follow the directions in Step 2 again.**
-
-## Step 3: Add the AppScale Image to Your Repository
+## Step 2: Add the AppScale Image to Your Repository
 
 [[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.8.0 image to your image repository by running:
 
 ```
-gcutil addimage appscale-1.8.0 gs://appscale-1-8-0/release.image.tar.gz
+gcutil addimage appscale-1.9.0 gs://appscale-1-9-0/release.image.tar.gz
 ```
 
-## Step 4: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
+## Step 3: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
 
-## Step 5: Configure and start AppScale
+## Step 4: Configure and start AppScale
 
 In the machine on which the tools are installed, create an AppScale configuration file:
 
@@ -57,7 +46,7 @@ infrastructure: 'gce'
 Also, indicate that you want to use the AppScale machine image you added:
 
 ```
-machine: 'appscale-1.8.0'
+machine: 'appscale-1.9.0'
 ```
 
 Finally, include your credentials:
@@ -91,9 +80,9 @@ application with the command-line parameter
 
 Authentication successful.
 No handlers could be found for logger "oauth2client.util"
-Starting AppScale 1.8.0 over the gce cloud.
+Starting AppScale 1.9.0 over the gce cloud.
 Verifying that SSH key exists locally
-Starting 1 machines with machine id appscale-1.8.0, with instance type n1-standard-1, keyname appscalecgb45, in security group appscalecgb45
+Starting 1 machines with machine id appscale-1.9.0, with instance type n1-standard-1, keyname appscalecgb45, in security group appscalecgb45
 Waiting for your instances to start...
 Started 1 on-demand instances in 39 seconds
 Please wait for your instance to boot up.
@@ -154,7 +143,7 @@ Your app can be reached at the following URL: http://173.255.114.30:8080
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 6: Shutting Down AppScale and Terminating your Instance
+## Step 5: Shutting Down AppScale and Terminating your Instance
 
 Shut down your apps and AppScale deployment by running:
 
