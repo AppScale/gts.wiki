@@ -17,7 +17,7 @@ To register an AppScale virtual machine (VM) with vagrant, execute the following
 ```
 mkdir -p ~/appscale
 cd ~/appscale
-vagrant box add appscale1.8.0 http://download.appscale.com/download/AppScale%201.8.0%20VirtualBox%20Image
+vagrant box add appscale1.9.0 http://download.appscale.com/download/AppScale%201.9.0%20VirtualBox%20Image
 vagrant init
 ```
 
@@ -79,7 +79,7 @@ appscale up
 And you should see output resembling the following:
 
 ```
-Starting AppScale 1.8.0 over a virtualized cluster.
+Starting AppScale 1.9.0 over a virtualized cluster.
 Log in to your head node: ssh -i /Users/cgb/.appscale/appscale.key root@192.168.33.10
 Head node successfully initialized at 192.168.33.10. It is now starting up cassandra.
 Copying over deployment credentials
