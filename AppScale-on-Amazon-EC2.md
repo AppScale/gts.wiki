@@ -44,7 +44,7 @@ And you should see output resembling the following:
 
 ```
 outer-haven:ec2 cgb$ appscale up
-Machine image ami-11463778 does exist
+Machine image ami-08d7ae61 does exist
 Starting AppScale 1.9.0 over the ec2 cloud.
 Verifying that keyname appscalecgb233 is not already registered.
 Creating key pair: appscalecgb233
