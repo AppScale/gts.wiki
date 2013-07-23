@@ -18,13 +18,13 @@ The following is example output from an AppScale deployment using these options.
 
 ```
 outer-haven:ec2 cgb$ appscale up
-Machine image ami-74fa641d does exist
-Starting AppScale 1.8.0 over the ec2 cloud.
+Machine image ami-08d7ae61 does exist
+Starting AppScale 1.9.0 over the ec2 cloud.
 Secret key is c330ede601b84f538537c37f6c69ea9d
 Verifying that keyname appscalecgb212 is not already registered.
 Creating key pair: appscalecgb212
 Creating security group: appscalecgb212
-Starting 1 machines with machine id ami-74fa641d, with instance type c1.xlarge, keyname appscalecgb212, in security group appscalecgb212
+Starting 1 machines with machine id ami-08d7ae61, with instance type c1.xlarge, keyname appscalecgb212, in security group appscalecgb212
 Using spot instances
 The average spot instance price for a c1.xlarge machine is 0.0825611285266, and 10% more is 0.0908172413793
 Waiting for your instances to start...
@@ -72,13 +72,13 @@ One thing to know about Spot Instances is that when you put in a bid for instanc
 
 ```
 outer-haven:ec2 cgb$ appscale up
-Machine image ami-74fa641d does exist
-Starting AppScale 1.8.0 over the ec2 cloud.
+Machine image ami-08d7ae61 does exist
+Starting AppScale 1.9.0 over the ec2 cloud.
 Secret key is 1da5fec42dcc43e7993c213201d6529d
 Verifying that keyname appscalecgb210 is not already registered.
 Creating key pair: appscalecgb210
 Creating security group: appscalecgb210
-Starting 1 machines with machine id ami-74fa641d, with instance type m1.large, keyname appscalecgb210, in security group appscalecgb210
+Starting 1 machines with machine id ami-08d7ae61, with instance type m1.large, keyname appscalecgb210, in security group appscalecgb210
 Using spot instances
 The average spot instance price for a m1.large machine is 0.0836421807747, and 10% more is 0.0920063988522
 Waiting for your instances to start...
