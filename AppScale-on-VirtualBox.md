@@ -6,9 +6,16 @@ AppScale can deploy on VirtualBox to provide you with a quick, simple way to run
 
 Download and install VirtualBox on your host machine using [[these instructions|http://www.virtualbox.org/wiki/Downloads]].
 
-## Step 2: Install Vagrant
+## Step 2: Install Vagrant 1.2.2 or Newer
 
 Download and install Vagrant on your host machine using [[these directions|http://docs.vagrantup.com/v2/installation/]].
+
+Make sure you're using Vagrant 1.2.2 or newer. You can verify this by running `vagrant -v`:
+
+```
+outer-haven:src cgb$ vagrant -v
+Vagrant version 1.2.2
+```
 
 ## Step 3: Register the Image with Vagrant 
 
