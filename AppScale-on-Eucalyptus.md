@@ -91,7 +91,7 @@ Begin by creating an AppScale configuration file:
 appscale init cloud
 ```
 
-Indicate that you want to run on Eucalyptus:
+Modify the AppScalefile in your current working directory and indicate that you want to run on Eucalyptus:
 
 ```
 infrastructure: 'euca'
