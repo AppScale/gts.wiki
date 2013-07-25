@@ -14,14 +14,20 @@ In the machine on which the tools are installed, create an AppScale configuratio
 appscale init cloud
 ```
 
-Set your EC2 Secret/Access key environment variables (using your default shell appropriately).
+Indicate that you want to run on Amazon EC2:
 
 ```
-export EC2_ACCESS_KEY='YYYY'
-export EC2_SECRET_KEY='ZZZZ'
+infrastructure: 'ec2'
+``
+
+And specify your AWS credentials in your AppScalefile:
+
+```
+EC2_ACCESS_KEY: 'YYYY'
+EC2_SECRET_KEY: 'ZZZZ'
 ```
 
-You only need to create this configuration file a single time. Modify this file so that only a single virtual machine is used:
+Next, specify that only a single virtual machine should be used:
 
 ```
 min: 1
