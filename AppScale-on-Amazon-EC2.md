@@ -18,7 +18,7 @@ Indicate that you want to run on Amazon EC2:
 
 ```
 infrastructure: 'ec2'
-``
+```
 
 And specify your AWS credentials in your AppScalefile:
 
