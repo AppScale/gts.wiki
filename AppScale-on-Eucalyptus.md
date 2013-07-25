@@ -91,7 +91,21 @@ Begin by creating an AppScale configuration file:
 appscale init cloud
 ```
 
-You only need to create this configuration file a single time. Modify this file so that only a single virtual machine is used:
+Indicate that you want to run on Eucalyptus:
+
+```
+infrastructure: 'euca'
+```
+
+And specify your Eucalyptus credentials in your AppScalefile:
+
+```
+EC2_ACCESS_KEY: 'YYYY'
+EC2_SECRET_KEY: 'ZZZZ'
+EC2_URL: 'http://1.2.3.4:8773/services/Eucalyptus'
+```
+
+Next, specify that only a single virtual machine should be used:
 
 ```
 min: 1
