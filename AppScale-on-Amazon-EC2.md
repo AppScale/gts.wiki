@@ -14,7 +14,7 @@ In the machine on which the tools are installed, create an AppScale configuratio
 appscale init cloud
 ```
 
-Indicate that you want to run on Amazon EC2:
+Modify the AppScalefile in your current working directory and indicate that you want to run on Amazon EC2:
 
 ```
 infrastructure: 'ec2'
