@@ -2,6 +2,8 @@
 
 Cloud administrators can manually specify which machines should host each of the critical services in AppScale. This document outlines how to use this service to explore alternative deployment schemes that may give your user's applications potentially better performance or make it more fault tolerant.
 
+For a list of the deployments that we fully support and thus test as part of our continuous integration system, please see [this page.](https://github.com/AppScale/appscale/wiki/Supported-Deployments)
+
 ## What are the critical services?
 
 In order to host your applications, AppScale employs the following components:
