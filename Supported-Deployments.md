@@ -2,7 +2,7 @@
 
 We currently support and provide QA for a subset of all of the possible deployments that AppScale is capable of.  In this document we present and describe the layout of these deployments.  If you are interested in other deployments, feel free to contact us via [IRC](http://webchat.freenode.net/?channels=appscale&uio=d4) and we can help ensure that it works well for you.  
 
-There are two types of AppScale deployments: cluster and cloud.  Cluster deployments are those in which you start instances of the AppScale VM, verify that you can ssh into them as root, and extract the IP address of each.  Cloud deployments are Amazon EC2 and Eucalyptus deployments for which AppScale controls the starting and stopping of VM instances. Cloud deployments assume that there is a registered AppScale image available (ami/emi).  Cloud and cluster deployments can have multiple nodes (VM instances).  Our QA system tests single and multinode (production) configurations.  
+There are two types of AppScale deployments: cluster and cloud.  Cluster deployments are those in which you start instances of the AppScale VM, verify that you can ssh into them as root, and extract the IP address of each.  Cloud deployments are Amazon EC2, Eucalyptus, and Google Compute Engine deployments for which AppScale controls the starting and stopping of VM instances. Cloud deployments assume that there is a registered AppScale image available (ami/emi).  Cloud and cluster deployments can have multiple nodes (VM instances).  Our QA system tests single and multinode (production) configurations.  
 
 ## Single Node (Test/Dev) Deployments
 
