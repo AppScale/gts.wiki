@@ -4,6 +4,16 @@ Perhaps the most requested feature in AppScale is the ability to persist your da
 
 ## In General...
 
+Saving your data is typically a hard problem. But why is that? The answer is simple - saving the state of an entire system could be as complicated as saving the state of every machine in your system! Thankfully, App Engine and AppScale both make this normally difficult problem a lot easier for you. For starters, the App Engine programming model forces a more-or-less stateless web server onto you. You save all persistent state into the Datastore, and anything in memcache can be reconstituted from that if needed. AppScale's implementation of these services is also mostly stateless - all state that we need to persist resides in three places:
+
+1. [[Cassandra|http://cassandra.apache.org/]] - this NoSQL datastore is used within AppScale to implement support for the Datastore and Blobstore APIs, so all user and application data is stored here.
+2. [[ZooKeeper|http://zookeeper.apache.org/]] - Since Cassandra only supports row-level transactions (not sufficient for the type of transactions that App Engine supports), we use this service to provide locking. With this, AppScale can implement App Engine transaction semantics.
+3. The source / war files for the App Engine apps that are hosted in this AppScale deployment. Note that we could simply not store these, and require the user to upload their apps every time they start up AppScale.
+
+We begin by instructing Cassandra to store all its data in `/opt/appscale/cassandra`, and ZooKeeper data is stored in `/opt/appscale/zookeeper`. Similarly, we store App Engine apps that users upload in `/opt/appscale/apps`. That makes the problem of how to persist data in AppScale deployments a problem of "how do we persist the `/opt` directory" - a much simpler problem! Let's dive into how we do it anywhere you can run AppScale.
+
+## VirtualBox
+
 ## Amazon EC2 and Eucalyptus
 
 ## Google Compute Engine
