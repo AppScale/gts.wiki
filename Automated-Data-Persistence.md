@@ -14,9 +14,32 @@ We begin by instructing Cassandra to store all its data in `/opt/appscale/cassan
 
 ## VirtualBox
 
+Nothing special here - whenever you power off VirtualBox machines, your data is automatically saved. Note that this works fine if you use `appscale down`, then `appscale up` - a separate post is planned that discusses how AppScale 1.10.0 automatically handles the case where your VM was rebooted or halted while AppScale was running.
+
 ## Amazon EC2 and Eucalyptus
 
+Both Amazon EC2 and Eucalyptus provide data persistence across instances in the form of the Elastic Block Store (EBS). Basically, you ask Amazon or Eucalyptus for one EBS volume (disk) per machine in your AppScale deployment, before you start AppScale. Then AppScale will automatically format it (if necessary) and mount it to `/opt/appscale`. Assuming you're on a one node deployment, you begin by creating one new EBS volume:
+
+```
+ec2-create-volume --size 10 --availability-zone us-east-1b
+# returns a volume id, something like vol-ABCDEFG
+# if in Eucalyptus, use euca-create-volume instead and euca-describe-availability-zones to get your AZ names
+```
+
+This creates one 10 GB disk, in the US East 1B availability zone. Next, your AppScalefile needs to tell us both what disks you're using and what availability zone the instances are running in (which needs to be the same as where your EBS volume is):
+
+```
+zone: us-east-1b
+
+disks:
+ node-1: vol-ABCDEFG
+```
+
+Then you can run 'appscale up' and 'appscale down' to your heart's content, knowing that your data is automatically saved!
+
 ## Google Compute Engine
+
+This is actually the first cloud I started messing around with persistent disk support for, because of the very attractive per-minute instance pricing.
 
 ## Conclusion and Future Work
 
