@@ -39,7 +39,23 @@ Then you can run 'appscale up' and 'appscale down' to your heart's content, know
 
 ## Google Compute Engine
 
-This is actually the first cloud I started messing around with persistent disk support for, because of the very attractive per-minute instance pricing.
+This is actually the first cloud I started messing around with persistent disk support for, because of the very attractive per-minute instance pricing. This looks pretty much the same as our AWS support, but uses Google Compute Engine's Persistent Disks instead of AWS's Elastic Block Store. Like before, begin by creating a persistent disk:
+
+```
+gcutil adddisk --size_gb=10 --zone=us-central-1a mydisk1
+# here, your disk is called mydisk1, instead of vol-ABCDEFG like in AWS
+```
+
+And tell your AppScalefile what your disk is called and where it can be found:
+
+```
+zone: us-central-1a
+
+disks:
+ node-1: mydisk1
+```
+
+Just like in EC2 and Eucalyptus, that's it! We'll persist your data across AppScale deployments from here on out.
 
 ## Conclusion and Future Work
 
