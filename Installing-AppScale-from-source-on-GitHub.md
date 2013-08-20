@@ -12,7 +12,7 @@ Installs `git`:
 apt-get install -y git-core
 ```
 
-Grabs the latest stable AppScale from GitHub and builds it:
+Grabs the latest AppScale from GitHub and builds it:
 
 ```
 cd /root
