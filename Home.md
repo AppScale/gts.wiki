@@ -32,6 +32,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[The Life of a Datastore Write]]
 * [[How AppScale implements Transaction support]]
 * [[Logging in AppScale]]
+* [[Automated Data Persistence]]
 
 ## Learn about AppScale core components
 * [[AppController]]
