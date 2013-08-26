@@ -156,18 +156,21 @@ cd /root
 wget -O - http://bootstrap.appscale.com | sh
 ```
 
-Next, bundle the image:
+Next, mount the scratch disk and bundle the image on it:
 
 ```
-python /usr/share/imagebundle/image_bundle.py -r / -o /tmp/ --log_file=/tmp/abc.log
+sudo mkdir /mnt/scratch
+sudo /usr/share/google/safe_format_and_mount -m "mkfs.ext4 -F" /dev/disk/by-id/google-ephemeral-disk-0 /mnt/scratch
+python /usr/share/imagebundle/image_bundle.py -r /mnt/scratch -o /tmp/ --log_file=/tmp/abc.log
 ```
 
 Upload it to Google Cloud Storage:
 ```
 gsutil config
-gsutil mb appscale-1-8-0
-mv /tmp/uuid.image.tar.gz /tmp/release.image.tar.gz  # replace uuid with the actual uuid
-gsutil cp /tmp/release.image.tar.gz gs://appscale-1-8-0/
+gsutil mb gs://appscale-1-8-0
+cd /mnt/scratch
+mv uuid.image.tar.gz release.image.tar.gz  # replace uuid with the actual uuid
+gsutil cp /mnt/scratch/release.image.tar.gz gs://appscale-1-8-0/
 ```
 
 Log out and register your image:
