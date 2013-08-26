@@ -23,6 +23,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 
 ## Advanced Topics
 * [[Using the AppScale Tools]]
+* [[Automated Data Persistence]]
 * [[Uploading and downloading data]]
 * [[Manual Service Placement|Advanced-Deployment]]
 * [[Extending AppScale to Run Arbitrary Code]]
