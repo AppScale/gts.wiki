@@ -23,7 +23,7 @@ Both Amazon EC2 and Eucalyptus provide data persistence across instances in the 
 ```
 ec2-create-volume --size 10 --availability-zone us-east-1b
 # returns a volume id, something like vol-ABCDEFG
-# if in Eucalyptus, use euca-create-volume instead and euca-describe-availability-zones to get your AZ names
+# if in Eucalyptus, use euca-create-volume (with -z instead of --availability-zone) instead and euca-describe-availability-zones to get your AZ names
 ```
 
 This creates one 10 GB disk, in the US East 1B availability zone. Next, your AppScalefile needs to tell us both what disks you're using and what availability zone the instances are running in (which needs to be the same as where your EBS volume is):
