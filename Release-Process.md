@@ -70,7 +70,7 @@ GCE Image
 Start up a blank lucid image:
 
 ```
-gcutil addinstance baz # choose lucid64 as the image type
+gcutil addinstance baz # choose lucid64 as the image type, and choose an instance type with a scratch disk
 gcutil ssh
 sudo su
 ```
