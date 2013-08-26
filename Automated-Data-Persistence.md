@@ -21,9 +21,9 @@ Nothing special here - whenever you power off VirtualBox machines, your data is 
 Both Amazon EC2 and Eucalyptus provide data persistence across instances in the form of the Elastic Block Store (EBS). Basically, you ask Amazon or Eucalyptus for one EBS volume (disk) per machine in your AppScale deployment, before you start AppScale. Then AppScale will automatically format it (if necessary) and mount it to `/opt/appscale`. Assuming you're on a one node deployment, you begin by creating one new EBS volume:
 
 ```
-ec2-create-volume --size 10 --availability-zone us-east-1b
+ec2-create-volume --size 10 -z us-east-1b
 # returns a volume id, something like vol-ABCDEFG
-# if in Eucalyptus, use euca-create-volume (with -z instead of --availability-zone) instead and euca-describe-availability-zones to get your AZ names
+# if in Eucalyptus, use euca-create-volume instead and euca-describe-availability-zones to get your AZ names
 ```
 
 This creates one 10 GB disk, in the US East 1B availability zone. Next, your AppScalefile needs to tell us both what disks you're using and what availability zone the instances are running in (which needs to be the same as where your EBS volume is):
