@@ -37,7 +37,7 @@ max: 1
 Also, indicate that you want to use the public AppScale AMI:
 
 ```
-machine: ami-08d7ae61
+machine: ami-73135e1a
 ```
 
 Next, start AppScale by running:
