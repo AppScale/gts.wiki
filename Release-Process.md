@@ -161,7 +161,7 @@ Next, mount the scratch disk and bundle the image on it:
 ```
 sudo mkdir /mnt/scratch
 sudo /usr/share/google/safe_format_and_mount -m "mkfs.ext4 -F" /dev/disk/by-id/google-ephemeral-disk-0 /mnt/scratch
-python /usr/share/imagebundle/image_bundle.py -r /mnt/scratch -o /tmp/ --log_file=/tmp/abc.log
+python /usr/share/imagebundle/image_bundle.py -r / -o /mnt/scratch --log_file=/tmp/abc.log
 ```
 
 Upload it to Google Cloud Storage:
