@@ -1,7 +1,19 @@
-Make a separate branch named after the release. Merge in org/testing.
+Perform Acceptance Testing
+-------------
+Perform the Acceptance Testing Procuedure (ATP) on each of the following infrastructures:
+
+* EC2
+* GCE
+* Eucalyptus
+* VirtualBox
+* KVM
+
+Perform acceptance testing
+-------------
 
 Update Version Numbers in the Code
 -------------
+Make a separate branch named after the release. Merge in org/testing.
 Update the version number on each of these files:
 
 * VERSION
