@@ -13,7 +13,7 @@ Download and install Vagrant on your host machine using [[these directions|http:
 Make sure you're using Vagrant 1.2.2 or newer. You can verify this by running `vagrant -v`:
 
 ```
-outer-haven:src cgb$ vagrant -v
+$ vagrant -v
 Vagrant version 1.2.2
 ```
 
