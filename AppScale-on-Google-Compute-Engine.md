@@ -14,10 +14,10 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 
 ## Step 2: Add the AppScale Image to Your Repository
 
-[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.9.0 image to your image repository by running:
+[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.10.0 image to your image repository by running:
 
 ```
-gcutil addimage appscale-1.9.0 gs://appscale-1-9-0/release.image.tar.gz
+gcutil addimage appscale-1.10.0 gs://appscale-1-10-0/release.image.tar.gz
 ```
 
 ## Step 3: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
@@ -46,7 +46,7 @@ infrastructure: 'gce'
 Also, indicate that you want to use the AppScale machine image you added:
 
 ```
-machine: 'appscale-1.9.0'
+machine: 'appscale-1.10.0'
 ```
 
 Finally, include your credentials:
@@ -68,7 +68,7 @@ appscale up
 And you should see output resembling the following:
 
 ```
-outer-haven:gce cgb$ appscale up
+$ appscale up
 Your browser has been opened to visit:
 
     https://accounts.google.com/o/oauth2/auth?scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcompute&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F&response_type=code&client_id=projectid.apps.googleusercontent.com&access_type=offline
@@ -80,14 +80,14 @@ application with the command-line parameter
 
 Authentication successful.
 No handlers could be found for logger "oauth2client.util"
-Starting AppScale 1.9.0 over the gce cloud.
+Starting AppScale 1.10.0 over the gce cloud.
 Verifying that SSH key exists locally
-Starting 1 machines with machine id appscale-1.9.0, with instance type n1-standard-1, keyname appscalecgb45, in security group appscalecgb45
+Starting 1 machines with machine id appscale-1.10.0, with instance type n1-standard-1, keyname appscale-key, in security group appscale-group
 Waiting for your instances to start...
 Started 1 on-demand instances in 39 seconds
 Please wait for your instance to boot up.
 Root login not enabled - enabling it now.
-Log in to your head node: ssh -i /Users/cgb/.appscale/appscalecgb45.key root@173.255.114.30
+Log in to your head node: ssh -i /Users/you/.appscale/appscale-key.key root@173.255.114.30
 Copying over local copy of AppScale from ~/appscale
 Head node successfully initialized at 173.255.114.30. It is now starting up cassandra.
 Copying over deployment credentials
@@ -97,10 +97,10 @@ Please wait for the AppController to finish pre-processing tasks.
 Please wait for AppScale to prepare your machines for use.
 UserAppServer is at 173.255.114.30
 Using default admin username/password
-Creating new user account chris@appscale.com
-Creating new user account chris@173.255.114.30
-Your XMPP username is chris@173.255.114.30
-Granting admin privileges to chris@appscale.com
+Creating new user account test@example.com
+Creating new user account test@173.255.114.30
+Your XMPP username is test@173.255.114.30
+Granting admin privileges to test@example.com
 AppScale successfully started!
 View status information about your AppScale deployment at http://173.255.114.30/status
 ```
@@ -108,7 +108,7 @@ View status information about your AppScale deployment at http://173.255.114.30/
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Alternatively, you can see the status of your AppScale deployment via the tools by running `appscale status`, which tells us the following:
 
 ```
-outer-haven:gce cgb$ appscale status
+$ appscale status
 Status of node at 173.255.114.30:
     Currently using 12.3 Percent CPU and 54.17 Percent Memory
     Hard disk is 44 Percent full
@@ -130,8 +130,8 @@ appscale deploy ~/path-to-your-app
 And you should see output resembling the following:
 
 ```
-outer-haven:gce cgb$ appscale deploy ~/sample-apps/python/guestbook
-Enter your desired e-mail address: chris@appscale.com
+$ appscale deploy ~/sample-apps/python/guestbook
+Enter your desired e-mail address: test@example.com
 Uploading initial version of app guestbook
 We have reserved guestbook for your app
 Creating remote directory to copy app into
@@ -151,11 +151,12 @@ Shut down your apps and AppScale deployment by running:
 appscale down
 ```
 
-which will produce the following:
+If you do not have disks attached then it will warn you of data loss.
+See [[Automated Data Persistence]] on persistencing data.
 
 ```
-outer-haven:gce cgb$ appscale down
-About to terminate instances spawned with keyname appscalecgb45
+$ appscale down
+About to terminate instances spawned with keyname appscale-key
 No handlers could be found for logger "oauth2client.util"
 Successfully shut down your AppScale deployment.
 ```
