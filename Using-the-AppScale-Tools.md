@@ -9,7 +9,7 @@ Of course, if you run into any problems with the AppScale Tools, feel free to jo
 The AppScale Tools use a configuration file, that we call an AppScalefile, to let you specify how many machines you want to run over, how to set up API services, and so on. To create an AppScalefile, run "appscale init cloud" if you're deploying over Amazon EC2 or Eucalyptus, or "appscale init cluster" if running over a virtualized cluster. That will create an AppScalefile in the current working directory, which you can edit if you want to change how AppScale is deployed. This produces output similar to the following:
 
 ```
-cgb$ appscale init cluster
+$ appscale init cluster
 AppScalefile successfully created! Be sure to customize it for your particular cloud or cluster.
 ```
 
@@ -18,9 +18,9 @@ AppScalefile successfully created! Be sure to customize it for your particular c
 Once you've got your AppScalefile set up, you can start a new AppScale deployment by running "appscale up". This produces output similar to the following:
 
 ```
-cgb$ appscale up
-Starting AppScale 1.9.0 over a virtualized cluster.
-Log in to your head node: ssh -i /Users/cgb/.appscale/appscale.key root@192.168.10.2
+$ appscale up
+Starting AppScale 1.10.0 over a virtualized cluster.
+Log in to your head node: ssh -i /Users/you/.appscale/appscale.key root@192.168.10.2
 Copying over local copy of AppScale from ~/appscale
 Head node successfully initialized at 192.168.10.2. It is now starting up cassandra.
 Copying over deployment credentials
@@ -30,13 +30,13 @@ Please wait for the AppController to finish pre-processing tasks.
 Please wait for AppScale to prepare your machines for use.
 AppController just started
 UserAppServer is at 192.168.10.2
-Enter your desired admin e-mail address: chris@appscale.com
+Enter your desired admin e-mail address: test@example.com
 Enter new password:
 Confirm password:
-Creating new user account chris@appscale.com
-Creating new user account chris@192.168.10.2
-Your XMPP username is chris@192.168.10.2
-Granting admin privileges to chris@appscale.com
+Creating new user account test@example.com
+Creating new user account test@192.168.10.2
+Your XMPP username is test@192.168.10.2
+Granting admin privileges to test@example.com
 AppScale successfully started!
 View status information about your AppScale deployment at http://192.168.10.2/status
 ```
@@ -46,8 +46,8 @@ View status information about your AppScale deployment at http://192.168.10.2/st
 Once you've got AppScale started, you can deploy Google App Engine applications to it. This produces output similar to the following:
 
 ```
-cgb$ appscale deploy ~/sample-apps/python/guestbook
-Enter your desired e-mail address: chris@appscale.com
+$ appscale deploy ~/sample-apps/python/guestbook
+Enter your desired e-mail address: test@example.com
 Uploading guestbook
 We have reserved guestbook for your app
 Creating remote directory to copy app into
@@ -60,8 +60,8 @@ Your app can be reached at the following URL: http://192.168.10.2:8080
 Of course, the app has to exist at the path you're pointing "deploy" at. If it doesn't exist, you'll get a message like this:
 
 ```
-cgb$ appscale deploy ~/baz
-Couldn't find an app.yaml or appengine-web.xml file in /Users/cgb/baz
+$ appscale deploy ~/baz
+Couldn't find an app.yaml or appengine-web.xml file in /Users/you/baz
 ```
 
 For Java apps, make sure you point "appscale deploy" at the directory that contains your "war" directory (not the "war" directory itself). If you don't, you'll get the same error message as above.
@@ -71,7 +71,7 @@ For Java apps, make sure you point "appscale deploy" at the directory that conta
 Once you decide you no longer want to have AppScale host an application, you can run "appscale remove appname" to remove that app (presuming that your app was called "appname"). This produces output similar to the following:
 
 ```
-cgb$ appscale remove guestbook
+$ appscale remove guestbook
 Are you sure you want to remove this application? (Y/N) yes
 Please wait for your app to shut down.
 Done shutting down guestbook
@@ -80,7 +80,7 @@ Done shutting down guestbook
 If you remove an application that doesn't exist or isn't running, that will fail:
 
 ```
-cgb$ appscale remove guestbook2
+$ appscale remove guestbook2
 Are you sure you want to remove this application? (Y/N) yes
 The given application is not currently running.
 ```
@@ -90,7 +90,7 @@ The given application is not currently running.
 You can also use the AppScale Tools to query the status of your AppScale deployment, by running "appscale status". This produces output similar to the following:
 
 ```
-cgb$ appscale status
+$ appscale status
 Status of node at 192.168.10.2:
     Currently using 6.5 Percent CPU and 66.33 Percent Memory
     Hard disk is 7 Percent full
@@ -108,7 +108,7 @@ View status information about your AppScale deployment at http://192.168.10.2/st
 AppScale runs over Ubuntu Lucid virtual machines. Should you need to log into the machines for any reason, you can run "appscale ssh integer" to log into the machine with id "integer" as root. Since "appscale ssh 0" is the most common machine to log into, you can also use "appscale ssh" as shorthand for "appscale ssh 0". This produces output similar to the following:
 
 ```
-cgb$ appscale ssh
+$ appscale ssh
 Linux appscale-image0 2.6.32-38-server #83-Ubuntu SMP Wed Jan 4 11:26:59 UTC 2012 x86_64 GNU/Linux
 Ubuntu 10.04.4 LTS
 
@@ -132,10 +132,10 @@ root@appscale-image0:~#
 For debugging AppScale (or if you're just curious what AppScale does to host your apps), you can take a look at the logs that AppScale creates. These logs are stored at "/var/log/appscale" on each of your VMs, so you could use "appscale ssh" to log into each of your machines and examine the logs individually there. However, this can be a bit of a hassle, especially if you want to e-mail us the logs to look over, so we provide "appscale logs location" to automatically gather your logs and copy them to "location". This produces output similar to the following:
 
 ```
-cgb$ appscale logs ~/Desktop/my-logs
-Successfully copied logs to /Users/cgb/Desktop/my-logs
-cgb$ tree ~/Desktop/my-logs/
-/Users/cgb/Desktop/my-logs/
+$ appscale logs ~/Desktop/my-logs
+Successfully copied logs to /Users/you/Desktop/my-logs
+$ tree ~/Desktop/my-logs/
+/Users/you/Desktop/my-logs/
 └── 192.168.10.2
     └── appscale
         ├── app___apichecker-19997.log
@@ -175,7 +175,7 @@ Typically if you're having problems starting AppScale, you'll want to check out 
 If you want to "tail" logs instead of copying them over, you can use "appscale tail id file", where "id" is an integer corresponding to the id of the VM you want to tail from and "file-regex" is the file in "/var/log/appscale" you want to tail. So if you want to tail the AppController logs on your head node, you could run "appscale tail 0 'controller*'" (since "controller-17443.log" matches "controller*"). Since tailing the AppController logs on the head node is the most common use case of this command, just running "appscale tail" is shorthand for "appscale tail 0 'controller*'". Let's demonstrate with an example:
 
 ```
-cgb$ appscale tail
+$ appscale tail
 /usr/lib/ruby/1.8/openssl/ssl.rb:166: warning: using default DH parameters.
 /usr/lib/ruby/1.8/webrick/https.rb:25: warning: SSL session is not started yet.
 warning: peer certificate won't be verified in this SSL session
@@ -194,7 +194,7 @@ scp: /tmp/*.log: No such file or directory
 Once you're done running AppScale and you want to tear it down, run "appscale down". If running in a cloud deployment, this terminates the machines that "appscale up" created, but if running in a cluster deployment, this stops all the API services we started when we ran "appscale up". This produces output similar to the following:
 
 ```
-cgb$ appscale down
+$ appscale down
 Terminating instances in a virtualized cluster with keyname appscale
 Shutting down AppScale API services at 192.168.10.2
 Terminated AppScale on 1 machines.
