@@ -220,11 +220,11 @@ Publicize the release
 * Send out a release email to the appscale community list.
 * Post on social media outlets:
   * Google+
-    * +1'd by everyone, shared by everyone.
+     * +1'd by everyone, shared by everyone.
   * Twitter
-    * Re-tweeted by everyone.
+     * Re-tweeted by everyone.
   * Facebook
-    * Liked by everyone, shared by everyone.
+     * Liked by everyone, shared by everyone.
 * Submit to technology websites.
   * reddit.com
   * Hacker news
