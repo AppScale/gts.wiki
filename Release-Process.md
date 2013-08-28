@@ -196,19 +196,17 @@ Upload the images for each infrastructure to S3 under the bucket 'appscale' and 
 * VirtualBox
 * KVM
 
-Version Tags
+Merge into Master
 -------------
 Send a pull request for appscale and appscale-tools to merge in the testing branch with the master branch. Once it's accepted, do a `git fetch org && git tag 1.X.Y && git push org --tags` on both appscale and appscale-tools.
 
-Also update the appscale-bootstrap app with the new version number once the release has gone live.
-
-Update the "Fast Start" page on http://www.appscale.com/whyappscale with the new AMI.
+Update the Version Number of the downloads page
+-------------
+Update the appscale-bootstrap app with the new version number once the release has gone live.
 
 Update the appscale-filehosting app (the Downloads page) in `templates/index.html` (search for `{% if app_metadatum["version"]  != "1.7.0" %}`), bump the version number there, and update the app on App Engine.
 
-Update the Version Number of the Bootstrap Script
--------------
-
-Update the Version Number of the filehosting app
--------------
 Add links to http://downloads.appscale.com for each of the release artifacts.
+
+Also, update the "Fast Start" page on http://www.appscale.com/whyappscale with the new AMI.
+
