@@ -96,7 +96,7 @@ Please wait for the AppController to finish pre-processing tasks.
 Please wait for AppScale to prepare your machines for use.
 AppController just started
 UserAppServer is at 192.168.33.10
-Enter your desired admin e-mail address: chris@appscale.com
+Enter your desired admin e-mail address: test@example.com
 Enter new password:
 Confirm password:
 Creating new user account test@example.com
@@ -126,7 +126,7 @@ Copying over app
 Updating AppController
 Please wait for your app to start up.
 
-Your app can be reached at the following URL: http://192.168.33.10/apps/guestbook
+Your app can be reached at the following URL: http://192.168.33.10:8080
 ```
 
 Navigate on your host machine's browser to this address to interact with your app.
@@ -139,7 +139,7 @@ Shut down your apps and AppScale deployment by running:
 appscale down
 ```
 
-To wipe out your data and apps:
+To remove your data and apps:
 ```
 appscale clean
 ```
