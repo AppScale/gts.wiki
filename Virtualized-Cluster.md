@@ -51,8 +51,8 @@ appscale up
 And you should see output resembling the following:
 
 ```
-Starting AppScale 1.9.0 over a virtualized cluster.
-Log in to your head node: ssh -i /Users/cgb/.appscale/appscale.key root@192.168.33.10
+Starting AppScale 1.10.0 over a virtualized cluster.
+Log in to your head node: ssh -i /Users/you/.appscale/appscale.key root@192.168.33.10
 Head node successfully initialized at 192.168.33.10. It is now starting up cassandra.
 Copying over deployment credentials
 Starting AppController at 192.168.33.10
@@ -61,13 +61,13 @@ Please wait for the AppController to finish pre-processing tasks.
 Please wait for AppScale to prepare your machines for use.
 AppController just started
 UserAppServer is at 192.168.33.10
-Enter your desired admin e-mail address: chris@appscale.com
+Enter your desired admin e-mail address: test@example.com
 Enter new password:
 Confirm password:
-Creating new user account chris@appscale.com
-Creating new user account chris@192.168.33.10
-Your XMPP username is chris@192.168.33.10
-Granting admin privileges to chris@appscale.com
+Creating new user account test@example.com
+Creating new user account test@192.168.33.10
+Your XMPP username is test@192.168.33.10
+Granting admin privileges to test@example.com
 AppScale successfully started!
 View status information about your AppScale deployment at http://192.168.33.10/status
 ```
@@ -91,7 +91,7 @@ Copying over app
 Updating AppController
 Please wait for your app to start up.
 
-Your app can be reached at the following URL: http://192.168.33.10/apps/guestbook
+Your app can be reached at the following URL: http://192.168.33.10:8080
 ```
 
 Navigate on your host machine's browser to this address to interact with your app.
@@ -102,6 +102,11 @@ Shut down your apps and AppScale deployment by running:
 
 ```
 appscale down
+```
+
+To remove your data and apps:
+```
+appscale clean
 ```
 
 ## Getting Help
