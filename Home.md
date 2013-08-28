@@ -26,7 +26,6 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Automated Data Persistence]]
 * [[Uploading and downloading data]]
 * [[Manual Service Placement|Advanced-Deployment]]
-* [[Extending AppScale to Run Arbitrary Code]]
 * [[Using Spot Instances in EC2]]
 * [[Adding an Additional Database]]
 * [[How AppScale implements the Google App Engine APIs]]
