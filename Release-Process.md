@@ -1,6 +1,6 @@
 Perform Acceptance Testing
 -------------
-Perform the Acceptance Testing Procuedure (ATP) on each of the following infrastructures:
+Perform the Acceptance Testing Procedure (ATP) on each of the following infrastructures:
 
 * EC2
 * GCE
@@ -8,8 +8,9 @@ Perform the Acceptance Testing Procuedure (ATP) on each of the following infrast
 * VirtualBox
 * KVM
 
-Perform acceptance testing
+Upload Images to S3
 -------------
+Upload the images for each infrastructure to S3 under the bucket 'appscale' and the path 'releases/VERSION', where VERSION is the new version of AppScale.
 
 Update Version Numbers in the Code
 -------------
