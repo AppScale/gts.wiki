@@ -196,11 +196,11 @@ Upload the images for each infrastructure to S3 under the bucket 'appscale' and 
 * VirtualBox
 * KVM
 
-Merge into Master
+Merge Testing into Master
 -------------
 Send a pull request for appscale and appscale-tools to merge in the testing branch with the master branch. Once it's accepted, do a `git fetch org && git tag 1.X.Y && git push org --tags` on both appscale and appscale-tools.
 
-Update the Version Number of the downloads page
+Update the Version Number of the Downloads Page
 -------------
 Update the appscale-bootstrap app with the new version number once the release has gone live.
 
@@ -210,3 +210,26 @@ Add links to http://downloads.appscale.com for each of the release artifacts.
 
 Also, update the "Fast Start" page on http://www.appscale.com/whyappscale with the new AMI.
 
+Update the Version Numbers of the Github wiki pages
+-------------
+Go through the documentation on the Github wiki pages and update the version number.  Also, proof read all the docs for changes that have been made this sprint.
+
+Publicize the release
+-------------
+* Write a blog post on the release.
+* Send out a release email to the appscale community list.
+* Post on social media outlets:
+  * Google+
+    * +1'd by everyone, shared by everyone.
+  * Twitter
+    * Re-tweeted by everyone.
+  * Facebook
+    * Liked by everyone, shared by everyone.
+* Submit to technology websites.
+  * reddit.com
+  * Hacker news
+  * slashdot
+  * freecode
+  * sourceforge
+  * vagrant boxes
+* Update version number on Wikipedia page
