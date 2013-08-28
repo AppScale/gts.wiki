@@ -131,7 +131,7 @@ appscale down
 ```
 
 If you do not have disks attached then it will warn you of data loss.
-See [Automated Data Persistence] on persistencing data.
+See [[Automated Data Persistence]] on persistencing data.
 
 ```
 $ appscale down
