@@ -203,6 +203,11 @@ Send a pull request for appscale and appscale-tools to merge in the testing bran
 Update the Version Number of the Downloads Page
 -------------
 Update the appscale-bootstrap app with the new version number once the release has gone live.
+* git clone git://github.com/AppScale/appscale-bootstrap.git
+* edit: bootstrap.py
+* Search for the old release number, replace it with the new one. Save.
+* run "appcfg.py update ." to publish to GAE.
+* Send out a pull request with the change
 
 Update the appscale-filehosting app (the Downloads page) in `templates/index.html` (search for `{% if app_metadatum["version"]  != "1.7.0" %}`), bump the version number there, and update the app on App Engine.
 
