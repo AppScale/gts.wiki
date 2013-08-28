@@ -109,7 +109,7 @@ appscale deploy ~/path-to-your-app
 And you should see output resembling the following:
 
 ```
-outer-haven:ec2 cgb$ appscale deploy ~/sample-apps/python/guestbook
+$ appscale deploy ~/sample-apps/python/guestbook
 Enter your desired e-mail address: test@example.com
 Uploading guestbook
 We have reserved guestbook for your app
