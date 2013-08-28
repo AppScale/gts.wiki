@@ -26,7 +26,7 @@ And specify your AWS credentials in your AppScalefile:
 EC2_ACCESS_KEY: 'YYYY'
 EC2_SECRET_KEY: 'ZZZZ'
 ```
-(See http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html)
+(See [[docs on AWS credentials | http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html]])
 
 Next, specify that only a single virtual machine should be used:
 
