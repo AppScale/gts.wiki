@@ -8,10 +8,6 @@ Perform the Acceptance Testing Procedure (ATP) on each of the following infrastr
 * VirtualBox
 * KVM
 
-Upload Images to S3
--------------
-Upload the images for each infrastructure to S3 under the bucket 'appscale' and the path 'releases/VERSION', where VERSION is the new version of AppScale.
-
 Update Version Numbers in the Code
 -------------
 Make a separate branch named after the release. Merge in org/testing.
@@ -190,6 +186,15 @@ Log out and register your image:
 ```
 gcutil addimage appscale-1-8-0 gs://appscale-1-8-0/release.image.tar.gz
 ```
+
+Upload Images to S3
+-------------
+Upload the images for each infrastructure to S3 under the bucket 'appscale' and the path 'releases/VERSION', where VERSION is the new version of AppScale.
+* EC2
+* GCE
+* Eucalyptus
+* VirtualBox
+* KVM
 
 Version Tags
 -------------
