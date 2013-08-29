@@ -232,7 +232,8 @@ Publicize the release
      * Liked by everyone, shared by everyone.
 * Submit to technology websites.
   * reddit.com
-  * Hacker news
+    * Python, Technology, Java, Go, AppEngine, Programming, OpenSource, WebDev, CloudComputing, Cassandra, etc.
+  * Hacker News
   * slashdot
   * freecode
   * sourceforge
