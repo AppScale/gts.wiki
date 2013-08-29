@@ -231,8 +231,7 @@ Publicize the release
   * Facebook
      * Liked by everyone, shared by everyone.
 * Submit to technology websites.
-  * reddit.com
-    * Python, Technology, Java, Go, AppEngine, Programming, OpenSource, WebDev, CloudComputing, Cassandra, etc.
+  * reddit.com - Python, Technology, Java, Go, AppEngine, Programming, OpenSource, WebDev, CloudComputing, Cassandra, etc.
   * Hacker News
   * slashdot
   * freecode
