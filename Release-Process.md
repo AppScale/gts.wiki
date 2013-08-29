@@ -238,4 +238,5 @@ Publicize the release
   * freecode
   * sourceforge
   * vagrant boxes
+  * Pinapple.io
 * Update version number on Wikipedia page
