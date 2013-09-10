@@ -20,7 +20,10 @@ appscale relocate myapp 80 443
 You then should see output like the following:
 
 ```
-
+outer-haven:two-vms cgb$ appscale relocate myapp 80 443
+Successfully issued request to move myapp to ports 80 and 443.
+Your app serves unencrypted traffic at: http://192.168.10.2:80
+Your app serves encrypted traffic at: https://192.168.10.2:443
 ```
 
 You then can navigate to the links provided to access your app via HTTP or HTTPS. Note that if you do `appscale down` to take down your AppScale cloud, then `appscale up` to bring it back up, AppScale will automatically redeploy all applications previously deployed, to the same ports.
