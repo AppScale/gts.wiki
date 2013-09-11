@@ -1,6 +1,6 @@
 ## Introduction
 
-AppScale automatically hosts one or more Google App Engine apps for you on virtualized clusters or cloud infrastructures. Since we don't assume that you have DNS specifically for AppScale, we use different ports to run each App Engine app. AppScale 1.11.0 adds the ability to dynamically change what ports your app runs on, once it is deploying. This post walks through common use cases of this feature and how to serve them.
+AppScale automatically hosts one or more Google App Engine apps for you on virtualized clusters or cloud infrastructures. Since we don't assume that you have DNS specifically for AppScale, we use different ports to run each App Engine app. AppScale 1.11.0 and greater have the ability to dynamically change what ports your app runs on, once it has been deployed. This post walks through common use cases of this feature and how to serve them.
 
 ## Relocating Applications
 
