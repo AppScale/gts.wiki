@@ -8,6 +8,7 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 * Make sure that Google Compute Engine is set to "ON".
 * Next, click on "API Access".
 * Click "Create an OAuth 2.0 client ID", and choose "Installed Application" for the Application Type.
+  * If you already have a service account, click "Download JSON" in the "service account" section.
 * Make sure that the Installed Application Type is set to "Other" and click "Create Client ID".
 * You should see a new entry added called "Client ID for installed applications".
 * Click "Download JSON" and note where you download this file.
