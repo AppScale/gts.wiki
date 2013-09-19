@@ -22,4 +22,4 @@ bash appscale_build.sh
 
 ```
 
-You now have a AppScale image ready to go.
+You now have an AppScale image ready to go.
