@@ -22,6 +22,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Installing AppScale from source on GitHub]]
 
 ## Advanced Topics
+* [[AppScale on Ubuntu Precise (Experimental)]]
 * [[Using the AppScale Tools]]
 * [[Automated Data Persistence]]
 * [[Uploading and downloading data]]
