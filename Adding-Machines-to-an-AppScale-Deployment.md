@@ -6,8 +6,8 @@ Begin by starting AppScale as usual. For our four node example, this means you w
 
 ```
 ---
-:controller: 192.168.1.2
-:servers:
+controller: 192.168.1.2
+servers:
 - 192.168.1.3
 - 192.168.1.4
 - 192.168.1.5
@@ -16,13 +16,13 @@ Begin by starting AppScale as usual. For our four node example, this means you w
 Then, run `appscale-add-keypair` to synchronize your SSH keys:
 
 ```
-appscale-add-keypair --ips ips.yaml
+appscale-add-keypair --ips ips.yaml --keyname appscale
 ```
 
 Next, run AppScale on this four node deployment:
 
 ```
-appscale-run-instances --ips ips.yaml -v
+appscale-run-instances --ips ips.yaml -v --keyname appscale
 ```
 
 Wait for your AppScale instance to finish deploying before you add more machines.
@@ -33,7 +33,7 @@ Once AppScale has finished deploying on your initial number of machines, create 
 
 ```
 ---
-:appengine:
+appengine:
 - 192.168.1.6
 - 192.168.1.7
 ```
@@ -42,7 +42,7 @@ Or you could add two database nodes by writing:
 
 ```
 ---
-:database:
+database:
 - 192.168.1.6
 - 192.168.1.7
 ```
@@ -50,13 +50,13 @@ Or you could add two database nodes by writing:
 Then, run `appscale-add-keypair` to synchronize your SSH keys on the new machines with the keys used on your old machines:
 
 ```
-appscale-add-keypair --ips ips2.yaml --add_to_existing
+appscale-add-keypair --ips ips2.yaml --add_to_existing --keyname appscale
 ```
 
 Finally, tell AppScale to add your new nodes to the existing deployment:
 
 ```
-appscale-add-instances --ips ips2.yaml
+appscale-add-instances --ips ips2.yaml --keyname appscale
 ```
 
 You'll notice that after the new machines join the AppScale deployment, you can see them on the status page on the AppLoadBalancer (located at http://192.168.1.2/status in our example). You'll need to be logged in as the AppScale cloud administrator to see this information.
