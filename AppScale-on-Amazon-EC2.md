@@ -143,7 +143,7 @@ Successfully shut down your AppScale deployment.
 ```
 
 ## Troubleshooting
-If the AMI is not found. Check your AWS credentials and try again. Verify that you're in the right availability zone. Check the logs on your nodes by using the "appscale logs" command for further investigation.
+If the AMI is not found check your AWS credentials and try again. Verify that you're in the right availability zone. Check the logs on your nodes by using the "appscale logs" command for further investigation.
 
 ## Getting Help
 If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group or join us on #appscale on freenode.
