@@ -93,7 +93,7 @@ Your user account has been created successfully.
 Your XMPP username is a@192.168.33.10
 Please wait for AppScale to finish starting up.
 No app uploaded. Use appscale-upload-app to upload an app later.
-The status of your AppScale instance is at the following URL: http://192.168.33.10/status
+The status of your AppScale instance is at the following URL: http://192.168.33.10:1080/status
 ```
 
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Next, you can deploy Google App Engine applications by running:
