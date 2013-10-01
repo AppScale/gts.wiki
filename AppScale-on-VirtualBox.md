@@ -104,7 +104,7 @@ Creating new user account test@192.168.33.10
 Your XMPP username is test@192.168.33.10
 Granting admin privileges to test@example.com
 AppScale successfully started!
-View status information about your AppScale deployment at http://192.168.33.10/status
+View status information about your AppScale deployment at http://192.168.33.10:1080/status
 ```
 
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Next, you can deploy Google App Engine applications by running:
