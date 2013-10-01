@@ -281,7 +281,7 @@ Copying over app
 Updating AppController
 Please wait for your app to start up.
 
-Your app can be reached at the following URL: http://129.111.179.144/apps/guestbook
+Your app can be reached at the following URL: http://129.111.179.144:8080
 ```
 
 Navigate on your host machine's browser to this address to interact with your app.
