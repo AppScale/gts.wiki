@@ -184,7 +184,7 @@ Your user account has been created successfully.
 Your XMPP username is a@129.111.179.144
 Please wait for AppScale to finish starting up.
 No app uploaded. Use appscale-upload-app to upload an app later.
-The status of your AppScale instance is at the following URL: http://129.111.179.144/status
+The status of your AppScale instance is at the following URL: http://129.111.179.144:1080/status
 ```
 
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Alternatively, you can query the status of your AppScale deployment via the command-line interface, by running `appscale status`:
