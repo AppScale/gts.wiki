@@ -102,7 +102,7 @@ Creating new user account test@173.255.114.30
 Your XMPP username is test@173.255.114.30
 Granting admin privileges to test@example.com
 AppScale successfully started!
-View status information about your AppScale deployment at http://173.255.114.30/status
+View status information about your AppScale deployment at http://173.255.114.30:1080/status
 ```
 
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Alternatively, you can see the status of your AppScale deployment via the tools by running `appscale status`, which tells us the following:
