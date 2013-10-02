@@ -16,7 +16,7 @@ Grabs the latest AppScale from GitHub and builds it:
 
 ```
 cd /root
-git clone git://github.com/AppScale/appscale.git --branch testing
+git clone git://github.com/AppScale/appscale.git
 cd appscale/debian
 bash appscale_build.sh
 ```
@@ -25,7 +25,7 @@ Finally, it installs the AppScale tools in the virtual machine:
 
 ```
 cd /root
-git clone git://github.com/AppScale/appscale-tools.git --branch testing
+git clone git://github.com/AppScale/appscale-tools.git
 cd appscale-tools/debian
 bash appscale_build.sh
 ```
