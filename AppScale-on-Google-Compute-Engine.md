@@ -17,7 +17,7 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 [[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.11.0 image to your image repository by running:
 
 ```
-gcutil addimage appscale-1-10-0 gs://appscale-1-10-0/release.image.tar.gz
+gcutil addimage appscale-1-11-0 gs://appscale-1-11-0/release.image.tar.gz
 ```
 
 ## Step 3: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
@@ -46,7 +46,7 @@ infrastructure: 'gce'
 Also, indicate that you want to use the AppScale machine image you added:
 
 ```
-machine: 'appscale-1-10-0'
+machine: 'appscale-1-11-0'
 ```
 
 Finally, include your credentials:
