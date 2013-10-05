@@ -52,10 +52,10 @@ ips_layout:
  - 192.168.33.12
  - 192.168.33.13
 
-login_host: public-dns-1
+login_host: public-domain-name-1
 ```
 
-where `login_host` points to the public DNS of your controller node.
+where `login_host` points to the public domain name or IP address of your controller node.
 
 If you're running over only one VM, you can leave out the `servers` altogether:
 
@@ -63,7 +63,7 @@ If you're running over only one VM, you can leave out the `servers` altogether:
 ips_layout:
  controller : 192.168.33.10
 
-login_host: public-dns-1
+login_host: public-domain-name-1
 ```
 
 Next, start AppScale *on the machine you've marked as `controller`* by running:
