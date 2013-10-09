@@ -18,11 +18,10 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Troubleshooting]]
 
 ## Building AppScale Xen/KVM virtual machine images
-* [[Building a Ubuntu Lucid Image]]
+* [[Building a Ubuntu Precise Image]]
 * [[Installing AppScale from source on GitHub]]
 
 ## Advanced Topics
-* [[AppScale on Ubuntu Precise (Experimental)]]
 * [[Using the AppScale Tools]]
 * [[Automated Data Persistence]]
 * [[Uploading and downloading data]]
