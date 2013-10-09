@@ -1,4 +1,4 @@
-In a clean Ubuntu Lucid virtual machine, begin by running the following:
+In a clean Ubuntu Precise virtual machine, begin by running the following:
 
 ```
 sudo su
