@@ -1,3 +1,5 @@
+**AppScale now runs on Precise. This document is deprecated.**
+
 This document overviews the steps to create a raw image (root file system) for a virtualized Ubuntu Lucid x86_64 system (guestVM). We  support to the greatest extent possible an image format that is Xen-compatible and that implements the Ubuntu Lucid distribution.  This image format can be used to implement an AppScale image that can be deployed over Xen virtualization (v3+), a Eucalyptus private cloud, and the Amazon EC2 public cloud.   
 
 ----
