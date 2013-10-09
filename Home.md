@@ -18,7 +18,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Troubleshooting]]
 
 ## Building AppScale Xen/KVM virtual machine images
-* [[Building a Ubuntu Precise Image]]
+* [[Building a Ubuntu Lucid Image (Deprecated)]]
 * [[Installing AppScale from source on GitHub]]
 
 ## Advanced Topics
