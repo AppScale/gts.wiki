@@ -1,12 +1,12 @@
-== Introduction ==
+## Introduction
 
 Programs that run will eventually die. Hopefully they die because you decided that they don't need to run anymore, but sometimes they crash unexpectedly. That may be fine (although probably annoying) if you're running a small app that isn't critical to your business. But what do you do if it is business-critical? You may have an operations team who watches your web server and pages you at 2am if it goes down, but shouldn't there be a better way? There is! Let's talk about how we keep your apps running in AppScale.
 
-== In the beginning, there was god ==
+## In the beginning, there was god
 
 Historically, AppScale has looked at the problem of keeping your services alive if they crash. And it turns out there's already a great piece of software that handles this problem for you: [[god|http://www.godrb.com]]. God is a RubyGem that lets you write Ruby code to dictate what processes should be monitored, and will automatically revive them if they die. God has been pretty solid for us over the last five years, and would monitor almost everything for us in AppScale. However, we've run into new issues as we've focused on making AppScale production-quality. Specifically, how do we kill processes that are running, but using too much memory? God says it can do it, and gives a very nice piece of code on their homepage to do so, but it just didn't work for us. After a lot of messing around, we were able to get God to revive dead processes OR kill processes using too much CPU or memory, but not both. But we need both, and after we were unable to get help from the god team on their mailing list, we searched for alternatives. We considered supervisord and upstart, but eventually converged on monit.
 
-== Enter Monit ==
+## Enter Monit
 
 Why monit? Well, it does kill processes that use too much memory, and is able to revive dead processes, which is exactly what we need. As a nice added bonus, the syntax is very similar to that of god, so porting was not too much of an issue. In many cases, it's also much shorter to monitor a process with monit than god. Here's what our old god code used to look like for a single process:
 
@@ -73,6 +73,6 @@ check process controller-17443 matching "/usr/bin/ruby /root/appscale/AppControl
 
 This is perhaps not a perfect comparison. Our god file wastes many lines trying to set up the CPU and memory restart limits (which doesn't work for us on our Lucid machines), and the monit file is still a bit ugly in how it detects that the AppController is running (although it's much nicer than having to write PID files, which is monit's default). Having to exec a bash shell in monit to get stdout and stderr from our processes is also a bit ugly compared to god, but it works, so we can't complain too much there.
 
-== Wrapping it Up ==
+## Wrapping it Up
 
 Our new monit support will be coming in AppScale 1.12.0. We've very excited to have it in, so check it out and let us know what you think! Some things we've been looking into include customizing how much memory should be used as the threshold for killing a process, and if it should be percentage based instead of a hard limit. Check it out and as always, let us know what you think on #appscale on freenode.net or on our Google Group!
