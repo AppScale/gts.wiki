@@ -8,14 +8,16 @@ Google App Engine platforms.
 Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 
 ## Running AppScale
-* [[VirtualBox|AppScale-on-VirtualBox]]
-* [[Virtualized Cluster|Virtualized-Cluster]]
-* [[Amazon EC2|AppScale-on-Amazon-EC2]]
-* [[Google Compute Engine|AppScale-on-Google-Compute-Engine]]
-* [[Rackspace|AppScale-on-Rackspace]]
-* [[Eucalyptus|AppScale-on-Eucalyptus]]
-* [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
+* How to deploy on:
+  * [[VirtualBox|AppScale-on-VirtualBox]]
+  * [[Virtualized Cluster|Virtualized-Cluster]]
+  * [[Amazon EC2|AppScale-on-Amazon-EC2]]
+  * [[Google Compute Engine|AppScale-on-Google-Compute-Engine]]
+  * [[Rackspace|AppScale-on-Rackspace]]
+  * [[Eucalyptus|AppScale-on-Eucalyptus]]
+  * [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
 * [[How to Manage Your Apps in AppScale]]
+* [[Using the AppScale Tools]]
 * [[Troubleshooting]]
 
 ## Building AppScale Xen/KVM virtual machine images
@@ -23,7 +25,6 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Installing AppScale from source on GitHub]]
 
 ## Advanced Topics
-* [[Using the AppScale Tools]]
 * [[Automated Data Persistence]]
 * [[Uploading and downloading data]]
 * [[Manual Service Placement|Advanced-Deployment]]
