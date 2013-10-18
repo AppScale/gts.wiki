@@ -10,6 +10,7 @@
 
 ### Updating your App
 The same as uploading a new app!
+
 ```appscale deploy <application directory>```
 
 ### Moving your App to Port 80 and 443
