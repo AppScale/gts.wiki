@@ -17,3 +17,8 @@ The same as uploading a new app!
 ```appscale relocate <application_id> 80 443```
 #### Example:
 ```appscale relocate guestbook 80 443```
+
+### Downloading App Logs
+```appscale logs mylogs```
+
+Your logs will now be in a folder called "mylogs"
