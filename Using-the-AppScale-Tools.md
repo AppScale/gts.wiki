@@ -201,6 +201,13 @@ Terminated AppScale on 1 machines.
 Successfully shut down your AppScale deployment.
 ```
 
+## Going to a Clean State
+This will remove your applications and delete application data.
+```
+$ appscale clean
+Successfully shut down your AppScale deployment.
+```
+
 ## Using the AppScale Tools Without an AppScalefile
 
 If you'd like to use any of the above commands but don't want to have an AppScalefile in your current working directory, you can use the following commands:
