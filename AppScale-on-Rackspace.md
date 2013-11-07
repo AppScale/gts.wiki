@@ -10,7 +10,7 @@ AppScale can deploy on Rackspace Cloud to provide you with a quick, simple way t
 1. Server setup:
 ```
 Name server
-Select Image - Ubuntu 10.04 LTS (Lucid Lynx)
+Select Image - Ubuntu 12.04 LTS (Precise Pangolin)
 Select Size - 2GB+ RAM
 Select - Create Server
 ```
