@@ -6,8 +6,8 @@ AppScale can deploy on Eucalyptus to provide you with a quick, simple way to run
 
 [[Download AppScale 1.12.0|http://download.appscale.com/download/AppScale%201.12.0%20Eucalyptus%20Image]]. It should contain the following:
   * `appscale1.12.0/root.img`: The AppScale disk image.
-  * `appscale1.12.0/vmlinuz-2.6.27-7-server`: The kernel image for Linux 2.6.27-7
-  * `appscale1.12.0/initrd.img-2.6.27-7-server`: The ramdisk image for Linux 2.6.27-7
+  * `appscale1.12.0/vmlinuz-2.6.32-45-server`: The kernel image for Linux 2.6.32-45
+  * `appscale1.12.0/initrd.img-2.6.32-45-server`: The ramdisk image for Linux 2.6.32-45
 
 Since you will only need to upload the image to Eucalyptus a single time (and won't need it afterwards), we place it in ~/Desktop for now:
 
@@ -30,9 +30,9 @@ Also, Eucalyptus will unload the image you give it to /tmp by default. Therefore
 Upload the kernel image to Eucalyptus (specify `arch` to be `x86_64` and respond with `y` to any `Are you sure` questions):
 
 ```
-euca-bundle-image -i appscale1.12.0/vmlinuz-2.6.27-7-server --kernel true
-euca-upload-bundle -b AS-kernel-x86_64.kern-bucket -m /tmp/vmlinuz-2.6.27-7-server.manifest.xml
-euca-register AS-kernel-x86_64.kern-bucket/vmlinuz-2.6.27-7-server.manifest.xml
+euca-bundle-image -i appscale1.12.0/vmlinuz-2.6.32-45-server --kernel true
+euca-upload-bundle -b AS-kernel-x86_64.kern-bucket -m /tmp/vmlinuz-2.6.32-45-server.manifest.xml
+euca-register AS-kernel-x86_64.kern-bucket/vmlinuz-2.6.32-45-server.manifest.xml
 ```
 
 If your register command returns with a timeout error, the register still continues. You need to deregister the id (use euca-describe-images to obtain this value), before re-running euca-register again. If you continue to get timeout messages, remove your images from Eucalyptus, and restart Eucalyptus on your head node. If problems persist, contact the Eucalyptus team for support.
@@ -40,22 +40,22 @@ If your register command returns with a timeout error, the register still contin
 Note the return value from the register which is your kernel image id:
 
 ```
-$ euca-register AS-kernel-x86_64.kern-bucket/vmlinuz-2.6.27-7-server.manifest.xml
+$ euca-register AS-kernel-x86_64.kern-bucket/vmlinuz-2.6.32-45-server.manifest.xml
 IMAGE   eki-C98517F6
 ```
 
 Remember this kernel image id for later use (here it is `eki-C98517F6`). Next, upload your ramdisk image into Eucalyptus:
 
 ```
-euca-bundle-image -i appscale1.12.0/initrd.img-2.6.27-7-server --ramdisk true
-euca-upload-bundle -b AS-initrd-x86_64.kern-bucket -m /tmp/initrd.img-2.6.27-7-server.manifest.xml
-euca-register AS-initrd-x86_64.kern-bucket/initrd.img-2.6.27-7-server.manifest.xml
+euca-bundle-image -i appscale1.12.0/initrd.img-2.6.32-45-server --ramdisk true
+euca-upload-bundle -b AS-initrd-x86_64.kern-bucket -m /tmp/initrd.img-2.6.32-45-server.manifest.xml
+euca-register AS-initrd-x86_64.kern-bucket/initrd.img-2.6.32-45-server.manifest.xml
 ```
 
 Your output should look similar to what you saw when adding in the kernel image, and again we are primarily concerned with the ramdisk image id. Our output on the register command yielded us a ramdisk image eri-16D118E2:
 
 ```
-$ euca-register AS-initrd-x86_64.kern-bucket/initrd.img-2.6.27-7-server.manifest.xml
+$ euca-register AS-initrd-x86_64.kern-bucket/initrd.img-2.6.32-45-server.manifest.xml
 IMAGE   eri-16D118E2
 ```
 
