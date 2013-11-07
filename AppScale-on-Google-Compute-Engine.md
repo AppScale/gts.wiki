@@ -82,7 +82,7 @@ Authentication successful.
 No handlers could be found for logger "oauth2client.util"
 Starting AppScale 1.12.0 over the gce cloud.
 Verifying that SSH key exists locally
-Starting 1 machines with machine id appscale-1.12.0, with instance type n1-standard-1, keyname appscale-key, in security group appscale-group
+Starting 1 machines with machine id appscale-1-12-0, with instance type n1-standard-1, keyname appscale-key, in security group appscale-group
 Waiting for your instances to start...
 Started 1 on-demand instances in 39 seconds
 Please wait for your instance to boot up.
