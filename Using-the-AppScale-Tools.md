@@ -110,7 +110,7 @@ AppScale runs over Ubuntu Precise virtual machines. Should you need to log into 
 ```
 $ appscale ssh
 Linux appscale-image0 2.6.32-38-server #83-Ubuntu SMP Wed Jan 4 11:26:59 UTC 2012 x86_64 GNU/Linux
-Ubuntu 10.04.4 LTS
+Ubuntu 12.04.4 LTS
 
 Welcome to the Ubuntu Server!
  * Documentation:  http://www.ubuntu.com/server/doc
@@ -118,7 +118,6 @@ Welcome to the Ubuntu Server!
 53 packages can be updated.
 45 updates are security updates.
 
-New release 'precise' available.
 Run 'do-release-upgrade' to upgrade to it.
 
 Welcome to your Vagrant-built virtual machine.
