@@ -9,10 +9,11 @@ AppScale can deploy on Eucalyptus to provide you with a quick, simple way to run
   * `appscale1.12.0/vmlinuz-2.6.32-45-server`: The kernel image for Linux 2.6.32-45
   * `appscale1.12.0/initrd.img-2.6.32-45-server`: The ramdisk image for Linux 2.6.32-45
 
-Since you will only need to upload the image to Eucalyptus a single time (and won't need it afterwards), we place it in ~/Desktop for now:
+Since you will only need to upload the image to Eucalyptus a single time (and won't need it afterwards), we place it in ~/Desktop for now and rename the image for convenience:
 
 ```
 mv appscale1.12.0 ~/Desktop/
+mv ~/Desktop/appscale1.12.0/appscale_image-1.12.0-*.img ~/Desktop/appscale1.12.0/root.img
 ```
 
 Adding the AppScale image into Eucalyptus is no different than adding any other image, so our directions for doing so will closely mirror those on the [[Eucalyptus page|http://open.eucalyptus.com/wiki/Documentation]]. Begin by sourcing the `eucarc` file that came with your Eucalyptus admin credentials (if you don't have them, fetch them from `https://<your.cloud.server>:8443/`).
