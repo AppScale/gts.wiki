@@ -4,7 +4,7 @@ AppScale can deploy on Amazon EC2 to provide you with a quick, simple way to run
 
 ## Step 1: Install the AppScale Tools
 
-You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `ec2-run-instances ami-7b386812` to run a single virtual machine that has the AppScale Tools pre-installed on it. 
+You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `ec2-run-instances ami-335b005a` to run a single virtual machine that has the AppScale Tools pre-installed on it. 
 
 ## Step 2: Configure and start AppScale
 
@@ -38,7 +38,7 @@ max: 1
 Also, indicate that you want to use the public AppScale AMI:
 
 ```
-machine: ami-7b386812
+machine: ami-335b005a
 ```
 
 Next, start AppScale by running:
@@ -51,12 +51,12 @@ And you should see output resembling the following:
 
 ```
 $ appscale up
-Machine image ami-7b386812 does exist
-Starting AppScale 1.11.0 over the ec2 cloud.
+Machine image ami-335b005a does exist
+Starting AppScale 1.12.0 over the ec2 cloud.
 Verifying that keyname appscale-key is not already registered.
 Creating key pair: appscale-key
 Creating security group: appscale-group
-Starting 1 machines with machine id ami-7b386812, with instance type m1.large, keyname appscale-key, in security group appscale-group
+Starting 1 machines with machine id ami-335b005a, with instance type m1.large, keyname appscale-key, in security group appscale-group
 Using on-demand instances
 Waiting for your instances to start...
 Waiting for your instances to start...
