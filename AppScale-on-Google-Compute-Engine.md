@@ -14,10 +14,10 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 
 ## Step 2: Add the AppScale Image to Your Repository
 
-[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.11.0 image to your image repository by running:
+[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.12.0 image to your image repository by running:
 
 ```
-gcutil addimage appscale-1-11-0 gs://appscale-1-11-0/release.image.tar.gz
+gcutil addimage appscale-1-12-0 gs://appscale-1-12-0/release.image.tar.gz
 ```
 
 ## Step 3: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
@@ -46,7 +46,7 @@ infrastructure: 'gce'
 Also, indicate that you want to use the AppScale machine image you added:
 
 ```
-machine: 'appscale-1-11-0'
+machine: 'appscale-1-12-0'
 ```
 
 Finally, include your credentials:
@@ -80,9 +80,9 @@ application with the command-line parameter
 
 Authentication successful.
 No handlers could be found for logger "oauth2client.util"
-Starting AppScale 1.11.0 over the gce cloud.
+Starting AppScale 1.12.0 over the gce cloud.
 Verifying that SSH key exists locally
-Starting 1 machines with machine id appscale-1.11.0, with instance type n1-standard-1, keyname appscale-key, in security group appscale-group
+Starting 1 machines with machine id appscale-1.12.0, with instance type n1-standard-1, keyname appscale-key, in security group appscale-group
 Waiting for your instances to start...
 Started 1 on-demand instances in 39 seconds
 Please wait for your instance to boot up.
