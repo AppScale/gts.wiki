@@ -19,6 +19,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Using the AppScale Tools]]
 * [[How to Manage Your Apps in AppScale]]
 * [[Troubleshooting]]
+* [[FAQs]]
 
 ## Building AppScale Xen/KVM virtual machine images
 * [[Building a Ubuntu Lucid Image (Deprecated)]]
