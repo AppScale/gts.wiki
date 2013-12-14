@@ -106,6 +106,12 @@ EC2_SECRET_KEY: 'ZZZZ'
 EC2_URL: 'http://1.2.3.4:8773/services/Eucalyptus'
 ```
 
+Change the availability zone value to your availability zone name (you can get the name of your availability zone from the second column of the output from the <tt>euca-describe-availability-zones</tt> command).  Change this line: <tt>zone : 'us-east-1b' # For Amazon EC2</tt> in the AppScalefile to
+
+```
+zone : 'your-zone-name' # For Amazon EC2
+```
+
 Next, specify that only a single virtual machine should be used:
 
 ```
