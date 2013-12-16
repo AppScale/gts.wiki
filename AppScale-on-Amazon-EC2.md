@@ -41,7 +41,7 @@ Also, indicate that you want to use the public AppScale AMI:
 machine: ami-335b005a
 ```
 
-Optionally, use a static IP if you require one:
+Optionally, use an [elastic IP](http://aws.amazon.com/articles/1346) if you require one:
 
 ```
 static_ip: 1.2.3.4
