@@ -58,6 +58,10 @@ project: 'your project number'
 # Set this to wherever you downloaded your client secrets in Step 1
 client_secrets: '~/my_installed_client_secrets.json'
 ```
+Optionally, use a [static IP](https://developers.google.com/compute/docs/instances-and-network#reservedaddress) if you require one:
+```
+static_ip: 1.2.3.4
+```
 
 Next, start AppScale by running:
 
