@@ -55,3 +55,5 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Google Groups|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]]
 * [[YouTube|http://www.youtube.com/user/AppScaleSystems]]
 * [[IRC (#appscale on freenode.net)|http://webchat.freenode.net/?channels=appscale&uio=d4]]
+
+[![Analytics](https://ga-beacon.appspot.com/UA-39403730-2/AppScale/appscale/wiki)](https://github.com/AppScale/appscale/wiki)
