@@ -28,6 +28,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 ## Advanced Topics
 * [[Automated Data Persistence]]
 * [[Uploading and downloading data]]
+* [[Viewing Data in AppScale]]
 * [[Manual Service Placement|Advanced-Deployment]]
 * [[Adding Machines to an AppScale Deployment]]
 * [[Using Spot Instances in EC2]]
