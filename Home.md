@@ -40,7 +40,6 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 
 ## Learn about AppScale core components
 * [[AppController]]
-* [[NeptuneManager]]
 * [[InfrastructureManager]]
 * [[UserAppServer]]
 * [[DatastoreServer]]
@@ -48,7 +47,6 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 
 ## Other
 * [[How to Contribute|Contribute!]]
-* [[Feature Wish List|Wish-List]]
 
 ## Check us out
 * [[Commercial Page|http://www.appscale.com]]
