@@ -1,4 +1,5 @@
 # Deploying AppScale on Google Compute Engine
+### A recent upgrade in GCE has rendered our Precise image unusable due to unsupported kernels. We suggest using AWS in the meantime until this issue is resolved.
 
 AppScale can deploy on Google Compute Engine to provide you with a quick, simple way to run AppScale on a public cloud. Follow the directions below to deploy AppScale on a single node in Compute Engine, or see a YouTube version of these directions.
 
