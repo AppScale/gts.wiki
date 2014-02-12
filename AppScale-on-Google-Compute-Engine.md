@@ -15,10 +15,10 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 
 ## Step 2: Add the AppScale Image to Your Repository
 
-[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.13.0 image to your image repository by running:
+[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running `gcutil listinstances` is a good way to test this out. Next, add the AppScale 1.14.0 image to your image repository by running:
 
 ```
-gcutil addimage appscale-1-13-0 gs://appscale-1-13-0/release.image.tar.gz
+gcutil addimage appscale-1-14-0 gs://appscale-1-14-0/release.image.tar.gz
 ```
 
 ## Step 3: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
@@ -47,14 +47,15 @@ infrastructure: 'gce'
 Also, indicate that you want to use the AppScale machine image you added:
 
 ```
-machine: 'appscale-1-13-0'
+machine: 'appscale-1-14-0'
 ```
 
 Finally, include your credentials:
 
 ```
-# You can find this value at https://code.google.com/apis/console under "Project Number"
-project: 'your project number'
+# You can find this value at https://code.google.com/apis/console under "Project Name"
+# Do not set this to your project ID.
+project: 'your project name'
 
 # Set this to wherever you downloaded your client secrets in Step 1
 client_secrets: '~/my_installed_client_secrets.json'
