@@ -4,7 +4,7 @@ AppScale can deploy on Amazon EC2 to provide you with a quick, simple way to run
 
 ## Step 1: Install the AppScale Tools
 
-You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `ec2-run-instances ami-13380d7a` to run a single virtual machine that has the AppScale Tools pre-installed on it. 
+You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use "ec2-run-instances ami-f550549c" to run a single virtual machine that has the AppScale Tools pre-installed on it. 
 
 ## Step 2: Configure and start AppScale
 
@@ -38,7 +38,7 @@ max: 1
 Also, indicate that you want to use the public AppScale AMI:
 
 ```
-machine: ami-13380d7a
+machine: ami-f550549c
 ```
 
 Optionally, use an [elastic IP](http://aws.amazon.com/articles/1346) if you require one:
@@ -57,8 +57,8 @@ And you should see output resembling the following:
 
 ```
 $ appscale up
-Machine image ami-13380d7a does exist
-Starting AppScale 1.13.0 over the ec2 cloud.
+Machine image ami-f550549c does exist
+Starting AppScale 1.14.0 over the ec2 cloud.
 Verifying that keyname appscale-key is not already registered.
 Creating key pair: appscale-key
 Creating security group: appscale-group
