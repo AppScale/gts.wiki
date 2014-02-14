@@ -20,7 +20,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Automated Data Persistence]]
 * [[Multinode Deployments|Distributed Deployment]]
 * [[Migrating into AppScale and Data Backups|Uploading and downloading data (bulkloader)]]
-* [[Viewing Data in AppScale (remote_api)]]
+* [[Remote Shell (view your app data)|Viewing Data in AppScale (remote_api)]]
 * [[Troubleshooting]]
 * [[FAQs]]
 
