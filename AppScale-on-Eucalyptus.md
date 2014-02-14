@@ -45,7 +45,7 @@ $ euca-register AS-kernel-x86_64.kern-bucket/vmlinuz-2.6.32-45-server.manifest.x
 IMAGE   eki-C98517F6
 ```
 
-Remember this kernel image id for later use (here it is `eki-C98517F6`). Next, upload your ramdisk image into Eucalyptus:
+Remember this kernel image id for later use (here it is "eki-C98517F6"). Next, upload your ramdisk image into Eucalyptus:
 
 ```
 euca-bundle-image -i appscale1.14.0/initrd.img-2.6.32-45-server --ramdisk true
@@ -78,11 +78,11 @@ $ euca-register AS.img-bucket/root.img.manifest.xml
 IMAGE   emi-CEDD1083
 ```
 
-Note that if you have any problems with this section, you should make sure to check the Eucalyptus site to ensure your Euca setup was done properly. After completing these steps, you should now have your image in Eucalyptus and the AppScale machine image (`emi-CEDD1083` above).
+Note that if you have any problems with this section, you should make sure to check the Eucalyptus site to ensure your Euca setup was done properly. After completing these steps, you should now have your image in Eucalyptus and the AppScale machine image ("emi-CEDD1083" above).
 
 ## Step 2: Install the AppScale Tools
 
-You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use `euca-run-instances emi-CEDD1083` to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in Eucalyptus, don't forget to power it off when you're done using it!
+You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use "euca-run-instances emi-CEDD1083" to run a single virtual machine that has the AppScale Tools pre-installed on it. If you use a machine in Eucalyptus, don't forget to power it off when you're done using it!
 
 ## Step 3: Configure and start AppScale
 
