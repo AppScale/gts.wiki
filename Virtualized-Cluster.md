@@ -4,11 +4,11 @@ AppScale can deploy on virtualized clusters to provide you with an alternative t
 
 ## Step 1: Start your virtual machines
 
-Begin by launching as many virtual machines as you'd like to use for your AppScale deployment. Be sure to note their IP addresses (which you can get by running `ifconfig`). Also be sure that you know what the root password to each VM is (which you can set by running `passwd`).
+Begin by launching as many virtual machines as you'd like to use for your AppScale deployment. Be sure to note their IP addresses (which you can get by running "ifconfig"). Also be sure that you know what the root password to each VM is (which you can set by running "passwd").
 
 ## Step 2: Install AppScale if necessary
 
-If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip this step - you've already got AppScale installed! Otherwise, log into each of your virtual machines (Ubuntu Lucid 64-bit) and run:
+If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip this step - you've already got AppScale installed! Otherwise, log into each of your virtual machines (Ubuntu Precise 64-bit) and run:
 
 ```
 sudo su
@@ -19,7 +19,7 @@ wget -O - http://bootstrap.appscale.com | sh
 to install AppScale from source. Grab a cup of coffee while this runs, as it can take between 20-45 minutes (depending on the speed of your VMs and network).
 
 ## Step 3: Deploy AppScale over the VMs
-The AppScale Tools are pre-installed on all AppScale virtual machines in `/root/appscale-tools`. Begin by logging into one of the machines you started up (which we'll refer to as the `master` VM), and create an AppScale configuration file:
+The AppScale Tools are pre-installed on all AppScale virtual machines in "/root/appscale-tools". Begin by logging into one of the machines you started up (which we'll refer to as the "master" VM), and create an AppScale configuration file:
 ```
 appscale init cluster
 ```
@@ -35,7 +35,7 @@ ips_layout:
  - 192.168.33.13
 ```
 
-If you're running over only one VM, you can leave out the `servers` altogether:
+If you're running over only one VM, you can leave out the "servers" altogether:
 
 ```
 ips_layout:
@@ -51,7 +51,7 @@ appscale up
 And you should see output resembling the following:
 
 ```
-Starting AppScale 1.13.0 over a virtualized cluster.
+Starting AppScale 1.14.0 over a virtualized cluster.
 Log in to your head node: ssh -i /Users/you/.appscale/appscale.key root@192.168.33.10
 Head node successfully initialized at 192.168.33.10. It is now starting up cassandra.
 Copying over deployment credentials
