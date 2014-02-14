@@ -89,7 +89,7 @@ AppScale successfully started!
 View status information about your AppScale deployment at http://ec2-54-243-5-73.compute-1.amazonaws.com:1808/status
 ```
 
-If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Alternatively, you can see the status of your AppScale deployment via the tools by running `appscale status`, which tells us the following:
+If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Alternatively, you can see the status of your AppScale deployment via the tools by running "appscale status", which tells us the following:
 
 ```
 $ appscale status
