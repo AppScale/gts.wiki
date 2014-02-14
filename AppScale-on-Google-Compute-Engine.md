@@ -1,5 +1,4 @@
 # Deploying AppScale on Google Compute Engine
-### A recent upgrade in GCE has rendered our Precise image unusable due to unsupported kernels. We suggest using AWS in the meantime until this issue is resolved.
 
 AppScale can deploy on Google Compute Engine to provide you with a quick, simple way to run AppScale on a public cloud. Follow the directions below to deploy AppScale on a single node in Compute Engine, or see a YouTube version of these directions.
 
@@ -54,7 +53,7 @@ Finally, include your credentials:
 
 ```
 # You can find this value at https://code.google.com/apis/console under "Project Name"
-# Do not set this to your project ID.
+# Note: Do not set this to your project ID, you'll get errors from the tools if you do.
 project: 'your project name'
 
 # Set this to wherever you downloaded your client secrets in Step 1
@@ -86,9 +85,9 @@ application with the command-line parameter
 
 Authentication successful.
 No handlers could be found for logger "oauth2client.util"
-Starting AppScale 1.13.0 over the gce cloud.
+Starting AppScale 1.14.0 over the gce cloud.
 Verifying that SSH key exists locally
-Starting 1 machines with machine id appscale-1-13-0, with instance type n1-standard-1, keyname appscale-key, in security group appscale-group
+Starting 1 machines with machine id appscale-1-14-0, with instance type n1-standard-1, keyname appscale-key, in security group appscale-group
 Waiting for your instances to start...
 Started 1 on-demand instances in 39 seconds
 Please wait for your instance to boot up.
@@ -166,6 +165,8 @@ About to terminate instances spawned with keyname appscale-key
 No handlers could be found for logger "oauth2client.util"
 Successfully shut down your AppScale deployment.
 ```
+
+Clean up root disks which are created. Delete these disk via the cloud console or using gcutil.
 
 ## Getting Help
 If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group or join us on #appscale on freenode.
