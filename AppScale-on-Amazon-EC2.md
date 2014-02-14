@@ -62,7 +62,7 @@ Starting AppScale 1.14.0 over the ec2 cloud.
 Verifying that keyname appscale-key is not already registered.
 Creating key pair: appscale-key
 Creating security group: appscale-group
-Starting 1 machines with machine id ami-13380d7a, with instance type m1.large, keyname appscale-key, in security group appscale-group
+Starting 1 machines with machine id ami-f550549c, with instance type m1.large, keyname appscale-key, in security group appscale-group
 Using on-demand instances
 Waiting for your instances to start...
 Waiting for your instances to start...
