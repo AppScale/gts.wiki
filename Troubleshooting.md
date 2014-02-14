@@ -2,8 +2,26 @@
 
 We all love AppScale, but like all software, it once in a while has problems. This post outlines what to do when you run into a problem with AppScale, how to debug it, and how to fix it. Of course, you can always ask us for help on IRC (#appscale on freenode.net). Let's start off with some common problems we've seen people run into, how to get past those, and then look at what to do when the going gets tough.
 
-## AppScale didn't come up successfully
+## Most common problem: Ran Out Of Memory
+AppScale runs many processes with each of these processes taking up memory. If there is not enough, the OOM Killer will come along and start killing processes and AppScale will start acting very weird. If AppScale is not working correctly make sure that you didn't run out of memory. Check '/var/log/kern.log' and '/var/log/syslog' on your AppScale nodes to make sure this is not the case.
+```
+$ tail /var/log/kern.log
+Feb 14 00:10:54 appscale-image0 kernel: [203916.804124] Out of memory: Kill process 28026 (python) score 182 or sacrifice child
+Feb 14 00:10:54 appscale-image0 kernel: [203916.804320] Killed process 28036 (python) total-vm:810672kB, anon-rss:550012kB, file-rss:0kB
+```
 
+## Are all the processes running?
+AppScale uses monit to monitor all the processes on the node. Is it running? Did it get killed off for some reason?
+``` $ ps aux | grep monit
+root     25043  0.1  0.0 103532  2796 ?        Sl   Feb12   3:32 /usr/local/bin/monit
+root     28906  0.0  0.0   9396   900 pts/0    S+   14:57   0:00 grep --color=auto monit
+```
+If you do "appscale status" do you get "[Errno 111] Connection refused"? If so, that generally means that the AppController is no longer running. This could be a bug in the AppController, check the logs. Most commonly, its because it was killed off by the OOM killer.
+
+## Is Cassandra and ZooKeeper running?
+These two are critical services for data storage. You can see their logs in /var/log/zookeeper and /var/log/cassandra.
+
+## AppScale didn't come up successfully
 If you ran "appscale up" to start AppScale and it didn't start, it could have failed for any of the following reasons:
 
 * (VirtualBox) AppScale hung at "Please wait for AppScale to start your machines."
