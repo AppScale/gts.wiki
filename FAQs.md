@@ -1,5 +1,32 @@
 This is a list of things that I (@diddledan) came across on initial forays into the world of AppScale.
 
+## What version of the GAE API do you support?
+v1.8.0. Make sure your Java apps are compiled using this version. Failure to do so will result in weird null pointer exceptions.
+
+## What APIs do you support? What APIs are not supported?
+We support datastore, cron, memcache, taskqueue, images, channel, xmpp, 
+
+Backends are not supported (you can run arbitrary code on the VMs).
+
+## What are the timeouts on requests? Can I increase/shorten them?
+All URL paths are set to 600 seconds (10 minutes). You can increase them or decrease them via the code.
+
+## What languages do you support?
+We support all the GAE languages. Python, Java, PHP, and Go.
+
+# What is AppScale written in?
+Mostly Python. The controller is written in Ruby which we want to port to Python. There is also some Java, PHP, and Go.
+
+# How do I deploy updates to the AppScale core code without building a new VM?
+In you AppScalefile put in a "scp: ~/location_to_your_appscale_dir". Now this will be rsynced to all nodes in your AppScale deployment. If you change the build script (changing underlying technologies), you can still have the nodes run custom commands on boot using "user_cmds" in your AppScalefile. 
+
+Example:
+```
+# user_commands:
+# - 'apt-get install -y htop'
+# - 'apt-get install -y vim'
+```
+
 ## How do I change the port that my app responds on from the default 8080?
 By default AppScale sets (at least the first) apps to listen on port 8080 for HTTP requests. This can be changed by running the appscale command similarly to how you started your cluster:
 `appscale relocate appname 80 443`
