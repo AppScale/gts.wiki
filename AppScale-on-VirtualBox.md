@@ -61,7 +61,7 @@ exit            # exit out of the VM and back to your local machine
 
 ## Step 5: Deploy AppScale over the VM
 
-Make sure you have the AppScale tools installed on your local machine. If you don't, [[install the AppScale tools before proceeding|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]. Alternatively, the tools are pre-installed on all AppScale virtual machines in `/root/appscale-tools`. Begin by creating an AppScale configuration file:
+Make sure you have the AppScale tools installed on your local machine. If you don't, [[install the AppScale tools before proceeding|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]. Alternatively, the tools are pre-installed on all AppScale virtual machines in "/root/appscale-tools". Begin by creating an AppScale configuration file:
 
 ```
 appscale init cluster
