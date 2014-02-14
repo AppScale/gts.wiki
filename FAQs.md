@@ -1,18 +1,55 @@
 This is a list of things that I (@diddledan) came across on initial forays into the world of AppScale.
 
+## Can I run multiple apps on one deployment?
+Yes.
+
 ## What version of the GAE API do you support?
-v1.8.0. Make sure your Java apps are compiled using this version. Failure to do so will result in weird null pointer exceptions.
+v1.8.0. Make sure your Java apps are compiled using this version. The tools will complain upon deployment. Failure to do so will result in weird null pointer exceptions.
 
 ## What APIs do you support? What APIs are not supported?
-We support datastore, cron, memcache, taskqueue, images, channel, xmpp, 
+We support datastore, cron, memcache, taskqueue, images, channel, multi-tenancy, xmpp, mail (out bound only), OAuth (client side), URL Fetch, Sockets, cloud endpoints, users, JDO/JDA for Java, and mapreduce.
 
-Backends are not supported (you can run arbitrary code on the VMs).
+Backends are not supported (you can run arbitrary code on the VMs). We don't support DISTINCT queries for datastore. We are currently working on getting the Search API (coming soon!). We don't support hosting of different versions (you must upload the app with a different app ID). We do not support modules. We do not support inbound email. Capabilities API is stubbed out to always return true. We do not support the Logs API where you can programmatically download your logs (although we provide tools to easily download the logs). Cloud SQL must be manually set up (install MySQL either on the VMs or some remote location and point your app to this deployment).
+
+## Is it possible to update AppScale?
+Yes. Although it may require doing "appscale down; appscale up" to get the new changes in place. If a change has happened to the build script, it may involve updating the new technology (example: A new version of nginx or cassandra). This is approximately 2 to 5 minutes of downtime. You can also do it in place without the downtime, but you better know what you're doing.
+
+## How do I set the number of replicas of my data?
+In your AppScale file you can set 
+```
+n : 1
+```
+Make sure you have at least these many number of datastore nodes.
+
+## What linux distribution does AppScale run on?
+This shouldn't matter since AppScale tries to abstract away lower level details. AppScale runs on Ubuntu Precise and Debian Wheezy. It is simple to port to other debian distributions.
+
+## Can I setup a web domain pointing to my AppScale deployment?
+Yes. Set up your CNAME record pointing to the IP address of the machine. Amazon's Route 53 is a great service for doing this.
+
+## Can I setup a static IP (Amazon elastic IPs and GCE static IPs)
+Yes. You can set them in your AppScalefile.
+
+## I have a company firewall and can only come in through a certain DNS or IP. How do I set it?
+Set login_host in your AppScalefile.
+
+## Is AppScale production ready?
+Yes. AppScale has been developed since 2008 when GAE first came out. We've had over 30 releases and have users in production throughout the world.
+
+# What is the largest AppScale deployment run so far?
+100 nodes. You don't need this many nodes unless you're running some ridiculously high traffic site. 
+
+## Does AppScale support transactions?
+Yes. Both within entity groups and cross entity group. AppScale uses ZK for locking. We have garbage collection for failed transactions.
 
 ## What are the timeouts on requests? Can I increase/shorten them?
 All URL paths are set to 600 seconds (10 minutes). You can increase them or decrease them via the code (AppController/lib/nginx.rb).
 
 ## What languages do you support?
 We support all the GAE languages. Python, Java, PHP, and Go.
+
+## Does AppScale generate meta data about my data?
+Yes. We generate statistics about namespaces and kinds once a day. Or you can start it in the AppConsole in the AppScale Dashboard.
 
 # What is AppScale written in?
 Mostly Python. The controller is written in Ruby which we want to port to Python. There is also some Java, PHP, and Go.
