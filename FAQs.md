@@ -25,9 +25,11 @@ This shouldn't matter since AppScale tries to abstract away lower level details.
 ### Can I setup a web domain pointing to my AppScale deployment?
 Yes. Set up your CNAME record pointing to the IP address of the machine. Amazon's Route 53 is a great service for doing this.
 
-### Can I setup a static IP (Amazon elastic IPs and GCE static IPs)
-Yes. You can set them in your AppScalefile.
-
+### Can I setup a static IP for Amazon elastic IPs and GCE static IPs?
+Yes. Set them up in the cloud console of your IaaS provider and then you can set them in your AppScalefile.
+```
+static_ip: '1.2.3.4'
+```
 ### I have a company firewall and can only come in through a certain DNS or IP. How do I set it?
 Set login_host in your AppScalefile.
 
