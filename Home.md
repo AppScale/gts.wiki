@@ -16,7 +16,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
   * [[Rackspace|AppScale-on-Rackspace]]
   * [[Eucalyptus|AppScale-on-Eucalyptus]]
   * [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
-* [[Using the AppScale Tools]]
+* [[Managing Apps, Machines, and Logs]]
 * [[How to Manage Your Apps in AppScale]]
 * [[Troubleshooting]]
 * [[FAQs]]
