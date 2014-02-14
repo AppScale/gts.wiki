@@ -1,7 +1,5 @@
-This is a list of things that I (@diddledan) came across on initial forays into the world of AppScale.
-
 ## Can I run multiple apps on one deployment?
-Yes.
+Yes. Make sure you use different app IDs for each application.
 
 ## What version of the GAE API do you support?
 v1.8.0. Make sure your Java apps are compiled using this version. The tools will complain upon deployment. Failure to do so will result in weird null pointer exceptions.
