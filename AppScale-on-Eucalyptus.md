@@ -16,7 +16,7 @@ mv appscale1.14.0 ~/Desktop/
 mv ~/Desktop/appscale1.14.0/appscale_image-1.14.0-<uuid>.img ~/Desktop/appscale1.14.0/root.img
 ```
 
-Adding the AppScale image into Eucalyptus is no different than adding any other image, so our directions for doing so will closely mirror those on the [[Eucalyptus page|http://open.eucalyptus.com/wiki/Documentation]]. Begin by sourcing the "eucarc" file that came with your Eucalyptus admin credentials (if you don't have them, fetch them from "https://<your.cloud.server>:8443/").
+Adding the AppScale image into Eucalyptus is no different than adding any other image, so our directions for doing so will closely mirror those on the [[Eucalyptus page|http://open.eucalyptus.com/wiki/Documentation]]. Begin by sourcing the "eucarc" file that came with your Eucalyptus admin credentials (if you don't have them, fetch them from "https://your.cloud.server:8443/").
 
 ```
 sudo -s # if you are not root already
