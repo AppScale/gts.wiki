@@ -28,7 +28,7 @@ $ monit -c /etc/monitrc
 Starting monit daemon with http interface at [*:2812]
 ```
 
-# My App keeps getting killed off
+# My app keeps getting killed off
 Monit makes sure that apps don't go over a certain memory limit. You can set this in your AppScale file as such:
 ```
 max_memory: 600
