@@ -30,7 +30,7 @@ vagrant init
 
 ## Step 4: Configure and start your virtual machine
 
-The `vagrant init` command above creates a `Vagrantfile` in the current directory. Next, we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open `Vagrantfile` and add the line
+The "vagrant init" command above creates a "Vagrantfile" in the current directory. Next, we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open "Vagrantfile" and add the line
 
 ```
 config.vm.network :private_network, ip: "192.168.33.10"
