@@ -28,9 +28,24 @@ $ monit -c /etc/monitrc
 Starting monit daemon with http interface at [*:2812]
 ```
 
+# My App keeps getting killed off
+Monit makes sure that apps don't go over a certain memory limit. You can set this in your AppScale file as such:
+```
+max_memory: 600
+```
+Where the number is in megabytes (MB). Check the monit logs to see if it indeed monit restarting your app over and over again in /var/log/appscale/monit.log
+```
+[EST Feb 12 22:40:07] error    : 'app___memhungry-20004' total mem amount of 882676kB matches resource limit [tot
+al mem amount>512001kB]
+[EST Feb 12 22:40:07] info     : 'app___memhungry-20004' trying to restart
+[EST Feb 12 22:40:07] info     : 'app___memhungry-20004' stop: /usr/bin/python
+[EST Feb 12 22:40:08] info     : 'app___memhungry-20004' start: /bin/bash
+```
+
+Don't set your max_memory too high, otherwise you may run out of memory on the nodes hosting your applications.
 
 ## Is Cassandra and ZooKeeper running?
-These two are critical services for data storage. You can see their logs in /var/log/zookeeper and /var/log/cassandra.
+These two are critical services for data storage. You can see their logs in /var/log/zookeeper and /var/log/cassandra. Monit will monitor these services and restart them if they are down. Sometimes you run into bugs in cassandra or zookeeper, that need manual intervention (monit will keep trying to start them but they fail on restart repeatedly).
 
 ## AppScale didn't come up successfully
 If you ran "appscale up" to start AppScale and it didn't start, it could have failed for any of the following reasons:
