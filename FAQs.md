@@ -59,9 +59,9 @@ In you AppScalefile put in a "scp: ~/location_to_your_appscale_dir". Now this wi
 
 Example:
 ```
-# user_commands:
-# - 'apt-get install -y htop'
-# - 'apt-get install -y vim'
+user_commands:
+- 'apt-get install -y htop'
+- 'apt-get install -y vim'
 ```
 
 ### How do I change the port that my app responds on from the default 8080?
