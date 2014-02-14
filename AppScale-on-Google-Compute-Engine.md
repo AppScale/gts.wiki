@@ -1,6 +1,6 @@
 # Deploying AppScale on Google Compute Engine
 
-AppScale can deploy on Google Compute Engine to provide you with a quick, simple way to run AppScale on a public cloud. Follow the directions below to deploy AppScale on a single node in Compute Engine, or see a YouTube version of these directions.
+AppScale can deploy on Google Compute Engine to provide you with a quick, simple way to run AppScale on a public cloud. Follow the directions below to deploy AppScale on a single node in Compute Engine.
 
 ## Step 1: Create an 'Installed' OAuth2.0 Credential
 
