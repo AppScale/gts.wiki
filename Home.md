@@ -10,9 +10,9 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 ## Running AppScale
 * How to deploy on:
   * [[VirtualBox|AppScale-on-VirtualBox]]
-  * [[Virtualized Cluster|Virtualized-Cluster]]
   * [[Amazon EC2|AppScale-on-Amazon-EC2]]
   * [[Google Compute Engine|AppScale-on-Google-Compute-Engine]]
+  * [[Virtualized Cluster|Virtualized-Cluster]]
   * [[Rackspace|AppScale-on-Rackspace]]
   * [[Eucalyptus|AppScale-on-Eucalyptus]]
   * [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
@@ -24,8 +24,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Troubleshooting]]
 * [[FAQs]]
 
-## Building AppScale Xen/KVM virtual machine images
-* [[Building a Ubuntu Lucid Image (Deprecated)]]
+## Building AppScale virtual machine images
 * [[Installing AppScale from source on GitHub]]
 
 ## Advanced Topics
