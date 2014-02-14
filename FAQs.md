@@ -2,7 +2,7 @@
 Yes. Make sure you use different app IDs for each application.
 
 ### What version of the GAE API do you support?
-v1.8.0. Make sure your Java apps are compiled using this version. The tools will complain upon deployment. Failure to do so will result in weird null pointer exceptions.
+GAE version 1.8.0. Make sure your Java apps are compiled using this version. The tools will complain upon deployment. Failure to do so will result in weird null pointer exceptions.
 
 ### What APIs do you support? What APIs are not supported?
 We support datastore, cron, memcache, taskqueue, images, channel, multi-tenancy, xmpp, mail (out bound only), OAuth (client side), URL Fetch, Sockets, cloud endpoints, users, JDO/JDA for Java, and mapreduce.
