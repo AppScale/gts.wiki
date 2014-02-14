@@ -26,9 +26,9 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 
 ## Advanced Topics
 * [[Automated Data Persistence]]
+* [[Multinode Deployments|Distributed Deployment]]
 * [[Uploading and downloading data (bulkloader)]]
 * [[Viewing Data in AppScale (remote_api)]]
-* [[Distributed Deployment]]
 * [[Adding Machines to an AppScale Deployment]]
 * [[Using Spot Instances in EC2]]
 * [[Adding Support for a New Database]]
