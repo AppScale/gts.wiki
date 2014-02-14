@@ -67,7 +67,7 @@ user_commands:
 ### How do I change the port that my app responds on from the default 8080?
 By default AppScale sets (at least the first) apps to listen on port 8080 for HTTP requests. This can be changed by running the appscale command similarly to how you started your cluster:
 `appscale relocate appname 80 443`
-The above command sets the application called "appname" to listen to HTTP on port 80 and HTTPs to port 443 (again the standardised ports for HTTP and secure HTTP via SSL respectively).
+The above command sets the application called "appname" to listen to HTTP on port 80 and HTTPs to port 443 (again the standardized ports for HTTP and secure HTTP via SSL respectively).
 
 ## Can I get commercial support?
 Yes. Contact us at support@appscale.com.
