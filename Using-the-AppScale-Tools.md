@@ -66,6 +66,12 @@ Couldn't find an app.yaml or appengine-web.xml file in /Users/you/baz
 
 For Java apps, make sure you point "appscale deploy" at the directory that contains your "war" directory (not the "war" directory itself). If you don't, you'll get the same error message as above.
 
+## Change App Host Port
+You can specify which ports to use for you app. Give it the application ID, the HTTP port, and the HTTPS port, like such:
+```
+$ appscale relocate guestbook 80 443
+```
+
 ## Removing Apps from AppScale
 
 Once you decide you no longer want to have AppScale host an application, you can run "appscale remove appname" to remove that app (presuming that your app was called "appname"). This produces output similar to the following:
