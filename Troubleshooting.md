@@ -12,7 +12,7 @@ Feb 14 00:10:54 appscale-image0 kernel: [203916.804320] Killed process 28036 (py
 ```
 
 ## Are all the processes running?
-AppScale uses monit to monitor all the processes on the node. Is it running? Did it get killed off for some reason?
+AppScale uses monit to monitor all the processes on the node. If it gets killed off, it will no longer restart downed processes. Is it running? Did it get killed off for some reason?
 
 ``` 
 $ ps aux | grep monit
@@ -21,6 +21,13 @@ root     28906  0.0  0.0   9396   900 pts/0    S+   14:57   0:00 grep --color=au
 ```
 
 If you do "appscale status" do you get "[Errno 111] Connection refused"? If so, that generally means that the AppController is no longer running. This could be a bug in the AppController, check the logs. Most commonly, its because it was killed off by the OOM killer.
+
+To bring the processes back up, just restart monit.
+```
+$ monit -c /etc/monitrc
+Starting monit daemon with http interface at [*:2812]
+```
+
 
 ## Is Cassandra and ZooKeeper running?
 These two are critical services for data storage. You can see their logs in /var/log/zookeeper and /var/log/cassandra.
