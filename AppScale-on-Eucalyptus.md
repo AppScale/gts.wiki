@@ -5,7 +5,7 @@ AppScale can deploy on Eucalyptus to provide you with a quick, simple way to run
 ## Step 1: Upload an AppScale image to Eucalyptus
 
 [[Download AppScale 1.14.0|http://download.appscale.com/download/AppScale%201.14.0%20Eucalyptus%20Image]]. It should contain the following:
-  * "appscale1.14.0/appscale_image-1.14.0-<uuid>.img": The AppScale disk image.
+  * "appscale1.14.0/appscale_image-1.14.0-uuid.img": The AppScale disk image.
   * "appscale1.14.0/vmlinuz-2.6.32-45-server": The kernel image for Linux 2.6.32-45
   * "appscale1.14.0/initrd.img-2.6.32-45-server": The ramdisk image for Linux 2.6.32-45
 
