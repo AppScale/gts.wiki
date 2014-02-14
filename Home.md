@@ -24,9 +24,6 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Troubleshooting]]
 * [[FAQs]]
 
-## Building AppScale virtual machine images
-* [[Installing AppScale from source on GitHub]]
-
 ## Advanced Topics
 * [[Adding Machines to an AppScale Deployment]]
 * [[Using Spot Instances in EC2]]
@@ -35,6 +32,9 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[The Life of a Datastore Write]]
 * [[How AppScale implements Transaction support]]
 * [[Logging in AppScale]]
+
+## Building AppScale virtual machine images
+* [[Installing AppScale from source on GitHub]]
 
 ## Learn about AppScale core components
 * [[AppController]]
