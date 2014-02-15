@@ -5,7 +5,7 @@ Yes. Make sure you use different app IDs for each application.
 GAE version 1.8.0. Make sure your Java apps are compiled using this version. The tools will complain upon deployment. Failure to do so will result in weird null pointer exceptions.
 
 ### What APIs do you support? What APIs are not supported?
-We support datastore, cron, memcache, taskqueue, images, channel, multi-tenancy, xmpp, mail (out bound only), OAuth (client side), URL Fetch, Sockets, cloud endpoints, users, JDO/JDA for Java, and mapreduce.
+We support datastore, cron, memcache, taskqueue (push queues only), images, channel, multi-tenancy, xmpp, mail (out bound only), OAuth (client side), URL Fetch, Sockets, cloud endpoints, users, JDO/JDA for Java, and mapreduce.
 
 Backends are not supported (you can run arbitrary code on the VMs). We don't support DISTINCT queries for datastore. We are currently working on getting the Search API (coming soon!). We don't support hosting of different versions (you must upload the app with a different app ID). We do not support modules. We do not support inbound email. Capabilities API is stubbed out to always return true. We do not support the Logs API where you can programmatically download your logs (although we provide tools to easily download the logs). Cloud SQL must be manually set up (install MySQL either on the VMs or some remote location and point your app to this deployment).
 
