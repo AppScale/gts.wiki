@@ -19,6 +19,18 @@ n : 1
 ```
 Make sure you have at least these many number of datastore nodes.
 
+### Does AppScale autoscale?
+Yes. It will scale up and down the processes on your node (only if there is CPU available). If the node does not have enough resources to spin up another process, it will vote to spin up another virtual machine. If there is a consensus on scaling up, then a new machine will be added (only in IaaS environments such as GCE and AWS). Once the load has decreased, the processes will slowly be terminated and once a node is no longer running an application, that node will be terminated. 
+
+To set this in your AppScalefile:
+```
+min: 1
+max: 2
+```
+Here we will start with one node, and scale up to two nodes.
+
+You can also manually scale up. See [[Adding Machines to an AppScaleDeployment]].
+
 ### What linux distribution does AppScale run on?
 This shouldn't matter since AppScale tries to abstract away lower level details. AppScale runs on Ubuntu Precise and Debian Wheezy. It is simple to port to other debian distributions.
 
