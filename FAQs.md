@@ -81,13 +81,14 @@ By default AppScale sets (at least the first) apps to listen on port 8080 for HT
 `appscale relocate appname 80 443`
 The above command sets the application called "appname" to listen to HTTP on port 80 and HTTPs to port 443 (again the standardized ports for HTTP and secure HTTP via SSL respectively).
 
-## Can I get commercial support?
+### Can I get commercial support?
 Yes. Contact us at support@appscale.com.
 
 ### AppScale sucks. Make it better!
-We love new contributors =) 
-Improve the code or docs and AppScale will love you forever.
-Send us a pull request!
+Firstly, that's not a question. =)
+Secondly, We love new contributors! Help us improve the code or docs and AppScale will love you forever.
 
-### You didn't answer my question.
+Send us a pull request! [[Contribute!]].
+
+### This FAQ doesn't answer my question.
 Please email the mailing list at https://groups.google.com/forum/#!forum/appscale_community and we'll do our best to answer your questions.
