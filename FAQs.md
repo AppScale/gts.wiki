@@ -57,6 +57,9 @@ Yes. Both within entity groups and cross entity group. AppScale uses ZK for lock
 ### What are the timeouts on requests? Can I increase/shorten them?
 All URL paths are set to 600 seconds (10 minutes). You can increase them or decrease them via the code (AppController/lib/nginx.rb).
 
+### Can I run libraries that are restricted in App Engine?
+Yes. You have full access to the VMs running AppScale. You can either white list the library or add your own custom GAE APIs.
+
 ### What languages do you support?
 We support all the GAE languages. Python, Java, PHP, and Go.
 
