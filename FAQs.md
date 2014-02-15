@@ -29,7 +29,7 @@ max: 2
 ```
 Here we will start with one node, and scale up to two nodes.
 
-You can also manually scale up. See [[Adding Machines to an AppScaleDeployment]].
+You can also manually scale up. See [[Adding Machines to an AppScale Deployment]].
 
 ### What linux distribution does AppScale run on?
 This shouldn't matter since AppScale tries to abstract away lower level details. AppScale runs on Ubuntu Precise and Debian Wheezy. It is simple to port to other debian distributions.
