@@ -2,6 +2,7 @@ In a clean Ubuntu Precise virtual machine, begin by running the following:
 
 ```
 sudo su
+export HOME=/root
 wget -O - http://bootstrap.appscale.com | sh
 ```
 
