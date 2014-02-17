@@ -74,6 +74,7 @@ In you AppScalefile put in a "scp: ~/location_to_your_appscale_dir". Now this wi
 
 Example:
 ```
+scp : "~/appscale"
 user_commands:
 - 'apt-get install -y htop'
 - 'apt-get install -y vim'
