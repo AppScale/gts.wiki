@@ -126,6 +126,8 @@ n: 2
 ```
 In this deployment we have 2 database nodes, with replication set to 2. Cassandra is set to be strongly consistent, so both replicas should always be identical. We have two "appengine" nodes, therefore there are a total of 16 application servers hosting your application. If you were to deploy more applications, they too will have another 16 application servers (be careful with memory hungry applications). We have 3 "zookeeper" nodes so that we can achieve a quorum between them. We still have a single point of failure at the master node, but all other services have redundancies.
 
+Learn more at https://github.com/AppScale/appscale/wiki/Distributed-Deployment
+
 ### Can I get commercial support?
 Yes. Contact us at support@appscale.com.
 
