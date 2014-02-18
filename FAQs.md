@@ -129,6 +129,9 @@ In this deployment we have 2 database nodes, with replication set to 2. Cassandr
 ### Can I get commercial support?
 Yes. Contact us at support@appscale.com.
 
+Something is broken. How do I fix it?
+Check out the [[Trobleshooting]] page.
+
 ### AppScale sucks. Make it better!
 Firstly, that's not a question. =)
 Secondly, We love new contributors! Help us improve the code or docs and AppScale will love you forever.
