@@ -19,6 +19,15 @@ n : 1
 ```
 Make sure you have at least these many number of datastore nodes.
 
+### How do I set my Flower TaskQueue password?
+In your AppScalefile:
+```
+flower_password: "newpassword"
+```
+
+### How do I set my monit monitor password?
+Edit the /etc/monitrc on the head node to set your username and password.
+
 ### Does AppScale autoscale?
 Yes. It will scale up and down the processes on your node (only if there is CPU available). If the node does not have enough resources to spin up another process, it will vote to spin up another virtual machine. If there is a consensus on scaling up, then a new machine will be added (only in IaaS environments such as GCE and AWS). Once the load has decreased, the processes will slowly be terminated and once a node is no longer running an application, that node will be terminated. 
 
