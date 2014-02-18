@@ -94,6 +94,38 @@ By default AppScale sets (at least the first) apps to listen on port 8080 for HT
 `appscale relocate appname 80 443`
 The above command sets the application called "appname" to listen to HTTP on port 80 and HTTPs to port 443 (again the standardized ports for HTTP and secure HTTP via SSL respectively).
 
+### What is a recommended production deployment?
+Ideally, you want to have a minimum of three machines with at least 4 gigs each. Cassandra's requirements alone are listed at 4 gigs. Since hardware is dedicated to serving your application, you should disable autoscaling (within a machine, not scaling out vertically with more machines) using the "appengine" flag. Your layout on the AppScalefile should look like such:
+```
+ips_layout :
+  master : 192.168.1.2
+  zookeeper : 192.168.1.2
+  appengine : 192.168.1.3
+  database : 192.168.1.2
+
+appengine: 8
+``` 
+
+Here we placed an "appengine" node and "database" node on their own machines, while zookeeper is sitting on the head node. If you want additional fault tolerance, you can add more database nodes, zookeeper nodes, and appengine nodes. Here is a layout with more fault tolerance:
+```
+ips_layout :
+  master : 192.168.1.2
+  zookeeper : 
+    - 192.168.1.4
+    - 192.168.1.5
+    - 192.168.1.6
+  appengine : 
+    - 192.168.1.3
+    - 192.168.1.7
+  database : 
+    - 192.168.1.8
+    - 192.168.1.9
+
+appengine: 8
+n: 2
+```
+In this deployment we have 2 database nodes, with replication set to 2. Cassandra is set to be strongly consistent, so both replicas should always be identical. We have two "appengine" nodes, therefore there are a total of 16 application servers hosting your application. If you were to deploy more applications, they too will have another 16 application servers (be careful with memory hungry applications). We have 3 "zookeeper" nodes so that we can achieve a quorum between them. We still have a single point of failure at the master node, but all other services have redundancies.
+
 ### Can I get commercial support?
 Yes. Contact us at support@appscale.com.
 
