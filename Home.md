@@ -45,6 +45,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 
 ## Other
 * [[How to Contribute|Contribute!]]
+* [[References on AppScale]]
 
 ## Check us out
 * [[Commercial Page|http://www.appscale.com]]
