@@ -1,4 +1,4 @@
-For documentation purposes, here is a list of papers that were published by the AppScale team in the past few years, covering AppScale's design and implementation.
+Here is a list of papers, articles, and other materials that were published by the AppScale team in the past few years, covering AppScale's design and implementation.
 
 * Papers
   * [[AppScale Design and Implementation (2009)|http://www.cs.ucsb.edu/~ckrintz/papers/appscale2009-02TR.pdf]]
