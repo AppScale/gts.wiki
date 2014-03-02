@@ -30,6 +30,7 @@ Once the source files have successfully downloaded, start the build process by r
 ```
 sudo su
 cd /root
+apt-get update
 wget -O - http://bootstrap.appscale.com | sh
 ```
 
