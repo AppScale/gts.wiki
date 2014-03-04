@@ -12,6 +12,9 @@ Backends are not supported (you can run arbitrary code on the VMs). We don't sup
 ### Is it possible to update AppScale?
 Yes. Although it may require doing "appscale down; appscale up" to get the new changes in place. If a change has happened to the build script, it may involve updating the new technology (example: A new version of nginx or cassandra). This is approximately 2 to 5 minutes of downtime. You can also do it in place without the downtime, but you better know what you're doing.
 
+### Which datastores/databases does AppScale support?
+Cassandra. Other datastore have been cut out for the sake of faster development.
+
 ### How do I set the number of replicas of my data?
 In your AppScale file you can set 
 ```
