@@ -23,10 +23,17 @@ n : 1
 Make sure you have at least these many number of datastore nodes.
 
 ### How do I set my Flower TaskQueue password?
-In your AppScalefile:
+The default username and password are: appscale/appscale
+
+It is highly recommended to change it.
+To change it though edit in your AppScalefile:
 ```
 flower_password: "newpassword"
 ```
+
+### What is my monit status page password and how do I change it?
+The default username and password are: admin/monit
+To change it, edit the /etc/monitrc file.
 
 ### How do I set my monit monitor password?
 Edit the /etc/monitrc on the head node to set your username and password.
