@@ -32,7 +32,7 @@ flower_password: "newpassword"
 ```
 
 ### What is my monit status page password and how do I change it?
-The default username and password are: admin/monit
+The default username and password are: admin/monit.
 To change it, edit the /etc/monitrc file.
 
 ### How do I set my monit monitor password?
