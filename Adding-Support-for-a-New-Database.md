@@ -1,6 +1,6 @@
 AppScale is designed to make it easy to run over different databases. It does so by abstracting away the database itself through two interfaces: one that defines how the database should be started, and one that defines how to save and retrieve data. This document details how these interfaces are defined and how to extend AppScale to support a new database via an example (which we will call "mydb").
 
-ProTip: In addition to these directions, check out how we implement support for HBase ([[appscale/AppDB/hbase|https://github.com/AppScale/appscale/blob/master/AppDB/hbase]]), Hypertable ([[appscale/AppDB/hypertable|https://github.com/AppScale/appscale/blob/master/AppDB/hypertable]]), and Cassandra ([[appscale/AppDB/cassandra|https://github.com/AppScale/appscale/blob/master/AppDB/cassandra]]) for best practices when adding support for your database.
+ProTip: In addition to these directions, check out how we implement support for Cassandra ([[appscale/AppDB/cassandra|https://github.com/AppScale/appscale/blob/master/AppDB/cassandra]]) for best practices when adding support for your database.
 
 ## Step 1: Change the Build Script to Install Your Database
 
