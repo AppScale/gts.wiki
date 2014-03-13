@@ -104,6 +104,24 @@ The above command sets the application called "appname" to listen to HTTP on por
 ### Which database does AppScale support?
 AppScale is designed to support multiple databases, and it indeed supported multiple when it started. But regression testing on multiple database caused releases delay, so at this time AppScale come with Cassandra as default.
 
+### How can I deploy my app with MySQL on AppScale?
+First of all, you need to install MySQL server and client on your AppScale instance. You can do so by running:
+```
+sudo apt-get install mysql-server mysql-client
+```
+
+
+Then you need to add data into your MySQL server, create a user (username, password) that your app will use to connect to the database and grant them privileges on the database(s) that your app will be accessing.
+
+Finally, don't forget to specify the database URL in the configuration file of your application.
+
+For a Java app that works with MySQL, you need to include the following in your appengine-web.xml file:
+```
+<system-properties>
+  <property name="MYSQL" value="jdbc:mysql://<hostname>:<port>/<database_name>"/>
+</system-properties>
+```
+
 ### What is a recommended production deployment?
 Ideally, you want to have a minimum of three machines with at least 4 gigs each. Cassandra's requirements alone are listed at 4 gigs. Since hardware is dedicated to serving your application, you should disable autoscaling (within a machine, not scaling out vertically with more machines) using the "appengine" flag. Your layout on the AppScalefile should look like such:
 ```
