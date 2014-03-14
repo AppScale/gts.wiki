@@ -156,6 +156,9 @@ In this deployment we have 2 database nodes, with replication set to 2. Cassandr
 
 Learn more at https://github.com/AppScale/appscale/wiki/Distributed-Deployment
 
+### I want to run the AppScale tools from a different machine. How do I do so?
+All the meta data (ssh keys and such) is stored in ~/.appscale. Move this folder along with your AppScalefile to whichever machine you want to run the tools and you'll have access to your current AppScale deployment.
+
 ### Can I get commercial support?
 Yes. Contact us at support@appscale.com.
 
