@@ -159,6 +159,25 @@ Learn more at https://github.com/AppScale/appscale/wiki/Distributed-Deployment
 ### I want to run the AppScale tools from a different machine. How do I do so?
 All the meta data (ssh keys and such) are stored in ~/.appscale. Move this folder along with your AppScalefile to whichever machine you want to run the tools and you'll have access to your current AppScale deployment.
 
+### Is there a way to not have the tools prompt me for my username and password every time?
+Yes. In your AppScalefile you can use the testing account by putting
+```
+test: True
+```
+
+### What is the testing default cloud admin username and password?
+
+Username: a@a.com
+Password: aaaaaa
+
+### Can I change the default testing username and password?
+Yes. In your AppScalefile:
+```
+test: True
+admin_user: my_new_user@whatever.com
+admin_pass: my_new_password
+```
+
 ### Can I get commercial support?
 Yes. Contact us at support@appscale.com.
 
