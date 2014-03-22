@@ -41,7 +41,7 @@ You have successfully installed AppScale on Rackspace! To initialize AppScale na
 Next, you can deploy Google App Engine applications by running:
 
 ```
-appscale deploy ~/path-to-your-app
+./appscale deploy ~/path-to-your-app
 ```
 
 Navigate on your host machine's browser to this address to interact with your app.
@@ -51,7 +51,7 @@ Navigate on your host machine's browser to this address to interact with your ap
 Shut down your apps and AppScale deployment by running:
 
 ```
-appscale down
+./appscale down
 ```
 
 ## Getting Help
