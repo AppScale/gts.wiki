@@ -18,7 +18,7 @@ Now verify it worked by listing the images on your project:
 $ ./gcutil listimages --project <project name>
 ```
 
-# Step 3: Start a base image
+## Step 3: Start a base image
 ```
 $ ./gcutil --project=<project name> addinstance --service_account_scopes=storage-rw,compute-rw --image=projects/debian-cloud/global/images/backports-debian-7-wheezy-v20140415 --permit_root_ssh <instance_name>
 ```
