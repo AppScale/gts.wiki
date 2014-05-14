@@ -29,14 +29,14 @@ $ wget bootstrap.appscale.com
 $ bash index.html
 
 ## Step 5: Bundle, upload, register the image
-gcimagebundle -d /dev/sda -o /tmp/ --log_file=/tmp/abc.log
+$ gcimagebundle -d /dev/sda -o /tmp/ --log_file=/tmp/abc.log
 
-gsutil mb gs://<bucket-name>
+$ gsutil mb gs://<bucket-name>
 
-gsutil cp /tmp/<your-image>.image.tar.gz gs://<bucket-name>
+$ gsutil cp /tmp/<your-image>.image.tar.gz gs://<bucket-name>
 
-gcutil --project=<project-id> addimage <image-name> <image-uri>
+$ gcutil --project=<project-id> addimage <image-name> <image-uri>
 
-Optionally, go and make the image public if you want the share it.
+Optionally, go and make the image public in the cloud console if you want the share it.
 
 
