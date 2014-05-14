@@ -2,8 +2,9 @@ This document describes how to create a GCE image off of the master branches (la
 
 ## Step 1: Get the cloud tools
 Download and install the google cloud tools:
-
+```
 curl https://dl.google.com/dl/cloudsdk/release/install_google_cloud_sdk.bash | bash
+```
 
 You do not need to install App Engine SDK when prompted.
 
