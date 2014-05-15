@@ -14,6 +14,8 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 * You should see a new entry added called "Client ID for native application".
 * Click "Download JSON" and note where you download this file.
 
+If you get "Missing property 'redirect_uris' in a client type of 'web'." Then you have the wrong credentials.
+
 ## Step 2: Add the AppScale Image to Your Repository
 
 [[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running "gcutil listinstances" is a good way to test this out. Next, add the AppScale 1.14.0 image to your image repository by running:
