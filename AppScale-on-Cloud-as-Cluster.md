@@ -1,6 +1,6 @@
 # Deploying AppScale on Clouds as Virtualized Clusters
 
-AppScale can deploy on clouds that we don't have tool support for yet (OpenStack, CloudStack) or in clouds where DNS resolution doesn't occur properly (Eucalyptus, if DNS is used for the instances' public or private FQDNs). In those scenarios, we use machines in a cloud as a virtualized cluster.
+AppScale can easily be deployed on clouds such as OpenStack and CloudStack. We use machines in a cloud as a virtualized cluster. The user can specify the given machines deployed, and the AppScale tools will deploy the given configuration. Read on to learn more on how to get started.
 
 ## Step 1: Start your virtual machines
 
