@@ -32,6 +32,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[The Life of a Datastore Write]]
 * [[How AppScale implements Transaction support]]
 * [[Logging in AppScale]]
+* [[Autoscaling Application Servers]]
 
 ## Building AppScale virtual machine images
 * [[Installing AppScale from source on GitHub]]
