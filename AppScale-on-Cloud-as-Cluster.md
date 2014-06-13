@@ -1,6 +1,6 @@
 # Deploying AppScale on Clouds as Virtualized Clusters
 
-AppScale can easily be deployed on clouds such as OpenStack and CloudStack. We use machines in a cloud as a virtualized cluster. The user can specify the given machines deployed, and the AppScale tools will deploy the given configuration. Read on to learn more on how to get started.
+AppScale can easily be deployed on clouds such as OpenStack and CloudStack. We use machines in a cloud as a virtualized cluster. The user can specify the given machines deployed, and the AppScale tools will deploy the given configuration. Read on to learn more on how to get started (Note: since 2.0.0 there is autoscaling for OpenStack deployments. See [[Openstack]]).
 
 ## Step 1: Start your virtual machines
 
