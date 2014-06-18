@@ -104,10 +104,12 @@ The above command sets the application called "appname" to listen to HTTP on por
 ### How do I set up my own SSL cert?
 Overwrite the cert and private key used by AppScale in /etc/nginx/ and /etc/appscale/certs on your head node. Then do "service nginx reload".
 ```
-$ cp ~/my_own_cert.crt /etc/nginx/mycert.pem
-$ cp ~/my_own_pk.pem /etc/nginx/mykey.pem
-$ cp ~/my_own_cert.crt /etc/appscale/certs/mycert.pem
-$ cp ~/my_own_pk.pem /etc/appscale/certs/mykey.pem
+root@appscale-image0:~# cp ~/my_own_cert.crt /etc/nginx/mycert.pem
+root@appscale-image0:~# cp ~/my_own_pk.pem /etc/nginx/mykey.pem
+root@appscale-image0:~# cp ~/my_own_cert.crt /etc/appscale/certs/mycert.pem
+root@appscale-image0:~# cp ~/my_own_pk.pem /etc/appscale/certs/mykey.pem
+root@appscale-image0:~# service nginx reload
+Reloading nginx configuration: nginx.
 ```
 
 ### Which database does AppScale support?
