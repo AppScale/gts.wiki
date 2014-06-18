@@ -102,7 +102,13 @@ By default AppScale sets (at least the first) apps to listen on port 8080 for HT
 The above command sets the application called "appname" to listen to HTTP on port 80 and HTTPs to port 443 (again the standardized ports for HTTP and secure HTTP via SSL respectively).
 
 ### How do I set up my own SSL cert?
-Overwrite the cert and private key used by AppScale in /etc/nginx/ on your head node. Then do "service nginx reload".
+Overwrite the cert and private key used by AppScale in /etc/nginx/ and /etc/appscale/certs on your head node. Then do "service nginx reload".
+```
+$ cp ~/my_own_cert.crt /etc/nginx/mycert.pem
+$ cp ~/my_own_pk.pem /etc/nginx/mykey.pem
+$ cp ~/my_own_cert.crt /etc/appscale/certs/mycert.pem
+$ cp ~/my_own_pk.pem /etc/appscale/certs/mykey.pem
+```
 
 ### Which database does AppScale support?
 AppScale is designed to support multiple databases, and it indeed supported multiple when it started. But regression testing on multiple database caused releases delay, so at this time AppScale come with Cassandra as default.
