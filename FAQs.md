@@ -48,7 +48,7 @@ Here we will start with one node, and scale up to two nodes.
 You can also manually scale up. See [[Adding Machines to an AppScale Deployment]].
 
 ### What linux distribution does AppScale run on?
-This shouldn't matter since AppScale tries to abstract away lower level details. AppScale runs on Ubuntu Precise and Debian Wheezy. It is simple to port to other debian distributions.
+This shouldn't matter since AppScale tries to abstract away lower level details by running in virtual machines. AppScale runs on Ubuntu Precise and Debian Wheezy. It is simple to port to other debian distributions.
 
 ### Can I setup a web domain pointing to my AppScale deployment?
 Yes. Set up your CNAME record pointing to the IP address of the machine. Amazon's Route 53 is a great service for doing this.
