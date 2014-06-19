@@ -6,15 +6,15 @@ AppScale can deploy on VirtualBox to provide you with a quick, simple way to run
 
 Download and install VirtualBox on your host machine using [[these instructions|http://www.virtualbox.org/wiki/Downloads]].
 
-## Step 2: Install Vagrant 1.2.2 or Newer
+## Step 2: Install Vagrant 1.5 or Newer
 
 Download and install Vagrant on your host machine using [[these directions|http://docs.vagrantup.com/v2/installation/]].
 
-Make sure you're using Vagrant 1.2.2 or newer. You can verify this by running:
+Make sure you're using Vagrant 1.5 or newer. You can verify this by running:
 
 ```
 $ vagrant -v
-Vagrant version 1.2.2
+Vagrant version 1.6.3
 ```
 
 ## Step 3: Register the Image with Vagrant 
@@ -24,8 +24,7 @@ To register an AppScale virtual machine (VM) with vagrant, execute the following
 ```
 mkdir -p ~/appscale
 cd ~/appscale
-vagrant box add appscale1.14.0 http://downloads.appscale.com/download/AppScale%201.14.0%20VirtualBox%20Image
-vagrant init
+vagrant init appscale/releases
 ```
 
 ## Step 4: Configure and start your virtual machine
@@ -36,11 +35,7 @@ The "vagrant init" command above creates a "Vagrantfile" in the current director
 config.vm.network :private_network, ip: "192.168.33.10"
 ```
 
-which will set your VM's network to 192.168.33.10. Configure your new VM to use the base box you downloaded above
-
-```
-config.vm.box = "appscale1.14.0"
-```
+which will set your VM's network to 192.168.33.10. 
 
 and set it to use 3 GB of memory:
 
@@ -86,7 +81,7 @@ appscale up
 And you should see output resembling the following:
 
 ```
-Starting AppScale 1.14.0 over a virtualized cluster.
+Starting AppScale 2.0.0 over a virtualized cluster.
 Log in to your head node: ssh -i /Users/you/.appscale/appscale.key root@192.168.33.10
 Head node successfully initialized at 192.168.33.10. It is now starting up cassandra.
 Copying over deployment credentials
