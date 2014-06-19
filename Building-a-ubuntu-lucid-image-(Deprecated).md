@@ -206,7 +206,7 @@ export IMAGEHOME="/local/images/kvm/lucid/16GB"
 export FILENAME="root.img"
 mkdir -p ${IMAGEHOME}
 cd ${IMAGEHOME}
-virt-install -n lucid -r 2048 -f ${IMAGEHOME}/${FILENAME} -s 20 --vcpus=2 --os-type linux --os-variant=virtio26 --network bridge=br0 --nographics --location='http://jp.archive.ubuntu.com/ubuntu/dists/lucid/main/installer-amd64/' --extra-args='console=tty0 console=ttyS0,115200n8'
+virt-install -n precise -r 2048 -f ${IMAGEHOME}/${FILENAME} -s 20 --vcpus=2 --os-type linux --os-variant=virtio26 --network bridge=br0 --nographics --location='http://jp.archive.ubuntu.com/ubuntu/dists/precise/main/installer-amd64/' --extra-args='console=tty0 console=ttyS0,115200n8'
 ```
 
 The -s option sets the disk size (total of all partitions and swap).  Here we use 20GB (16GB for the root file system and the rest for swap). The -r option is the memory size (we recommend 2048+).  Make sure that the bridge name is correct for your system.
