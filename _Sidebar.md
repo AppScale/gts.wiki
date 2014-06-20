@@ -1,4 +1,5 @@
 ## Running AppScale
+* [[Fast Start on EC2|http://www.appscale.com/get-started]]
 * How to deploy on:
   * [[VirtualBox|AppScale-on-VirtualBox]]
   * [[Amazon EC2|AppScale-on-Amazon-EC2]]
