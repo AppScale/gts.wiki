@@ -5,7 +5,7 @@ Eucalyptus, Openstack, CloudStack, as well as KVM and VirtualBox. It has been de
 by AppScale Systems, Inc., in Santa Barbara. It supports the Python, Java, Go, and PHP
 Google App Engine platforms.
 
-Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
+Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-current-sprint]] here!
 
 ## Running AppScale
 * [[Fast Start on EC2| http://www.appscale.com/get-started]]
