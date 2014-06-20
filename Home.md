@@ -35,7 +35,7 @@ Get [[info on upcoming releases|https://trello.com/appscalesystems]] here!
 * [[Logging in AppScale]]
 * [[Autoscaling Application Servers]]
 
-## Building AppScale virtual machine images
+## Building AppScale Virtual Machine Images
 * [[Installing AppScale from source on GitHub]]
 
 ## Learn about AppScale core components
