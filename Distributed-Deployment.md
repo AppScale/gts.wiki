@@ -8,11 +8,10 @@ For a list of the deployments that we fully support and thus test as part of our
 
 In order to host your applications, AppScale employs the following components:
 
--  **Load balancer**: The Ruby on Rails web service that routes users to their Google App Engine applications. It also hosts a status page that reports on the state of all machines in the currently running AppScale deployment.
 -  **App Engine**: Our modified version of the non-scalable Google App Engine SDKs that adds in the ability to store data to and retrieve data from databases that support the Google Datastore API. Throughout this document, **we use the phrases "App Engine" and "AppServer" interchangeably** - this is because internally our modified version of the App Engine SDK is called the AppServer.
 -  **Database**: Runs all the services needed to host the chosen database.
 -  **Memcache**: Provides caching support for App Engine applications.
--  **Login**: The primary machine that is used to route users to their Google App Engine applications. Note that this differs from the load balancer - many machine can run load balancers and route users to their applications, but only one machine is reported to the cloud administrator when running `appscale up` and `appscale deploy`.
+-  **Login**: The primary machine that is used to route users to their Google App Engine applications. 
 -  **ZooKeeper**: Hosts metadata needed to implement database-agnostic transaction support.
 -  **Shadow**: Queries the other nodes in the system to record their state and ensure that they are still running all the services they are supposed to be running.
 -  **TaskQueue**: Implements Task Queue API support via the RabbitMQ message bus service and celery scheduling service.
@@ -32,9 +31,9 @@ servers:
 
 This deployment employs a `controller` and a number of `servers`. These "aggregate roles" each run a number of roles in the system:
 
--   **Controller**: Shadow, load balancer, database, login, and ZooKeeper
--   **Servers**: App Engine, database, and load balancer
--   **Master** (not shown here): Shadow, load balancer, and ZooKeeper
+-   **Controller**: Shadow, database, login, and ZooKeeper
+-   **Servers**: App Engine and database
+-   **Master** (not shown here): Shadow and ZooKeeper
 
 ## How do I specify where they run?
 
