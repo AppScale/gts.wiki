@@ -196,7 +196,11 @@ No app uploaded. Use appscale-upload-app to upload an app later.
 The status of your AppScale instance is at the following URL: http://129.111.179.144:1080/status
 ```
 
-If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Alternatively, you can query the status of your AppScale deployment via the command-line interface, by running "appscale status":
+If you wish, you can navigate to this URL above to see the status of your AppScale deployment. 
+
+### AppScale Status
+
+You can query the status of your AppScale deployment via the command-line interface, by running "appscale status":
 
 ```
 Status of node at 129.111.179.144:
