@@ -4,15 +4,15 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 
 ## Step 1: Create an 'Installed' OAuth2.0 Credential
 
-* Begin by logging into the [[Google Cloud Console|https://cloud.google.com/console/project]]
-* Select the project ID you want to start with.
-* Click on "API & auths".
-* Make sure that Google Compute Engine is set to "ON" in the APIs tab.
-* Next, click on "Credentials".
-* Click "CREATE NEW CLIENT ID", and choose "Installed Application" for the Application Type.
-* Make sure that the Installed Application Type is set to "Other" and click "Create Client ID".
-* You should see a new entry added called "Client ID for native application".
-* Click "Download JSON" and note where you download this file.
+1. Begin by logging into the [[Google Cloud Console|https://cloud.google.com/console/project]]
+1. Select the project ID you want to start with.
+1. Click on "API & auths".
+1. Make sure that Google Compute Engine is set to "ON" in the APIs tab.
+1. Next, click on "Credentials".
+1. Click "CREATE NEW CLIENT ID", and choose "Installed Application" for the Application Type.
+1. Make sure that the Installed Application Type is set to "Other" and click "Create Client ID".
+1. You should see a new entry added called "Client ID for native application".
+1. Click "Download JSON" and note where you download this file.
 
 If you get "Missing property 'redirect_uris' in a client type of 'web'." Then you have the wrong credentials.
 
