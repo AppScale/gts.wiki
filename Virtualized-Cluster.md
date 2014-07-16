@@ -42,7 +42,8 @@ ips_layout:
  controller : 192.168.33.10
 ```
 
-Next, start AppScale by running:
+### Start AppScale
+Start AppScale by running:
 
 ```
 appscale up
@@ -72,7 +73,11 @@ AppScale successfully started!
 View status information about your AppScale deployment at http://192.168.33.10:1808/status
 ```
 
-If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Next, you can deploy Google App Engine applications by running:
+If you wish, you can navigate to this URL above to see the status of your AppScale deployment. 
+
+### Deploy an App
+
+You can deploy Google App Engine applications by running:
 
 ```
 appscale deploy ~/path-to-your-app
