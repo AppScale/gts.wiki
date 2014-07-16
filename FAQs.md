@@ -189,6 +189,19 @@ admin_user: my_new_user@whatever.com
 admin_pass: my_new_password
 ```
 
+### ZooKeeper maintenance
+
+You may want to add this in as a cron job to clean up disk space (du -sh /opt/appscale/zookeeper). Create /root/log4j.xml file with the contents of:
+https://gist.github.com/nlake44/51fb56e3170908cb5cd2
+
+On the ZooKeeper node run:
+
+```
+java -cp /root/:/usr/lib/zookeeper/zookeeper.jar:/usr/lib/zookeeper/lib/slf4j-api-1.6.1.jar:/usr/lib/zookeeper/lib/slf4j-log4j12-1.6.1.jar:/usr/lib/zookeeper/liblog4j-1.2.15.jar:conf:/usr/lib/zookeeper/lib/* -Dlog4j.debug org.apache.zookeeper.server.PurgeTxnLog /opt/appscale/zookeeper/ /opt/appscale/zookeeper -n 3
+```
+
+Check /opt/appscale/zookeeper size. It should have reduced in size a good deal.
+
 ### Can I get commercial support?
 Yes. Contact us at support@appscale.com.
 
