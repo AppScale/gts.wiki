@@ -6,6 +6,7 @@ AppScale can easily be deployed on clouds such as OpenStack and CloudStack. We u
 
 Begin by launching as many virtual machines as you'd like to use for your AppScale deployment. Be sure to note their IP addresses (which you can get from the cloud tools - euca2ools, OpenStack tools, CloudStack tools). Also be sure that you know what the root password to each VM is (which you can set by running `passwd`).
 
+### Password Login
 You should also make sure that password-login is enabled in SSH, so that we can enter our root password when initially starting AppScale up. Look in `/etc/ssh/sshd_config` and make sure that this is present:
 
 ```
@@ -14,6 +15,7 @@ PasswordAuthentication yes
 
 If you had to change that line, restart ssh by running `/etc/init.d/ssh restart`.
 
+### Open ports
 Also make sure that the VMs can talk to each other over any port. If you're in EC2, that just means to make sure that your VMs are in a security group that has all ports open on TCP and UDP, and that ICMP is enabled.
 
 ## Step 2: Install AppScale if necessary
@@ -66,7 +68,8 @@ ips_layout:
 login_host: public-domain-name-1
 ```
 
-Next, start AppScale *on the machine you've marked as `controller`* by running:
+### Start AppScale
+Start AppScale *on the machine you've marked as `controller`* by running:
 
 ```
 appscale up
@@ -96,7 +99,10 @@ No app uploaded. Use appscale-upload-app to upload an app later.
 The status of your AppScale instance is at the following URL: http://192.168.33.10:1080/status
 ```
 
-If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Next, you can deploy Google App Engine applications by running:
+If you wish, you can navigate to this URL above to see the status of your AppScale deployment. 
+
+### Deploy an App
+You can deploy Google App Engine applications by running:
 
 ```
 appscale deploy ~/path-to-your-app
