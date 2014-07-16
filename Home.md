@@ -1,4 +1,4 @@
-###What is AppScale?
+### What is AppScale?
 AppScale is a platform that allows users to deploy and host their own Google 
 App Engine applications. It executes automatically over Amazon EC2, Rackspace, Google Compute Engine, 
 Eucalyptus, Openstack, CloudStack, as well as KVM and VirtualBox. It has been developed and is maintained 
@@ -25,18 +25,22 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
 * [[Troubleshooting]]
 * [[FAQs]]
 
-## Advanced Topics
-* [[Adding Machines to an AppScale Deployment]]
-* [[Using Spot Instances in EC2]]
+## Datastore Topics
 * [[Adding Support for a New Database]]
-* [[How AppScale implements the Google App Engine APIs]]
-* [[The Life of a Datastore Write]]
 * [[How AppScale implements Transaction support]]
-* [[Logging in AppScale]]
+* [[The Life of a Datastore Write]]
+
+## Making AppScale Scale
+* [[Adding Machines to an AppScale Deployment]]
 * [[Autoscaling Application Servers]]
 
 ## Building AppScale Virtual Machine Images
 * [[Installing AppScale from source on GitHub]]
+
+## Advanced Topics
+* [[Using Spot Instances in EC2]]
+* [[How AppScale implements the Google App Engine APIs]]
+* [[Logging in AppScale]]
 
 ## Learn about AppScale core components
 * [[AppController]]
