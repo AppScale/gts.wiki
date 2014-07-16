@@ -29,10 +29,14 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
 * [[Adding Support for a New Database]]
 * [[How AppScale implements Transaction support]]
 * [[The Life of a Datastore Write]]
+* [[Emulating Megastore|http://www.appscale.com/2013/11/06/emulating-goog-megastore-using-open-source-technologies/]]
+* [[Composite Queries|http://www.appscale.com/2013/10/18/app-engine-composite-queries/]]
+
 
 ## Making AppScale Scale
 * [[Adding Machines to an AppScale Deployment]]
 * [[Autoscaling Application Servers]]
+* [[Autoscaling Triggers|http://www.appscale.com/2013/11/02/autoscaling-in-appscale/]]
 
 ## Building AppScale Virtual Machine Images
 * [[Installing AppScale from source on GitHub]]
@@ -41,6 +45,9 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
 * [[Using Spot Instances in EC2]]
 * [[How AppScale implements the Google App Engine APIs]]
 * [[Logging in AppScale]]
+* [[The Channel API in AppScale|http://www.appscale.com/2013/10/21/day-1-the-channel-api-in-appscale/]]
+* [[Monit in AppScale|http://www.appscale.com/2013/10/15/noops-in-appscale-with-monit/]]
+* [[TaskQueue API in AppScale|http://www.appscale.com/2013/07/17/the-taskqueue-api-with-rabbitmq-and-celery/]]
 
 ## Learn about AppScale core components
 * [[AppController]]
@@ -48,6 +55,8 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
 * [[UserAppServer]]
 * [[DatastoreServer]]
 * [[AppDB]]
+* [[AppTaskQueue]]
+* [[AppManager]]
 
 ## Other
 * [[How to Contribute|Contribute!]]
