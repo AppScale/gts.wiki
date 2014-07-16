@@ -125,7 +125,9 @@ Also, indicate that you want to use the EMI of the image you uploaded in Step 2:
 machine: emi-CEDD1083
 ```
 
-Next, start AppScale by running:
+### Start AppScale
+
+Start AppScale by running:
 
 ```
 appscale up
@@ -269,8 +271,9 @@ Status of node at 129.111.179.148:
     The number of AppServers for app guestbook is: 1
 ```
 
+### Deploy an App
 
-Next, you can deploy Google App Engine applications by running:
+You can deploy Google App Engine applications by running:
 
 ```
 appscale deploy ~/path-to-your-app
