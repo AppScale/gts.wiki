@@ -69,7 +69,9 @@ Optionally, use a [static IP](https://developers.google.com/compute/docs/instanc
 static_ip: 1.2.3.4
 ```
 
-Next, start AppScale by running:
+### Start AppScale
+
+Start AppScale by running:
 
 ```
 appscale up
@@ -131,7 +133,9 @@ Status of node at 173.255.114.30:
 View status information about your AppScale deployment at http://173.255.114.30/status
 ```
 
-Next, you can deploy Google App Engine applications by running:
+### Deploy an App
+
+You can deploy Google App Engine applications by running:
 
 ```
 appscale deploy ~/path-to-your-app
