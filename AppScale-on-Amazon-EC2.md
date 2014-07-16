@@ -47,7 +47,9 @@ Optionally, use an [elastic IP](http://aws.amazon.com/articles/1346) if you requ
 static_ip: 1.2.3.4
 ```
 
-Next, start AppScale by running:
+### Start AppScale
+
+Start AppScale by running:
 
 ```
 appscale up
@@ -105,8 +107,9 @@ Status of node at ec2-54-243-5-73.compute-1.amazonaws.com:
 View status information about your AppScale deployment at http://ec2-54-243-5-73.compute-1.amazonaws.com/status
 ```
 
+### Deploy an App
 
-Next, you can deploy Google App Engine applications by running:
+You can deploy Google App Engine applications by running:
 
 ```
 appscale deploy ~/path-to-your-app
