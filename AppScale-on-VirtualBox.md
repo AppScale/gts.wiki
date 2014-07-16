@@ -19,7 +19,7 @@ Vagrant version 1.6.3
 
 ## Step 3: Register the Image with Vagrant 
 
-To register an AppScale virtual machine (VM) with vagrant, execute the following:
+1. To register an AppScale virtual machine (VM) with vagrant, execute the following:
 
 ```
 mkdir -p ~/appscale
@@ -29,7 +29,12 @@ vagrant init appscale/releases
 
 ## Step 4: Configure and start your virtual machine
 
-The "vagrant init" command above creates a "Vagrantfile" in the current directory. Next, we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open "Vagrantfile" and add the line
+1. "vagrant init"
+The "vagrant init" command above creates a "Vagrantfile" in the current directory. 
+
+1. Edit the Vagrantfile
+
+we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open "Vagrantfile" and add the line
 
 ```
 config.vm.network :private_network, ip: "192.168.33.10"
@@ -45,7 +50,7 @@ config.vm.provider :virtualbox do |vb|
 end
 ```
 
-Next, start your AppScale virtual machine, ssh into it, and change the root password:
+1. Start your AppScale virtual machine, ssh into it, and change the root password:
 
 ```
 vagrant up
@@ -56,13 +61,19 @@ exit            # exit out of the VM and back to your local machine
 
 ## Step 5: Deploy AppScale over the VM
 
-Make sure you have the AppScale tools installed on your local machine. If you don't, [[install the AppScale tools before proceeding|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]. Alternatively, the tools are pre-installed on all AppScale virtual machines in "/root/appscale-tools". Begin by creating an AppScale configuration file:
+1. Make sure you have the AppScale tools installed on your local machine. 
+
+If you don't, [[install the AppScale tools before proceeding|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]. Alternatively, the tools are pre-installed on all AppScale virtual machines in "/root/appscale-tools". Begin by creating an AppScale configuration file:
+
+1. Create an AppScaleFile
 
 ```
 appscale init cluster
 ```
 
-You only need to create this configuration file a single time. Modify this file so that only a single virtual machine is used:
+You only need to create this configuration file a single time. 
+
+1. Modify this file so that only a single virtual machine is used:
 
 ```
 ips_layout:
@@ -72,13 +83,13 @@ ips_layout:
   zookeeper: 192.168.33.10
 ```
 
-Next, start AppScale by running:
+1. Start AppScale by running:
 
 ```
 appscale up
 ```
 
-And you should see output resembling the following:
+1. Verify the output resembling the following:
 
 ```
 Starting AppScale 2.0.0 over a virtualized cluster.
@@ -102,7 +113,9 @@ AppScale successfully started!
 View status information about your AppScale deployment at http://192.168.33.10:1080/status
 ```
 
-If you wish, you can navigate to this URL above to see the status of your AppScale deployment. Next, you can deploy Google App Engine applications by running:
+1. You can navigate to this URL above to see the status of your AppScale deployment. 
+
+1. You can deploy Google App Engine applications by running:
 
 ```
 appscale deploy ~/path-to-your-app
@@ -124,17 +137,18 @@ Please wait for your app to start up.
 Your app can be reached at the following URL: http://192.168.33.10:8080
 ```
 
-Navigate on your host machine's browser to this address to interact with your app.
+1. Navigate on your host machine's browser to this address to interact with your app.
 
 ## Step 6: Shutting Down AppScale and Terminating your Instance
 
-Shut down your apps and AppScale deployment by running:
+1. Shut down your apps and AppScale deployment by running:
 
 ```
 appscale down
 ```
 
-To remove your data and apps:
+1. To remove your data and apps:
+
 ```
 appscale clean
 ```
