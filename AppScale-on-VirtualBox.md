@@ -29,12 +29,15 @@ vagrant init appscale/releases
 
 ## Step 4: Configure and start your virtual machine
 
-1. "vagrant init"
+1. Run:
+
+```vagrant init```
+
 The "vagrant init" command above creates a "Vagrantfile" in the current directory. 
 
-1. Edit the Vagrantfile
+1. Edit the Vagrantfile to update the IP:
 
-we need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open "Vagrantfile" and add the line
+We need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open "Vagrantfile" and add the line
 
 ```
 config.vm.network :private_network, ip: "192.168.33.10"
@@ -42,7 +45,7 @@ config.vm.network :private_network, ip: "192.168.33.10"
 
 which will set your VM's network to 192.168.33.10. 
 
-and set it to use 3 GB of memory:
+1. Edit the Vagrantfile to use 3 GB of memory:
 
 ```
 config.vm.provider :virtualbox do |vb|
