@@ -19,7 +19,7 @@ Vagrant version 1.6.3
 
 ## Step 3: Register the Image with Vagrant 
 
-1. To register an AppScale virtual machine (VM) with vagrant, execute the following:
+To register an AppScale virtual machine (VM) with vagrant, execute the following:
 
 ```
 mkdir -p ~/appscale
