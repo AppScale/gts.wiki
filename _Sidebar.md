@@ -16,11 +16,16 @@
 * [[Troubleshooting]]
 * [[FAQs]]
 
-## Advanced Topics
-* [[Adding Machines to an AppScale Deployment]]
-* [[Using Spot Instances in EC2]]
+## Datastore Topics
 * [[Adding Support for a New Database]]
-* [[How AppScale implements the Google App Engine APIs]]
 * [[The Life of a Datastore Write]]
 * [[How AppScale implements Transaction support]]
+
+## Auto and Manual Scaling 
+* [[Adding Machines to an AppScale Deployment]]
+* [[Autoscaling Application Servers]]
+
+## Advanced Topics
+* [[Using Spot Instances in EC2]]
+* [[How AppScale implements the Google App Engine APIs]]
 * [[Logging in AppScale]]
