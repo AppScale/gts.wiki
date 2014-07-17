@@ -16,3 +16,7 @@ To create your own container with the latest AppScale:
 ## Using AppScale repository
 
 We are working on it.
+
+
+***
+Note this page is work in progress.
