@@ -56,5 +56,10 @@ For applications you'll see an additional statement:
 
 Which makes sure we don't have applications that use up too much memory. In this statement if we find that a process stays over 500MB for 10 straight cycles we'll restart the application. The limit here can be set in your AppScalefile as the "max_memory" parameter.
 
+### AppScale Source Code
+Monit management and configuration files generation happen in two places:
+1. appscale/AppController/lib/monit_interface.rb
+1. appscale/lib/monit_interface.py
+
 ### Learn More
 Monit can do much more than how AppScale uses it. You can have it send you emails if a failure is detected, or set different resource limits. Learn from from the official [[monit website|http://mmonit.com/monit/]].
