@@ -36,7 +36,7 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
 ## Making AppScale Scale
 * [[Adding Machines to an AppScale Deployment]]
 * [[Autoscaling Application Servers]]
-* [[Autoscaling Triggers|http://www.appscale.com/2013/11/02/autoscaling-in-appscale/]]
+* [[Autoscaling Triggers]]
 
 ## Building AppScale Virtual Machine Images
 * [[Installing AppScale from source on GitHub]]
