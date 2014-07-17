@@ -10,6 +10,7 @@ To create your own container with the latest AppScale:
 * start a container with the proper LTS version 
 `docker run -i ubuntu:12.04 /bin/bash`
 * [install AppScale](https://github.com/AppScale/appscale/wiki/Installing-AppScale-from-source-on-GitHub)
+* you can run AppScale as a [Virtualized Cluster](https://github.com/AppScale/appscale/wiki/Virtualized-Cluster)
 
 
 ## Using AppScale repository
