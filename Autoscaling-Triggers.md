@@ -1,6 +1,6 @@
 Autoscaling is one of the most difficult (and thus useful) features that are found in scalable software; difficult because it’s often not just one piece of software that needs to be scaled. In a simple three-tier web deployment model, it’s three pieces of software: the load balancer, the application servers, and the database. Each of these need to be handled differently and have their own quirks. 
 
-## The AppScale Software Stack
+### The AppScale Software Stack
 Let’s start off with an example to show you what the software stack looks like in AppScale. Suppose you deploy a single Google App Engine app to AppScale. That results in us deploying your app with the following technologies:
 
 1. Load balancer: Nginx for static file serving and SSL, and HAProxy for health checks
