@@ -17,6 +17,7 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
   * [[Rackspace|AppScale-on-Rackspace]]
   * [[Eucalyptus|AppScale-on-Eucalyptus]]
   * [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
+  * [[Docker]]
 * [[Managing Apps, Machines, and Logs]]
 * [[Automated Data Persistence]]
 * [[Multinode Deployments|Distributed Deployment]]
