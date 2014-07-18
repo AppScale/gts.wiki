@@ -29,9 +29,6 @@ vagrant init appscale/releases
 
 ## Step 4: Configure and start your virtual machine
 
-### Create a VagrantFile
-Run: ```vagrant init```
-
 The "vagrant init" command above creates a "Vagrantfile" in the current directory. 
 
 ### Edit the Vagrantfile
