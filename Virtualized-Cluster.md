@@ -75,7 +75,7 @@ View status information about your AppScale deployment at http://192.168.33.10:1
 
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. 
 
-### Deploy an App
+### Deploy an app
 
 You can deploy Google App Engine applications by running:
 
@@ -101,7 +101,7 @@ Your app can be reached at the following URL: http://192.168.33.10:8080
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 4: Shutting Down AppScale and Terminating your Instance
+## Step 4: Shutting down AppScale and terminating your instance
 
 Shut down your apps and AppScale deployment by running:
 
@@ -114,5 +114,5 @@ To remove your data and apps:
 appscale clean
 ```
 
-## Getting Help
+## Getting help
 If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group or join us on #appscale on freenode.
