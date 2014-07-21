@@ -16,7 +16,7 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 
 If you get "Missing property 'redirect_uris' in a client type of 'web'." Then you have the wrong credentials.
 
-## Step 2: Add the AppScale Image to Your Repository
+## Step 2: Add the AppScale image to your repository
 
 [[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running "gcutil listinstances" is a good way to test this out. Next, add the AppScale 1.14.0 image to your image repository by running:
 
@@ -133,7 +133,7 @@ Status of node at 173.255.114.30:
 View status information about your AppScale deployment at http://173.255.114.30/status
 ```
 
-### Deploy an App
+### Deploy an app
 
 You can deploy Google App Engine applications by running:
 
@@ -157,7 +157,7 @@ Your app can be reached at the following URL: http://173.255.114.30:8080
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 5: Shutting Down AppScale and Terminating your Instance
+## Step 5: Shutting down AppScale and terminating your instance
 
 Shut down your apps and AppScale deployment by running:
 
@@ -177,5 +177,5 @@ Successfully shut down your AppScale deployment.
 
 Clean up root disks which are created. Delete these disk via the cloud console or using gcutil.
 
-## Getting Help
+## Getting help
 If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group or join us on #appscale on freenode.
