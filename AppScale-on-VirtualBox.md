@@ -17,7 +17,7 @@ $ vagrant -v
 Vagrant version 1.6.3
 ```
 
-## Step 3: Register the Image with Vagrant 
+## Step 3: Register the image with Vagrant 
 
 To register an AppScale virtual machine (VM) with vagrant, execute the following:
 
@@ -49,7 +49,7 @@ config.vm.provider :virtualbox do |vb|
 end
 ```
 
-### Start the AppScale Virtual Machine
+### Start the AppScale virtual machine
 
 To start your AppScale virtual machine, ssh into it, and change the root password:
 
@@ -120,7 +120,7 @@ View status information about your AppScale deployment at http://192.168.33.10:1
 
 You can navigate to this URL above to see the status of your AppScale deployment. 
 
-### Deploy an App
+### Deploy an app
 
 You can deploy Google App Engine applications by running:
 
@@ -160,5 +160,5 @@ To remove your data and apps:
 appscale clean
 ```
 
-## Getting Help
+## Getting help
 If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group or join us on #appscale on freenode.
