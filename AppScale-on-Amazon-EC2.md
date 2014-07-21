@@ -107,7 +107,7 @@ Status of node at ec2-54-243-5-73.compute-1.amazonaws.com:
 View status information about your AppScale deployment at http://ec2-54-243-5-73.compute-1.amazonaws.com/status
 ```
 
-### Deploy an App
+### Deploy an app
 
 You can deploy Google App Engine applications by running:
 
@@ -131,7 +131,7 @@ Your app can be reached at the following URL: http://ec2-54-243-5-73.compute-1.a
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 3: Shutting Down AppScale and Terminating your Instance
+## Step 3: Shutting down AppScale and terminating your instance
 
 Shut down your apps and AppScale deployment by running:
 
@@ -154,5 +154,5 @@ Successfully shut down your AppScale deployment.
 ## Troubleshooting
 If the AMI is not found check your AWS credentials and try again. Verify that you're in the right availability zone. Check the logs on your nodes by using the "appscale logs" command for further investigation.
 
-## Getting Help
+## Getting help
 If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group or join us on #appscale on freenode.
