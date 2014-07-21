@@ -46,7 +46,7 @@ Next, you can deploy Google App Engine applications by running:
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 5: Shutting Down AppScale and Terminating your Instance
+## Step 5: Shutting down AppScale and terminating your instance
 
 Shut down your apps and AppScale deployment by running:
 
@@ -54,5 +54,5 @@ Shut down your apps and AppScale deployment by running:
 ./appscale down
 ```
 
-## Getting Help
+## Getting help
 If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group or join us on #appscale on freenode.
