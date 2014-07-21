@@ -198,7 +198,7 @@ The status of your AppScale instance is at the following URL: http://129.111.179
 
 If you wish, you can navigate to this URL above to see the status of your AppScale deployment. 
 
-### AppScale Status
+### AppScale status
 
 You can query the status of your AppScale deployment via the command-line interface, by running "appscale status":
 
@@ -275,7 +275,7 @@ Status of node at 129.111.179.148:
     The number of AppServers for app guestbook is: 1
 ```
 
-### Deploy an App
+### Deploy an app
 
 You can deploy Google App Engine applications by running:
 
@@ -300,7 +300,7 @@ Your app can be reached at the following URL: http://129.111.179.144:8080
 
 Navigate on your host machine's browser to this address to interact with your app.
 
-## Step 4: Shutting Down AppScale and Terminating your Instance
+## Step 4: Shutting down AppScale and terminating your instance
 
 If you do not have disks attached then it will warn you of data loss.
 See [[Automated Data Persistence]] on persistencing data.
@@ -322,5 +322,5 @@ Waiting for instances to shutdown
 Terminated AppScale in cloud deployment.
 ```
 
-## Getting Help
+## Getting help
 If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group or join us on #appscale on freenode.
