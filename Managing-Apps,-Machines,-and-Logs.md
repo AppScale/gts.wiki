@@ -97,6 +97,13 @@ Are you sure you want to remove this application? (Y/N) yes
 The given application is not currently running.
 ```
 
+## Change the application port
+To run your application on port 80/443 do the following:
+
+```
+appscale relocate <app_id> 80 443
+```
+
 ## Seeing How AppScale is Doing
 
 You can also use the AppScale Tools to query the status of your AppScale deployment, by running "appscale status". This produces output similar to the following:
