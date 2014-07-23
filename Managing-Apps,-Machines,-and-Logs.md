@@ -232,3 +232,9 @@ appscale status --> appscale-describe-instance
 appscale logs --> appscale-gather-logs
 appscale down --> appscale-terminate-instances
 ```
+
+## Reset the admin password
+Run the following command with the keyname you can find at the bottom of your AppScalefile:
+```
+~/appscale-reset-pwd --keyname <keyname>
+```
