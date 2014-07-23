@@ -66,7 +66,7 @@ Couldn't find an app.yaml or appengine-web.xml file in /Users/you/baz
 
 For Java apps, make sure you point "appscale deploy" at the directory that contains your "war" directory (not the "war" directory itself). If you don't, you'll get the same error message as above.
 
-# Updating you Application
+# Updating your Application
 Just do the same thing as when you deployed your app. It will quickly start serving the newer version of your app.
 ```
 appscale deploy ~/baz
