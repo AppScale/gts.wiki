@@ -11,6 +11,18 @@ Feb 14 00:10:54 appscale-image0 kernel: [203916.804124] Out of memory: Kill proc
 Feb 14 00:10:54 appscale-image0 kernel: [203916.804320] Killed process 28036 (python) total-vm:810672kB, anon-rss:550012kB, file-rss:0kB
 ```
 
+## Another common problem: Ran out of disk space?
+``` 
+root@appscale-image0:/# df
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/xvda1       8256952 7784864     52660 100% /
+udev             3806468      12   3806456   1% /dev
+tmpfs            1525896     212   1525684   1% /run
+none                5120       0      5120   0% /run/lock
+none             3814732     160   3814572   1% /run/shm
+/dev/xvdb       30956028  176196  29207352   1% /mnt
+```
+
 ## Are all the processes running?
 AppScale uses monit to monitor all the processes on the node. If it gets killed off, it will no longer restart downed processes. Is it running? Did it get killed off for some reason?
 
