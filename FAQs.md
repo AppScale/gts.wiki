@@ -94,6 +94,9 @@ if (file_type not in self._ENABLED_FILE_TYPES and
               submodule not in self._white_list_c_modules):     
 ```
 
+### I want my application to connect to a remote database
+White list the client library as seen above and then connect it directly to the database that you have already stood up and configured. Note: This is direct access to the database, not using the App Engine Datastore API.
+
 ### What languages do you support?
 We support all the GAE languages. Python, Java, PHP, and Go.
 
