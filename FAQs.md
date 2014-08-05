@@ -76,6 +76,24 @@ All URL paths are set to 600 seconds (10 minutes). You can increase them or decr
 ### Can I run libraries that are restricted in App Engine?
 Yes. You have full access to the VMs running AppScale. You can either white list the library or add your own custom GAE APIs.
 
+You'll see a list of white listed items. You would just add in the one you want to add. Here is an example of how pyexpat was whitelisted:
+
+'''
+appscale/AppServer/google/appengine/tools/dev_appserver_import_hook.py:801:      'pyexpat',
+
+appscale/AppServer/google/appengine/tools/devappserver2/python/sandbox.py:787:    'pyexpat',
+'''
+
+Optionally, you'll see the code checking a list of white listed items. You can disable this check altogether.
+
+'''
+dev_appserver_import_hook.py:1419 and sandbox.py:821
+
+if (file_type not in self._ENABLED_FILE_TYPES and                     
+
+              submodule not in self._white_list_c_modules):     
+'''
+
 ### What languages do you support?
 We support all the GAE languages. Python, Java, PHP, and Go.
 
