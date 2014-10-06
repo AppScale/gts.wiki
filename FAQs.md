@@ -210,6 +210,13 @@ admin_user: my_new_user@whatever.com
 admin_pass: my_new_password
 ```
 
+### TaskQueue tasks seem to not being run. What do I do?
+In some cases, Celery might get backed up on tasks because of testing or resource issues and there can be delays in executing a task. You can delete all enqueued tasks and start from scratch by running:
+```
+celery amqp queue.purge <app_ID>___<queue_name>
+```
+from the command line.
+
 ### ZooKeeper maintenance
 
 You may want to add this in as a cron job to clean up disk space (du -sh /opt/appscale/zookeeper). Create /root/log4j.xml file with the contents of:
