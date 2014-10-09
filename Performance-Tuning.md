@@ -57,7 +57,8 @@ In your configuration file /etc/haproxy/gae_app_id.cfg add:
 +    stats auth admin:passwordhere
 ```
 And open up that port in the appscale/firewall.conf
-iptables -A INPUT -p tcp --dport 1936 -j ACCEPT
+
+```iptables -A INPUT -p tcp --dport 1936 -j ACCEPT```
 
 The port may take about 30 seconds to open up, as the firewall configuration is renewed each 30 seconds.
 
