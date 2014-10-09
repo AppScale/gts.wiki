@@ -14,6 +14,7 @@ On the front end, if autoscaling is being used, application servers should be au
 If manual scaling is being used where you've set the number of application servers per node in your AppScalefile, then you'll have to increase this number and restart your AppScale deployment.
 
 Optionally, you can increase the maximum number of connections per application server in your haproxy configuration (default 7) and then reload haproxy.
+
 ```service haproxy reload```
 
 ## Backend Scaling
