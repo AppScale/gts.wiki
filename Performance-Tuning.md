@@ -41,6 +41,8 @@ This will move data around to match the new ring token you've set up. This can t
 
 ### Enabled HAProxy Stats
 In your configuration file /etc/haproxy/gae_<app_id>.cfg add:
+
+```
 +# Enable the web UI for haproxy statistics.
 +listen stats :1936
 +    mode http
@@ -49,7 +51,7 @@ In your configuration file /etc/haproxy/gae_<app_id>.cfg add:
 +    stats realm Haproxy\ Statistics
 +    stats uri /
 +    stats auth admin:passwordhere
-
+```
 And open up that port in the appscale/firewall.conf
 iptables -A INPUT -p tcp --dport 1936 -j ACCEPT
 
