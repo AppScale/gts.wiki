@@ -13,6 +13,9 @@ On the front end, if autoscaling is being used, application servers should be au
 
 If manual scaling is being used where you've set the number of application servers per node in your AppScalefile, then you'll have to increase this number and restart your AppScale deployment.
 
+Optionally, you can increase the maximum number of connections per application server in your haproxy configuration (default 7) and then reload haproxy.
+```service haproxy reload```
+
 ## Backend Scaling
 Each datastore node has a process called "datastore_server.py" running. These processes take the datastore request from application servers and map them over to cassandra operations. If HAProxy is showing that requests are queuing up but the machine is not being maxed out with CPU, then you'll want to increase the number of datastore servers per node. Currently this is set to the number of CPUs on the node. To increase them change the code  (https://github.com/AppScale/appscale/blob/master/AppController/lib/datastore_server.rb#L81) to be twice or three times the number of cores. This will reduce the queueing.
 
