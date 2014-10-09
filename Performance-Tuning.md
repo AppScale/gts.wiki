@@ -40,7 +40,7 @@ Your cluster is still operational but your performance may suffer during these o
 This will move data around to match the new ring token you've set up. This can take a while if there is a lot of data to move. You can do the same thing for other nodes so that the keyspace is nicely uniform. If the layout is not uniform, you may need to go back to step 2 and repeat (the sample of keys may not have been equally spaced out). 
 
 ### Enabled HAProxy Stats
-In your configuration file /etc/haproxy/gae_<app_id>.cfg add:
+In your configuration file /etc/haproxy/gae_app_id.cfg add:
 
 ```
 +# Enable the web UI for haproxy statistics.
