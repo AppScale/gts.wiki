@@ -18,7 +18,7 @@ If you get "Missing property 'redirect_uris' in a client type of 'web'." Then yo
 
 ## Step 2: Add the AppScale image to your repository
 
-[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running "gcutil listinstances" is a good way to test this out. Next, add the AppScale 1.14.0 image to your image repository by running:
+[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running "gcutil listinstances" is a good way to test this out. Next, add the AppScale 2.0.0 image to your image repository by running:
 
 ```
 gcutil addimage appscale-2-0-0 gs://appscale-images/appscale-build-2-0-0.tar.gz
