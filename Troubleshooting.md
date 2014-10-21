@@ -65,6 +65,13 @@ Don't set your max_memory too high, otherwise you may run out of memory on the n
 ## Is Cassandra and ZooKeeper running?
 These two are critical services for data storage. You can see their logs in /var/log/zookeeper and /var/log/cassandra. Monit will monitor these services and restart them if they are down. Sometimes you run into bugs in cassandra or zookeeper, that need manual intervention (monit will keep trying to start them but they fail on restart repeatedly).
 
+## Users API
+If you have problems logging in or using the Users API, try going to your datastore nodes and killing the user/apps soap server (monit will restart it). It has been seen to get stuck and do so silently.
+
+```
+ps aux | grep soap_server.py | grep -v grep | awk {'print $2'} | xargs kill -9
+```
+
 ## AppScale didn't come up successfully
 If you ran "appscale up" to start AppScale and it didn't start, it could have failed for any of the following reasons:
 
