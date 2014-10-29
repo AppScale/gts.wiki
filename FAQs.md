@@ -122,6 +122,11 @@ By default AppScale sets (at least the first) apps to listen on port 8080 for HT
 `appscale relocate appname 80 443`
 The above command sets the application called "appname" to listen to HTTP on port 80 and HTTPs to port 443 (again the standardized ports for HTTP and secure HTTP via SSL respectively).
 
+### Relocate does not work.
+Verify that the relocation port is available (no process has already binded it) on the head node.
+
+`lsof -i:80`
+
 ### How do I set up my own SSL cert?
 Overwrite the cert and private key used by AppScale in /etc/nginx/ and /etc/appscale/certs on your head node. Then do "service nginx reload".
 ```
