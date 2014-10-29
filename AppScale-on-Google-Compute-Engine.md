@@ -12,16 +12,18 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 1. Click "CREATE NEW CLIENT ID", and choose "Installed Application" for the Application Type.
 1. Make sure that the Installed Application Type is set to "Other" and click "Create Client ID".
 1. You should see a new entry added called "Client ID for native application".
-1. Click "Download JSON" and note where you download this file.
-
-If you get "Missing property 'redirect_uris' in a client type of 'web'." Then you have the wrong credentials.
+1. Click "Download JSON" and note where you download this file. 
+If you get `Missing property 'redirect_uris' in a client type of 'web'.`, then you have the wrong credentials.
+1. Click on "Consent screen".
+1. Select your email address and type in your project name in the "PRODUCT NAME" field.
+1. Click "SAVE".
 
 ## Step 2: Add the AppScale image to your repository
 
-[[Install gcutil|https://developers.google.com/compute/docs/gcutil/]] and confirm that you are able to communicate with Google Compute Engine. Running "gcutil listinstances" is a good way to test this out. Next, add the AppScale 2.0.0 image to your image repository by running:
+[[Install gcloud|https://cloud.google.com/compute/docs/gcloud-compute/]] and confirm that you are able to communicate with Google Compute Engine. Set your login credentials by running `gcloud auth login` and run `gcloud compute instances list` to test this out. Next, add the AppScale 2.0.0 image to your image repository by running:
 
 ```
-gcutil addimage appscale-2-0-0 gs://appscale-images/appscale-build-2-0-0.tar.gz
+gcloud compute images create appscale-2-0-0 gs://appscale-images/appscale-build-2-0-0.tar.gz
 ```
 
 ## Step 3: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
