@@ -46,7 +46,7 @@ appscale/AppServer_Java/appengine-java-sdk-repacked/lib/appengine-remote-api.jar
 
 Add the following in your web.xml:
 ```
-<filter>
+  <filter>
     <filter-name>_ah_DevSocketFilter</filter-name>
     <filter-class>
       com.google.appengine.api.socket.dev.DevSocketFilter
