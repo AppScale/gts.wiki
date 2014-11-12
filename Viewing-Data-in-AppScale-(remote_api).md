@@ -44,6 +44,25 @@ AppScale 2.1 and beyond has support for remote API on the Java client side. Use 
 appscale/AppServer_Java/appengine-java-sdk-repacked/lib/appengine-remote-api.jar
 ```
 
+Add the following in your web.xml:
+```
+<filter>
+    <filter-name>_ah_DevSocketFilter</filter-name>
+    <filter-class>
+      com.google.appengine.api.socket.dev.DevSocketFilter
+    </filter-class>
+    <init-param>
+      <param-name>use-native-sockets</param-name>
+      <param-value>true</param-value>
+    </init-param>
+  </filter>
+
+  <filter-mapping>
+    <filter-name>_ah_DevSocketFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+```
+
 And then follow the directions given by Google here:
 https://cloud.google.com/appengine/docs/java/tools/remoteapi
 
