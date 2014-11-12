@@ -38,7 +38,7 @@ app_id>
 ```
 
 ##In Java ##
-Version 2.1 and beyond has support for remote API on the Java client side. Use the appengine-remote-api.jar found in
+AppScale 2.1 and beyond has support for remote API on the Java client side. Use the appengine-remote-api.jar found in
 
 ``` 
 appscale/AppServer_Java/appengine-java-sdk-repacked/lib/appengine-remote-api.jar
