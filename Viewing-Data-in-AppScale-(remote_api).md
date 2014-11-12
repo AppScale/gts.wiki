@@ -36,6 +36,14 @@ appscale-image0# python remote_api_shell.py -s <head_node_ip>:<application_port>
 # Log in as your AppScale user
 app_id>
 ```
+
+##In Java ##
+Version 2.1 and beyond has support for remote API on the client side. Use the appengine-repote-api.jar found in
+
+``` 
+appscale/AppServer_Java/appengine-java-sdk-repacked/lib/appengine-remote-api.jar
+```
+
 ##Cavetats##
 To query on certain entity kinds, the entity in question must be imported. You can import this into the shell directly, or import a file that has the Model definition. The following example explains this.
 ##Example##
