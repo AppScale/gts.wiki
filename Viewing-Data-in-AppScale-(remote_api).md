@@ -44,6 +44,8 @@ AppScale 2.1 and beyond has support for remote API on the Java client side. Use 
 appscale/AppServer_Java/appengine-java-sdk-repacked/lib/appengine-remote-api.jar
 ```
 
+and replace the default on. This modified jar uses AppScale's authentication system, rather than Google's.
+
 Add the following in your web.xml:
 ```
   <filter>
