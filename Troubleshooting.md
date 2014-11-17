@@ -23,6 +23,12 @@ none             3814732     160   3814572   1% /run/shm
 /dev/xvdb       30956028  176196  29207352   1% /mnt
 ```
 
+You have some options here to clear up disk space. 
+1) Free up ZooKeeper usage: https://github.com/AppScale/appscale/wiki/FAQs#zookeeper-maintenance
+2) Run the AppScale groomer to do disk garbage collection
+3) Remove logs or do log rolling in /var/logs/appscale/
+4) Run the cassandra nodetool repair/cleanup
+
 ## Are all the processes running?
 AppScale uses monit to monitor all the processes on the node. If it gets killed off, it will no longer restart downed processes. Is it running? Did it get killed off for some reason?
 
