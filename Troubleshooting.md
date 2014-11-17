@@ -23,7 +23,8 @@ none             3814732     160   3814572   1% /run/shm
 /dev/xvdb       30956028  176196  29207352   1% /mnt
 ```
 
-You have some options here to clear up disk space. 
+You have some options here to clear up disk space:
+
 1) Free up ZooKeeper usage: https://github.com/AppScale/appscale/wiki/FAQs#zookeeper-maintenance
 
 2) Run the AppScale groomer to do disk garbage collection
