@@ -25,8 +25,11 @@ none             3814732     160   3814572   1% /run/shm
 
 You have some options here to clear up disk space. 
 1) Free up ZooKeeper usage: https://github.com/AppScale/appscale/wiki/FAQs#zookeeper-maintenance
+
 2) Run the AppScale groomer to do disk garbage collection
+
 3) Remove logs or do log rolling in /var/logs/appscale/
+
 4) Run the cassandra nodetool repair/cleanup
 
 ## Are all the processes running?
