@@ -1,6 +1,6 @@
 # Deploying AppScale on Amazon EC2
 
-AppScale can deploy on Amazon EC2 to provide you with a quick, simple way to run AppScale on a public cloud. Follow the directions below to deploy AppScale on a single node in EC2, or see a [[YouTube version of these directions|http://www.youtube.com/watch?v=F7VMe59hZns]].
+AppScale can deploy on Amazon EC2 to provide you with a quick, simple way to run AppScale on a public cloud. Follow the directions below to deploy AppScale on a single node in EC2.
 
 ## Step 1: Install the AppScale Tools
 
