@@ -20,10 +20,21 @@ If you get `Missing property 'redirect_uris' in a client type of 'web'.`, then y
 
 ## Step 2: Add the AppScale image to your repository
 
-[[Install gcloud|https://cloud.google.com/compute/docs/gcloud-compute/]] and confirm that you are able to communicate with Google Compute Engine. Set your login credentials by running `gcloud auth login` and run `gcloud compute instances list` to test this out. Next, add the AppScale 2.1.0 image to your image repository by running:
+[[Install gcloud|https://cloud.google.com/compute/docs/gcloud-compute/]] and confirm that you are able to communicate with Google Compute Engine. Set your login credentials by running 
 
 ```
-gcloud compute images create appscale-2-1-0 gs://appscale-images/appscale-build-2-1-0.tar.gz
+gcloud auth login
+gcloud config set project VALUE
+```
+
+and run
+
+```gcloud compute instances list```
+
+to test this out. Next, add the AppScale 2.1.0 image to your image repository by running:
+
+```
+gcloud compute images create appscale-2-1-0 --source-uri gs://appscale-images/appscale-build-2-1-0.tar.gz
 ```
 
 ## Step 3: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
