@@ -1,6 +1,6 @@
 # Deploying AppScale on VirtualBox
 
-AppScale can deploy on VirtualBox to provide you with a quick, simple way to run AppScale on your laptop. Follow the directions below to deploy AppScale on a single node in VirtualBox, or see a [[YouTube version of these directions|http://www.youtube.com/watch?v=nDH53gDQ_LU]].
+AppScale can deploy on VirtualBox to provide you with a quick, simple way to run AppScale on your laptop. Follow the directions below to deploy AppScale on a single node in VirtualBox.
 
 ## Step 1: Install VirtualBox
 
@@ -97,7 +97,7 @@ appscale up
 Verify the output resembles the following:
 
 ```
-Starting AppScale 2.0.0 over a virtualized cluster.
+Starting AppScale 2.1.0 over a virtualized cluster.
 Log in to your head node: ssh -i /Users/you/.appscale/appscale.key root@192.168.33.10
 Head node successfully initialized at 192.168.33.10. It is now starting up cassandra.
 Copying over deployment credentials
