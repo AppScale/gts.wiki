@@ -25,7 +25,7 @@ none             3814732     160   3814572   1% /run/shm
 
 You have some options here to clear up disk space:
 
-1) Free up ZooKeeper usage: https://github.com/AppScale/appscale/wiki/FAQs#zookeeper-maintenance
+1) Free up ZooKeeper usage (answered in [FAQ](https://github.com/AppScale/appscale/wiki/FAQs#zookeeper-is-taking-up-a-lot-of-disk-space-what-do-i-do))
 
 2) Run the AppScale groomer to do disk garbage collection
 
