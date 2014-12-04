@@ -222,18 +222,16 @@ celery amqp queue.purge <app_ID>___<queue_name>
 ```
 from the command line.
 
-### ZooKeeper maintenance
-
-You may want to add this in as a cron job to clean up disk space (du -sh /opt/appscale/zookeeper). Create /root/log4j.xml file with the contents of:
-https://gist.github.com/nlake44/51fb56e3170908cb5cd2
-
-On the ZooKeeper node run:
-
+### ZooKeeper is taking up a lot of disk space. What do I do?
+You can easily check out how much space zookeeper logs take up by running:
 ```
-java -cp /root/:/usr/lib/zookeeper/zookeeper.jar:/usr/lib/zookeeper/lib/slf4j-api-1.6.1.jar:/usr/lib/zookeeper/lib/slf4j-log4j12-1.6.1.jar:/usr/lib/zookeeper/liblog4j-1.2.15.jar:conf:/usr/lib/zookeeper/lib/* -Dlog4j.debug org.apache.zookeeper.server.PurgeTxnLog /opt/appscale/zookeeper/ /opt/appscale/zookeeper -n 3
+du -sh /opt/appscale/zookeeper
 ```
-
-Check /opt/appscale/zookeeper size. It should have reduced in size a good deal.
+You may want to add the following in as a cron job to clean up disk space:
+```
+bash /root/appscale/scripts/zookeeper_cleanup.sh
+```
+Check /opt/appscale/zookeeper size. It should have reduced a good deal in size.
 
 ### Can I get commercial support?
 Yes. Contact us at support@appscale.com.
