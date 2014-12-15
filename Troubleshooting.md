@@ -2,7 +2,7 @@
 
 We all love AppScale, but like all software, it once in a while has problems. This post outlines what to do when you run into a problem with AppScale, how to debug it, and how to fix it. Of course, you can always ask us for help on IRC (#appscale on freenode.net). Let's start off with some common problems we've seen people run into, how to get past those, and then look at what to do when the going gets tough.
 
-## Most common problem: Ran Out Of Memory
+## Most common problem: Ran Out Of Memory?
 AppScale runs many processes with each of these processes taking up memory. If there is not enough, the OOM Killer will come along and start killing processes and AppScale will start acting very weird. If AppScale is not working correctly make sure that you didn't run out of memory. Check '/var/log/kern.log' and '/var/log/syslog' on your AppScale nodes to make sure this is not the case.
 
 ```
@@ -56,7 +56,7 @@ $ monit summary
 ```
 To see running processes.
 
-# My app keeps getting killed off
+## My app keeps getting killed off
 Monit makes sure that apps don't go over a certain memory limit. You can set this in your AppScale file as such:
 ```
 max_memory: 600
@@ -74,6 +74,17 @@ Don't set your max_memory too high, otherwise you may run out of memory on the n
 
 ## Is Cassandra and ZooKeeper running?
 These two are critical services for data storage. You can see their logs in /var/log/zookeeper and /var/log/cassandra. Monit will monitor these services and restart them if they are down. Sometimes you run into bugs in cassandra or zookeeper, that need manual intervention (monit will keep trying to start them but they fail on restart repeatedly).
+
+## Is Cassandra or Zookeeper acting slow?
+If you suspect/observe slow response times from the Datastore, one or more of the database nodes might be running compactions. Run: ```/root/appscale/AppDB/cassandra/cassandra/bin/nodetool compactionstats``` to see more details.
+
+You can also run a stress test on a particular database node to determine latency:
+
+```cd /root/appscale/AppDB/cassandra/; python stress.py```
+
+Also make sure to test the Zookeeper node for disk IO latency by running:
+
+```echo stat | nc 127.0.0.1 2181```
 
 ## Users API
 If you have problems logging in or using the Users API, try going to your datastore nodes and killing the user/apps soap server (monit will restart it). It has been seen to get stuck and do so silently.
