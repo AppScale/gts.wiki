@@ -47,8 +47,8 @@ Here we will start with one node, and scale up to two nodes.
 
 You can also manually scale up. See [[Adding Machines to an AppScale Deployment]].
 
-### What linux distribution does AppScale run on?
-This shouldn't matter since AppScale tries to abstract away lower level details by running in virtual machines. AppScale runs on Ubuntu Precise and Debian Wheezy. It is simple to port to other debian distributions.
+### What Linux distribution does AppScale run on?
+This shouldn't matter since AppScale tries to abstract away lower level details by running in virtual machines. AppScale runs on Ubuntu Precise and Debian Wheezy. It is simple to port to other Debian distributions.
 
 ### Can I setup a web domain pointing to my AppScale deployment?
 Yes. Set up your CNAME record pointing to the IP address of the machine. Amazon's Route 53 is a great service for doing this.
@@ -65,7 +65,7 @@ Set login_host in your AppScalefile.
 Yes. AppScale has been developed since 2008 when GAE first came out. We've had over 30 releases and have users in production throughout the world.
 
 ### What is the largest AppScale deployment run so far?
-100 nodes. You don't need this many nodes unless you're running some ridiculously high traffic site. 
+100 nodes. You don't need this many nodes unless you're running a high traffic site. 
 
 ### Does AppScale support transactions?
 Yes. Both within entity groups and cross entity group. AppScale uses ZK for locking. We have garbage collection for failed transactions.
@@ -94,7 +94,7 @@ if (file_type not in self._ENABLED_FILE_TYPES and
               submodule not in self._white_list_c_modules):     
 ```
 
-### I want my application to connect to a remote database
+### How can my application connect to a remote database?
 White list the client library as seen above and then connect it directly to the database that you have already stood up and configured. Note: This is direct access to the database, not using the App Engine Datastore API.
 
 ### What languages do you support?
