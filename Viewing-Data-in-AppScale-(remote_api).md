@@ -68,7 +68,7 @@ Add the following in your web.xml:
 And then follow the directions given by Google here:
 https://cloud.google.com/appengine/docs/java/tools/remoteapi
 
-##Cavetats##
+##Caveats##
 To query on certain entity kinds, the entity in question must be imported. You can import this into the shell directly, or import a file that has the Model definition. The following example explains this.
 ##Example##
 ```
