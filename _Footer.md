@@ -1,1 +1,1 @@
-[[Get Started|AppScale-on-VirtualBox]] | [[Manage AppScale|Managing Apps, Machines, and Logs]] | [[Troubleshooting]] | [[Data Backups | Uploading and downloading data (bulkloader)]] | [[Distributed Deployment]]
+[[Get Started|AppScale-on-VirtualBox]] | [[Manage AppScale|Managing Apps, Machines, and Logs]] | [[Troubleshooting]] | [[Backup & Recovery | Migration into AppScale, Backup & Recovery]] | [[Distributed Deployment]]
