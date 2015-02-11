@@ -21,7 +21,7 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
 * [[Managing Apps, Machines, and Logs]]
 * [[Automated Data Persistence]]
 * [[Multinode Deployments|Distributed Deployment]]
-* [[Migrating into AppScale and Data Backups|Migrating into AppScale and Data Backups]]
+* [[Migration into AppScale Backup & Recovery|Migration into AppScale Backup & Recovery]]
 * [[Remote Shell (view your app data)|Viewing Data in AppScale (remote_api)]]
 * [[Troubleshooting]]
 * [[FAQs]]
