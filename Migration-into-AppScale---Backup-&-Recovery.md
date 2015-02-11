@@ -1,4 +1,9 @@
-This document describes how to use the bulk uploader and downloader for AppScale. This includes being able to download data from Google App Engine and moving data into AppScale, and vice versa. This feature has been supported since AppScale 1.6.5. To download and upload data in GAE see [[here|https://developers.google.com/appengine/docs/python/tools/uploadingdata]].
+This document describes how to use the bulkloader for AppScale. This includes being able to download data from Google App Engine and moving data into AppScale, and vice versa. This feature has been supported since AppScale 1.6.5. To download and upload data in GAE see [[here|https://developers.google.com/appengine/docs/python/tools/uploadingdata]].
+
+Here you can also find instructions on how to use AppScale's Backup & Recovery native feature, supported since AppScale 2.2.0.
+
+#Using the bulkloader#
+
 ##Application requirements##
 Make sure that you have the remote_api builtins enabled in your app.yaml. Here is an example for the guestbook sample application:
 ```
@@ -101,5 +106,36 @@ $> $APPSCALE_HOME/AppServer/appcfg.py upload_data
                   --kind Greeting
                   --auth_domain appscale
 ```
+
+
+#Using Backup & Recovery tools#
+
+##Doing a backup on AppScale##
+You can take a backup of the source code and data of an application deployed on AppScale by running the following command:
+```
+$> python $APPSCALE_HOME/AppDB/backup_data.py --app-id APP_ID --source-code
+```
+
+You can see other options supported by running:
+```
+$> python $APPSCALE_HOME/AppDB/backup_data.py --help
+```
+
+**We strongly advise you to put your application to read only mode before taking a backup to prevent inconsistencies.**
+
+
+##Doing a restore on AppScale##
+You can restore data under the same or a different application already deployed on AppScale by running the following command:
+```
+$> python $APPSCALE_HOME/AppDB/restore_data.py --app-id APP_ID --backup-dir BACKUP_DIR
+```
+
+You can see other options supported by running:
+```
+$> python $APPSCALE_HOME/AppDB/restore_data.py --help
+```
+
+For a clean restore use the -c flag to delete existing entities for that app ID.
+
 
 Please report any issues you have to our issues page or tell someone on our IRC channel at #appscale on freenode.net.
