@@ -1,6 +1,6 @@
 This document describes how to use the bulkloader for AppScale. This includes being able to download data from Google App Engine and moving data into AppScale, and vice versa. This feature has been supported since AppScale 1.6.5. To download and upload data in GAE see [[here|https://developers.google.com/appengine/docs/python/tools/uploadingdata]].
 
-Here you can also find instructions on how to use AppScale's Backup & Recovery native feature, supported since AppScale 2.2.0.
+Here you can also find instructions on how to use [[AppScale's Backup & Recovery|https://github.com/AppScale/appscale/wiki/Migration-into-AppScale%2C-Backup-%26-Recovery#using-backup--recovery-tools]] native feature, supported since AppScale 2.2.0.
 
 #Using the bulkloader#
 
