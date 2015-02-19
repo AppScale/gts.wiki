@@ -50,6 +50,7 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
 * [[The Channel API in AppScale|http://www.appscale.com/2013/10/21/day-1-the-channel-api-in-appscale/]]
 * [[Monit in AppScale]]
 * [[TaskQueue API in AppScale|http://www.appscale.com/2013/07/17/the-taskqueue-api-with-rabbitmq-and-celery/]]
+* [[Search API in AppScale]]
 
 ## Learn about AppScale core components
 * [[AppController]]
