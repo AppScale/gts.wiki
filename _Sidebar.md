@@ -30,3 +30,4 @@
 * [[Using Spot Instances in EC2]]
 * [[How AppScale implements the Google App Engine APIs]]
 * [[Logging in AppScale]]
+* [[Search API in AppScale]]
