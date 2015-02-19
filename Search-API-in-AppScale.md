@@ -7,9 +7,10 @@ An application can index a document by providing a structure of fields to values
 Applications can query their indexed documents using a simple query language. Queries can be as simple as looking for a keyword or set of keywords, or more complicated with boolean logic between keywords (AND/OR/NOT). You can also search for certain dates, or ranges of dates contained in a document.
 
 ```
-// search for documents that mention cookies
+// Search for documents that mention cookies.
 index.search("cookies")
-// search for documents with laptops that cost less than $1000
+
+// Search for documents with laptops that cost less than $1000.
 index.search("product = laptop AND price < 1000")
 ```
 
