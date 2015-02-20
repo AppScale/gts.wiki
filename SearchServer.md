@@ -10,7 +10,7 @@ It provides a Python web server which takes protocol buffers from the Applicatio
 
 When does it do it?
 --------
-It is started if the "search" role is configured. It is then started when AppScale is started.
+It is started if the "search" role is configured in the AppScalefile. It is then started when AppScale is started.
 
 Where does it do it?
 --------
