@@ -51,6 +51,7 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
 * [[Monit in AppScale]]
 * [[TaskQueue API in AppScale|http://www.appscale.com/2013/07/17/the-taskqueue-api-with-rabbitmq-and-celery/]]
 * [[Search API in AppScale]]
+* [[Memcache API]]
 
 ## Learn about AppScale core components
 * [[AppController]]
