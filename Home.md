@@ -61,6 +61,7 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
 * [[AppDB]]
 * [[AppTaskQueue]]
 * [[AppManager]]
+* [[SearchServer]]
 
 ## Other
 * [[How to Contribute|Contribute!]]
