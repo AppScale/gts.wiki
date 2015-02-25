@@ -1,1 +1,19 @@
-Updating AppScale to a new version requires backing up your data and doing "appscale down; appscale up" to get the new changes in place. New code can be pulled in by doing "git pull origin master" for both the core code and the tools. If a change has happened to the build script, it may involve updating the new technology (example: A new version of nginx or cassandra). This is approximately 2 to 5 minutes of downtime. You can also do it in place without the downtime, by killing the updated modules and having monit restart them.
+Note: Before Upgrading AppScale make sure to backup your data.
+
+On each node in your AppScale deployment do the following:
+```
+cd /root/appscale
+git pull origin master
+cd debian
+bash appscale_build.sh
+cd /root/appscale-tools/
+git pull origin master
+cd debian
+bash appscale_build.sh
+```
+
+From your tools run:
+```
+appscale down
+appscale up
+```
