@@ -11,3 +11,5 @@ AppScale provides API compatibility with Google App Engine, so any program that 
 * Task Queue - [[RabbitMQ|http://www.rabbitmq.com/]]
 * Cron - Vixie Cron
 * Search - [[SOLR|http://lucene.apache.org/solr/]]
+* CloudSQL - MySQL
+* Users - AppScale Dashboard
