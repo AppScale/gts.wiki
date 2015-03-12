@@ -10,3 +10,4 @@ AppScale provides API compatibility with Google App Engine, so any program that 
 * Images - [[Python Imaging Library (PIL)|http://www.pythonware.com/products/pil/]]
 * Task Queue - [[RabbitMQ|http://www.rabbitmq.com/]]
 * Cron - Vixie Cron
+* Search - [[SOLR|http://solr.com]]
