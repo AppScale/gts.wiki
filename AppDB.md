@@ -20,4 +20,4 @@ Developer stuff
 --------
 AppDB code is mostly written in Python, although the start scripts for Cassandra and ZooKeeper are in Ruby. The code can be found in appscale/AppDB. The high level web service is datastore_server.py and runs on port 8888. 
 
-Tests are written with test/unit and flexmock. Run the current unit test suite from appscale at the top level directory with "bash ts_python.sh".
+Tests are written with test/unit and flexmock. You can run all the tests in a given directory with "nosestest".
