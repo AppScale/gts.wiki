@@ -18,6 +18,6 @@ AppDB runs on any node which has a database role, whether it be a master or a sl
 
 Developer stuff
 --------
-AppDB code is mostly written in Python, although the start scripts for the datastores, Hadoop, and ZooKeeper are in Ruby. The code can be found in appscale/AppDB. The high level web service is datastore_server.py and runs on port 8888. 
+AppDB code is mostly written in Python, although the start scripts for Cassandra and ZooKeeper are in Ruby. The code can be found in appscale/AppDB. The high level web service is datastore_server.py and runs on port 8888. 
 
 Tests are written with test/unit and flexmock. Run the current unit test suite from appscale at the top level directory with "bash ts_python.sh".
