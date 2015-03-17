@@ -1,7 +1,7 @@
 There are three levels of users:
-* Cloud admins - Has full access to the AppScale deployment
-* Application owners - Has access to admin portions of applications
-* Regular users - Has basic access to applications
+* Cloud admins - with full access to the AppScale deployment
+* Application owners - with access to admin portions of applications
+* Regular users - with basic access to applications
 
 Regular users can be created in the appscale Dashboard. The cloud admin is the user which starts up the AppScale deployment. Application owners are those who deployed the application, whether it is from command line or via the Dashboard.
 
