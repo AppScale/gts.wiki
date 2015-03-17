@@ -10,6 +10,7 @@
   * [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
   * [[Docker]]
 * [[Managing Apps, Machines, and Logs]]
+* [[Managing Users]]
 * [[Automated Data Persistence]]
 * [[Multinode Deployments|Distributed Deployment]]
 * [[Migration into AppScale, Backup & Recovery|Migration into AppScale, Backup & Recovery]]
