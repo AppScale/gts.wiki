@@ -18,6 +18,7 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
   * [[Eucalyptus|AppScale-on-Eucalyptus]]
   * [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
   * [[Docker]]
+  * [[KVM|AppScale-on-KVM]]
 * [[Managing Apps, Machines, and Logs]]
 * [[Managing Users]]
 * [[Automated Data Persistence]]
