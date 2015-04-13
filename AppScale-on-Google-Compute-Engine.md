@@ -66,6 +66,12 @@ Also, indicate that you want to use the AppScale machine image you added:
 machine: 'appscale-2-2-0'
 ```
 
+Make sure that you've selected a valid GCE availability zone:
+
+```
+zone: 'us-central1-a' # For Google Compute Engine
+```
+
 Finally, include your credentials:
 
 ```
