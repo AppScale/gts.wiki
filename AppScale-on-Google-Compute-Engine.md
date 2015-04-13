@@ -69,10 +69,9 @@ machine: 'appscale-2-2-0'
 Finally, include your credentials:
 
 ```
-# You can find this value at https://code.google.com/apis/console under "Project Name"
-# ******Note******: DO NOT set this to your project ID, you'll get errors about cross referencing 
-# projects from the tools if you do.
-project: 'your project name'
+# The Project ID associated with your Google Compute Engine project.
+# Note: Do not use the Project Name or the Project Number.
+project: 'project-id-here'
 
 # Set this to wherever you downloaded your client secrets in Step 1
 client_secrets: '~/my_installed_client_secrets.json'
