@@ -15,7 +15,7 @@
 * [What is the largest AppScale deployment run so far?](https://github.com/AppScale/appscale/wiki/FAQs#what-is-the-largest-appscale-deployment-run-so-far)
 * [Does AppScale support transactions?](https://github.com/AppScale/appscale/wiki/FAQs#does-appscale-support-transactions)
 * [What are the timeouts on requests? Can I increase/shorten them?](https://github.com/AppScale/appscale/wiki/FAQs#what-are-the-timeouts-on-requests-can-i-increaseshorten-them)
-* [What are the libraries that are white listed in AppScale?](TBD)
+* [What are the libraries that are white listed in AppScale?](https://github.com/AppScale/appscale/wiki/FAQs#what-libraries-can-i-run-in-appscale)
 * [Can I run libraries that are restricted in App Engine?](https://github.com/AppScale/appscale/wiki/FAQs#can-i-run-libraries-that-are-restricted-in-app-engine)
 * [How can my application connect to a remote database?](https://github.com/AppScale/appscale/wiki/FAQs#how-can-my-application-connect-to-a-remote-database)
 * [What languages do you support?](https://github.com/AppScale/appscale/wiki/FAQs#what-languages-do-you-support)
@@ -114,8 +114,11 @@ All URL paths are set to 600 seconds (10 minutes). You can increase them or decr
 
 ### What libraries can I run in AppScale?
 PHP: https://cloud.google.com/appengine/docs/php/
+
 Python: https://cloud.google.com/appengine/docs/python/tools/libraries27
+
 Java: https://cloud.google.com/appengine/docs/java/jrewhitelist
+
 Go: https://cloud.google.com/appengine/docs/go/
 
 ### Can I run libraries that are restricted in App Engine?
