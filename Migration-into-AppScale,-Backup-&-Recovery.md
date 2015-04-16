@@ -71,6 +71,16 @@ For the guestbook sample application:
 ```
 Here we are downloading the Greeting kind from our guestbook application. The url points to the remote_api path. In this example guestbook was the first application that was uploaded to AppScale so it's on port 8080 (subsequent apps increment this port by one). We are downloading in batches of 10 entities. 
 
+###Download from GAE###
+To download entities from Google App Engine just omit the --auth_domain parameter like so:
+```
+ $> $APPSCALE_HOME/AppServer/appcfg.py download_data 
+                  --filename <output_filename> 
+                  --url=http://<ip>:<port>/_ah/remote_api 
+                  --application <app_id>
+                  --kind <kind>
+                  --batch_size <max_batch_size>
+```
 ### Generating Kind Statistics ###
 As of AppScale 1.7.0 you no longer have to specify the kind. The caveat is that statistics must be generated first. AppScale does this generation every 24 hours, or you can force a tabulation by ssh'ing into your head node and do the following:
 ```
