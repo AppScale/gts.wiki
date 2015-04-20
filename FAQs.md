@@ -200,12 +200,14 @@ Then you need to add data into your MySQL server, create a user (username, passw
 
 Do not forget to specify the database URL in the configuration file of your application.
 
-For a Java app that works with MySQL, you need to include the following in your appengine-web.xml file:
+For a **Java** app that works straight with MySQL, you need to include the following in your appengine-web.xml file:
 ```
 <system-properties>
   <property name="MYSQL" value="jdbc:mysql://<hostname>:<port>/<database_name>"/>
 </system-properties>
 ```
+
+For a **Python** app, you can use MySQLdb. You can find a sample guestbook app [here](https://github.com/AppScale/sample-apps/tree/guestbook-mysql/python2.7/guestbook-mysql).
 
 ### What is a recommended production deployment?
 Ideally, you want to have a minimum of three machines with at least 4 gigs each. Cassandra's requirements alone are listed at 4 gigs. Since hardware is dedicated to serving your application, you should disable autoscaling (within a machine, not scaling out vertically with more machines) using the "appengine" flag. Your layout on the AppScalefile should look like such:
