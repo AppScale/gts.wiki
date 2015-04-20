@@ -39,7 +39,7 @@ To download entities of a specific kind from AppScale run the following command 
 ```
  $> $APPSCALE_HOME/AppServer/appcfg.py download_data 
                   --filename <output_filename> 
-                  --url=http://<ip>:<port>/_ah/remote_api 
+                  --url=<ip>:<port>/_ah/remote_api 
                   --application <app_id>
                   --kind <kind>
                   --auth_domain appscale
@@ -76,11 +76,13 @@ To download entities from Google App Engine just omit the --auth_domain paramete
 ```
  $> $APPSCALE_HOME/AppServer/appcfg.py download_data 
                   --filename <output_filename> 
-                  --url=http://<ip>:<port>/_ah/remote_api 
+                  --url=<app_URL>/_ah/remote_api 
                   --application <app_id>
                   --kind <kind>
                   --batch_size <max_batch_size>
 ```
+If you have an app with High Replication then you should put 's~' as a prefix to your app ID.
+
 ### Generating Kind Statistics ###
 As of AppScale 1.7.0 you no longer have to specify the kind. The caveat is that statistics must be generated first. AppScale does this generation every 24 hours, or you can force a tabulation by ssh'ing into your head node and do the following:
 ```
@@ -92,7 +94,7 @@ To upload data to your AppScale application:
 ```
 $> $APPSCALE_HOME/AppServer/appcfg.py upload_data 
                   --filename <upload_file>
-                  --url=http://<ip>:<port>/_ah/remote_api 
+                  --url=<ip>:<port>/_ah/remote_api 
                   --application <app_id>
                   --auth_domain appscale
 ```
