@@ -31,10 +31,10 @@ and run
 
 ```gcloud compute instances list```
 
-to test this out. Next, add the AppScale 2.3.0 image to your image repository by running:
+to test this out. Next, add the AppScale 2.3.1 image to your image repository by running:
 
 ```
-gcloud compute images create appscale-2-3-0 --source-uri gs://appscale-images/appscale-build-2-3-0.tar.gz
+gcloud compute images create appscale-2-3-1 --source-uri gs://appscale-images/appscale-build-2-3-1.tar.gz
 ```
 
 ## Step 3: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
@@ -63,7 +63,7 @@ infrastructure: 'gce'
 Also, indicate that you want to use the AppScale machine image you added:
 
 ```
-machine: 'appscale-2-3-0'
+machine: 'appscale-2-3-1'
 ```
 
 Make sure that you've selected a valid GCE availability zone:
@@ -110,9 +110,9 @@ application with the command-line parameter
 
 Authentication successful.
 No handlers could be found for logger "oauth2client.util"
-Starting AppScale 2.3.0 over the gce cloud.
+Starting AppScale 2.3.1 over the gce cloud.
 Verifying that SSH key exists locally
-Starting 1 machines with machine id appscale-2-3-0, with instance type n1-standard-1, keyname appscale-key, in security group appscale-group
+Starting 1 machines with machine id appscale-2-3-1, with instance type n1-standard-1, keyname appscale-key, in security group appscale-group
 Waiting for your instances to start...
 Started 1 on-demand instances in 39 seconds
 Please wait for your instance to boot up.
