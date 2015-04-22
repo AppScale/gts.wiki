@@ -4,7 +4,7 @@ AppScale can deploy on Amazon EC2 to provide you with a quick, simple way to run
 
 ## Step 1: Install the AppScale Tools
 
-You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use "ec2-run-instances ami-2c80bc44" to run a single virtual machine that has the AppScale Tools pre-installed on it. 
+You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use "ec2-run-instances ami-94a0a6fc" to run a single virtual machine that has the AppScale Tools pre-installed on it. 
 
 ## Step 2: Configure and start AppScale
 
