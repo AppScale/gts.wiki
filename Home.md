@@ -73,4 +73,4 @@ Get [[info on upcoming releases|https://trello.com/b/ylaFFQ7C/engineering-curren
 * [[Commercial Page|http://www.appscale.com]]
 * [[Community Google Group|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]]
 * [[IRC (#appscale on freenode.net)|http://webchat.freenode.net/?channels=appscale&uio=d4]]
-* [[YouTube|http://www.youtube.com/user/AppScaleSystems]]
+* [[YouTube|https://www.youtube.com/user/appscale]]
