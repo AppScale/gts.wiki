@@ -1,4 +1,4 @@
-In a clean 64-bit Ubuntu Precise virtual machine, begin by running the following:
+In a clean **64-bit Ubuntu Precise** virtual machine, begin by running the following:
 
 ```
 sudo su
