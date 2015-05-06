@@ -3,7 +3,7 @@ AppScale is an open-source cloud computing platform ([[aPaaS|https://www.youtube
 
 It executes automatically over public clouds such as Google Compute Engine, Amazon EC2, IBM SoftLayer, Microsoft Azure, Rackspace, Digital Ocean, OpenStack, CloudStack, Eucalyptus, as well as KVM, Xen, VirtualBox and VMWare.
 
-AppScale is maintained by AppScale Systems and Google.
+AppScale is developed and maintained by AppScale Systems, Inc., based in Santa Barbara, California, and Google.
 
 ## Running AppScale
 * [[Running AppScale]]
