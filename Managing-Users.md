@@ -11,7 +11,7 @@ The default AppScale authentication is designed for being on-premise and therefo
 ## Scripts
 In ~/appscale/scripts you'll find the following scripts to grant application admin access, grant cloud admin access, add users, view users, and remove users.
 * delete_user.py
-* grant_admin_to_app.py
+* grant_admin_for_app.py
 * view_users.py
 * create_user.py
 * describe_user.py
