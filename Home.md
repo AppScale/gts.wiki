@@ -58,6 +58,7 @@ AppScale is developed and maintained by AppScale Systems, Inc., based in Santa B
 
 ## Check us Out
 * [[Commercial Page|http://www.appscale.com]]
+* [[Community Page|http://www.appscale.com/community/]]
 * [[Community Google Group|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]]
 * [[IRC (#appscale on freenode.net)|http://webchat.freenode.net/?channels=appscale&uio=d4]]
 * [[YouTube|https://www.youtube.com/user/appscale]]
