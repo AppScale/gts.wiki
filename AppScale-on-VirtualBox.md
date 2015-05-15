@@ -22,9 +22,9 @@ Vagrant version 1.6.3
 To register an AppScale virtual machine (VM) with vagrant, execute the following:
 
 ```
-mkdir -p ~/appscale
-cd ~/appscale
-vagrant init appscale/releases
+$ mkdir -p ~/appscale
+$ cd ~/appscale
+$ vagrant init appscale/releases
 ```
 
 ## Step 4: Configure and start your virtual machine
@@ -51,13 +51,19 @@ end
 
 ### Start the AppScale virtual machine
 
-To start your AppScale virtual machine, ssh into it, and change the root password:
+Start your AppScale virtual machine and ssh into it:
 
 ```
-vagrant up
-vagrant ssh     # now you're in the VM as the "vagrant" user
-sudo -s passwd  # change the root password
-exit            # exit out of the VM and back to your local machine
+$ vagrant up
+$ vagrant ssh
+```
+
+You should now be logged in to the virtual machine as the "vagrant" user.
+Change the root user's password on the virtual machine and exit back to your local machine.
+
+```
+$ sudo -s passwd
+$ exit
 ```
 
 ## Step 5: Deploy AppScale over the VM
@@ -69,14 +75,14 @@ If you don't, [[install the AppScale tools before proceeding|https://github.com/
 ### Create an AppScalefile
 
 ```
-appscale init cluster
+$ appscale init cluster
 ```
 
 You only need to create this configuration file a single time. 
 
 ### Modify the AppScalefile
 
-Modify this file so that only a single virtual machine is used:
+Modify your AppScalefile so that only a single virtual machine is used:
 
 ```
 ips_layout:
@@ -91,7 +97,7 @@ ips_layout:
 Start AppScale by running:
 
 ```
-appscale up
+$ appscale up
 ```
 
 Verify the output resembles the following:
@@ -125,7 +131,7 @@ You can navigate to this URL above to see the status of your AppScale deployment
 You can deploy Google App Engine applications by running:
 
 ```
-appscale deploy ~/path-to-your-app
+$ appscale deploy ~/path-to-your-app
 ```
 
 And you should see output resembling the following:
@@ -151,13 +157,13 @@ Navigate on your host machine's browser to this address to interact with your ap
 Shut down your apps and AppScale deployment by running:
 
 ```
-appscale down
+$ appscale down
 ```
 
 To remove your data and apps:
 
 ```
-appscale clean
+$ appscale clean
 ```
 
 ## Getting help
