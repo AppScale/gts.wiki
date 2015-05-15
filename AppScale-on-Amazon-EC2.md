@@ -4,14 +4,14 @@ AppScale can deploy on Amazon EC2 to provide you with a quick, simple way to run
 
 ## Step 1: Install the AppScale Tools
 
-You'll need a machine that has the AppScale Tools installed on it to run AppScale. You can either [[install it on your own machine|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] or use "ec2-run-instances ami-94a0a6fc" to run a single virtual machine that has the AppScale Tools pre-installed on it. 
+You'll need a machine that has the [[AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]] installed on it to run AppScale.
 
 ## Step 2: Configure and start AppScale
 
 In the machine on which the tools are installed, create an AppScale configuration file:
 
 ```
-appscale init cloud
+$ appscale init cloud
 ```
 
 Modify the AppScalefile in your current working directory and indicate that you want to run on Amazon EC2:
@@ -52,7 +52,7 @@ static_ip: 1.2.3.4
 Start AppScale by running:
 
 ```
-appscale up
+$ appscale up
 ```
 
 And you should see output resembling the following:
@@ -112,7 +112,7 @@ View status information about your AppScale deployment at http://ec2-54-243-5-73
 You can deploy Google App Engine applications by running:
 
 ```
-appscale deploy ~/path-to-your-app
+$ appscale deploy ~/path-to-your-app
 ```
 
 And you should see output resembling the following:
@@ -136,11 +136,11 @@ Navigate on your host machine's browser to this address to interact with your ap
 Shut down your apps and AppScale deployment by running:
 
 ```
-appscale down
+$ appscale down
 ```
 
 If you do not have disks attached then it will warn you of data loss.
-See [[Automated Data Persistence]] on persistencing data.
+See [[Automated Data Persistence]] on persisting data.
 
 ```
 $ appscale down
@@ -152,7 +152,7 @@ Successfully shut down your AppScale deployment.
 ```
 
 ## Troubleshooting
-If the AMI is not found check your AWS credentials and try again. Verify that you're in the right availability zone. Check the logs on your nodes by using the "appscale logs" command for further investigation.
+If the AMI is not found check your AWS credentials and try again. Verify that you're in the right availability zone. Check the logs on your nodes by using the `appscale logs` command for further investigation.
 
 ## Getting help
 If you run into any problems, please send an email to us via the [[AppScale Community|https://groups.google.com/forum/?fromgroups#!forum/appscale_community]] group or join us on #appscale on freenode.
