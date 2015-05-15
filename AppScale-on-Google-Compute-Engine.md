@@ -20,21 +20,23 @@ If you get `Missing property 'redirect_uris' in a client type of 'web'.`, then y
 
 ## Step 2: Add the AppScale image to your repository
 
-[[Install gcloud|https://cloud.google.com/compute/docs/gcloud-compute/]] and confirm that you are able to communicate with Google Compute Engine. Set your login credentials by running 
+[[Install gcloud|https://cloud.google.com/compute/docs/gcloud-compute/]] and confirm that you are able to communicate with Google Compute Engine. Set your login credentials:
 
 ```
-gcloud auth login
-gcloud config set project VALUE
+$ gcloud auth login
+$ gcloud config set project VALUE
 ```
 
-and run
-
-```gcloud compute instances list```
-
-to test this out. Next, add the AppScale 2.3.1 image to your image repository by running:
+Test to make sure gcloud is configured properly:
 
 ```
-gcloud compute images create appscale-2-3-1 --source-uri gs://appscale-images/appscale-build-2-3-1.tar.gz
+$ gcloud compute instances list
+```
+
+Next, add the AppScale 2.3.1 image to your image repository:
+
+```
+$ gcloud compute images create appscale-2-3-1 --source-uri gs://appscale-images/appscale-build-2-3-1.tar.gz
 ```
 
 ## Step 3: [[Install the AppScale Tools|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]
@@ -44,10 +46,10 @@ gcloud compute images create appscale-2-3-1 --source-uri gs://appscale-images/ap
 In the machine on which the tools are installed, create an AppScale configuration file:
 
 ```
-appscale init cloud
+$ appscale init cloud
 ```
 
-You only need to create this configuration file a single time. Modify this file so that only a single virtual machine is used:
+You only need to create this configuration file a single time. Modify the AppScalefile so that only a single virtual machine is used:
 
 ```
 min: 1
@@ -92,7 +94,7 @@ static_ip: 1.2.3.4
 Start AppScale by running:
 
 ```
-appscale up
+$ appscale up
 ```
 
 And you should see output resembling the following:
@@ -156,7 +158,7 @@ View status information about your AppScale deployment at http://173.255.114.30/
 You can deploy Google App Engine applications by running:
 
 ```
-appscale deploy ~/path-to-your-app
+$ appscale deploy ~/path-to-your-app
 ```
 
 And you should see output resembling the following:
@@ -180,7 +182,7 @@ Navigate on your host machine's browser to this address to interact with your ap
 Shut down your apps and AppScale deployment by running:
 
 ```
-appscale down
+$ appscale down
 ```
 
 If you do not have disks attached then it will warn you of data loss.
