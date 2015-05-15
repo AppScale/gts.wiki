@@ -4,7 +4,7 @@ You can download the latest AppScale KVM image [here](http://download.appscale.c
 
 There are many front-end tools you can use to manage your KVM instances. If you wish to simply use QEMU, the following should work:
 
-    qemu-system-x86_64 -enable-kvm -m 3072 -hda appscale_image-2.3.0-None-1428596678.qcow2
+    $ qemu-system-x86_64 -enable-kvm -m 3072 -hda appscale_image-2.3.1-None-1429664756.qcow2
 
 You can log in as the user `ubuntu` with the password `appscale`.
 
