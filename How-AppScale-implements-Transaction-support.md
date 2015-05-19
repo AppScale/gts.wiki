@@ -72,7 +72,7 @@ Finally, the last step of a `db.run_in_transaction` is to commit the transaction
 
 ### Omitted Details
 
-For the sake of brevity and clarity, this example assumes that everything succeeded without any problems. We do implement rollback and transaction ID blacklisting for scenarios when there are problems acquiring ZooKeeper locks, or when a transaction tries to touch multiple entity groups. For the interested, we refer them to our [[detailed writeup on the transaction system|http://cs.ucsb.edu/~ckrintz/abstracts/ieeecloud11.html]].
+For the sake of brevity and clarity, this example assumes that everything succeeded without any problems. We do implement rollback and transaction ID blacklisting for scenarios when there are problems acquiring ZooKeeper locks, or when a transaction tries to touch multiple entity groups.
 
 ## Extending this for Cross-Group Transactions
 
