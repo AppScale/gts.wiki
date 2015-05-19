@@ -18,4 +18,4 @@ The lock for the entity group is [[released|https://github.com/AppScale/appscale
 
 # References
 1. [[How AppScale implements Transaction support|https://github.com/AppScale/appscale/wiki/How-AppScale-implements-Transaction-support]]
-2. [[Life of a Datastore Write in Google App Engine||https://developers.google.com/appengine/articles/life_of_write]]
+2. [[Life of a Datastore Write in Google App Engine||https://cloud.google.com/appengine/articles/life_of_write]]
