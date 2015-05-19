@@ -1,5 +1,5 @@
 ### What is AppScale?
-AppScale is an open-source cloud computing platform ([[aPaaS|https://www.youtube.com/watch?v=R1d34n6ol0I]]) that automatically deploys and scales unmodified [[Google App Engine | https://cloud.google.com/appengine/docs]] applications over public and private cloud systems and on-premise clusters. AppScale is modeled on the App Engine APIs and has support for Python, Go, PHP and Java applications.
+AppScale is an open-source cloud computing platform that automatically deploys and scales unmodified [[Google App Engine | https://cloud.google.com/appengine/docs]] applications over public and private cloud systems and on-premise clusters. AppScale is modeled on the App Engine APIs and has support for Python, Go, PHP and Java applications.
 
 It executes automatically over public clouds such as Google Compute Engine, Amazon EC2, IBM SoftLayer, Microsoft Azure, Rackspace, Digital Ocean, OpenStack, CloudStack, Eucalyptus, as well as KVM, Xen, VirtualBox and VMWare.
 
