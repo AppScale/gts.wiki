@@ -12,16 +12,16 @@ AppScale can deploy on Eucalyptus to provide you with a quick, simple way to run
 Since you will only need to upload the image to Eucalyptus a single time (and won't need it afterwards), we place it in ~/Desktop for now and rename the image for convenience:
 
 ```
-mv appscale1.14.0 ~/Desktop/
-mv ~/Desktop/appscale1.14.0/appscale_image-1.14.0-<uuid>.img ~/Desktop/appscale1.14.0/root.img
+$ mv appscale1.14.0 ~/Desktop/
+$ mv ~/Desktop/appscale1.14.0/appscale_image-1.14.0-<uuid>.img ~/Desktop/appscale1.14.0/root.img
 ```
 
 Adding the AppScale image into Eucalyptus is no different than adding any other image, so our directions for doing so will closely mirror those on the [[Eucalyptus page|http://open.eucalyptus.com/wiki/Documentation]]. Begin by sourcing the "eucarc" file that came with your Eucalyptus admin credentials (if you don't have them, fetch them from "https://your.cloud.server:8443/").
 
 ```
-sudo -s # if you are not root already
-source /root/.euca/eucarc
-cd ~/Desktop
+$ sudo -s # if you are not root already
+# source /root/.euca/eucarc
+# cd ~/Desktop
 ```
 
 Note that you should perform the process that follows only once. If for some reason you need to repeat it, make sure and remove all images from Eucalyptus, and use NEW bucket names for each of the kernel, initrd, and disk image below. Instructions on removing images from Eucalyptus can be found [[here|http://open.eucalyptus.com/wiki/EucalyptusImageManagement_v1.5]].
@@ -31,9 +31,9 @@ Also, Eucalyptus will unload the image you give it to /tmp by default. Therefore
 Upload the kernel image to Eucalyptus (specify "arch" to be "x86_64" and respond with "y" to any "Are you sure" questions):
 
 ```
-euca-bundle-image -i appscale1.14.0/vmlinuz-2.6.32-45-server --kernel true
-euca-upload-bundle -b AS-kernel-x86_64.kern-bucket -m /tmp/vmlinuz-2.6.32-45-server.manifest.xml
-euca-register AS-kernel-x86_64.kern-bucket/vmlinuz-2.6.32-45-server.manifest.xml
+$ euca-bundle-image -i appscale1.14.0/vmlinuz-2.6.32-45-server --kernel true
+$ euca-upload-bundle -b AS-kernel-x86_64.kern-bucket -m /tmp/vmlinuz-2.6.32-45-server.manifest.xml
+$ euca-register AS-kernel-x86_64.kern-bucket/vmlinuz-2.6.32-45-server.manifest.xml
 ```
 
 If your register command returns with a timeout error, the register still continues. You need to deregister the id (use euca-describe-images to obtain this value), before re-running euca-register again. If you continue to get timeout messages, remove your images from Eucalyptus, and restart Eucalyptus on your head node. If problems persist, contact the Eucalyptus team for support.
@@ -48,9 +48,9 @@ IMAGE   eki-C98517F6
 Remember this kernel image id for later use (here it is "eki-C98517F6"). Next, upload your ramdisk image into Eucalyptus:
 
 ```
-euca-bundle-image -i appscale1.14.0/initrd.img-2.6.32-45-server --ramdisk true
-euca-upload-bundle -b AS-initrd-x86_64.kern-bucket -m /tmp/initrd.img-2.6.32-45-server.manifest.xml
-euca-register AS-initrd-x86_64.kern-bucket/initrd.img-2.6.32-45-server.manifest.xml
+$ euca-bundle-image -i appscale1.14.0/initrd.img-2.6.32-45-server --ramdisk true
+$ euca-upload-bundle -b AS-initrd-x86_64.kern-bucket -m /tmp/initrd.img-2.6.32-45-server.manifest.xml
+$ euca-register AS-initrd-x86_64.kern-bucket/initrd.img-2.6.32-45-server.manifest.xml
 ```
 
 Your output should look similar to what you saw when adding in the kernel image, and again we are primarily concerned with the ramdisk image id. Our output on the register command yielded us a ramdisk image eri-16D118E2:
@@ -66,9 +66,9 @@ Finally, upload the disk image into Eucalyptus and note the disk image id you ge
 Use this command to do so:
 
 ```
-euca-bundle-image -i appscale1.14.0/root.img --kernel eki-C98517F6 --ramdisk eri-16D118E2
-euca-upload-bundle -b AS.img-bucket -m /tmp/root.img.manifest.xml
-euca-register AS.img-bucket/root.img.manifest.xml
+$ euca-bundle-image -i appscale1.14.0/root.img --kernel eki-C98517F6 --ramdisk eri-16D118E2
+$ euca-upload-bundle -b AS.img-bucket -m /tmp/root.img.manifest.xml
+$ euca-register AS.img-bucket/root.img.manifest.xml
 ```
 
 Note the disk image id for later use. Below is our sample output, yielding a disk image id emi-CEDD1083:
@@ -89,7 +89,7 @@ You'll need a machine that has the AppScale Tools installed on it to run AppScal
 Begin by creating an AppScale configuration file:
 
 ```
-appscale init cloud
+$ appscale init cloud
 ```
 
 Modify the AppScalefile in your current working directory and indicate that you want to run on Eucalyptus:
@@ -130,7 +130,7 @@ machine: emi-CEDD1083
 Start AppScale by running:
 
 ```
-appscale up
+$ appscale up
 ```
 
 And you should see output resembling the following:
@@ -280,7 +280,7 @@ Status of node at 129.111.179.148:
 You can deploy Google App Engine applications by running:
 
 ```
-appscale deploy ~/path-to-your-app
+$ appscale deploy ~/path-to-your-app
 ```
 
 And you should see output resembling the following:
@@ -308,7 +308,7 @@ See [[Automated Data Persistence]] on persistencing data.
 Shut down your apps and AppScale deployment by running:
 
 ```
-appscale down
+$ appscale down
 ```
 
 and you should see:
