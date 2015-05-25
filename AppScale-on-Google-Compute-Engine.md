@@ -5,18 +5,18 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 ## Step 1: Create an 'Installed' OAuth2.0 Credential
 
 1. Begin by logging into the [[Google Cloud Console|https://cloud.google.com/console/project]]
-1. Select the project ID you want to start with.
-1. Click on "API & auths".
-1. Make sure that Google Compute Engine is set to "ON" in the APIs tab.
-1. Next, click on "Credentials".
-1. Click "CREATE NEW CLIENT ID", and choose "Installed Application" for the Application Type.
-1. Make sure that the Installed Application Type is set to "Other" and click "Create Client ID".
-1. You should see a new entry added called "Client ID for native application".
-1. Click "Download JSON" and note where you download this file. 
+2. Select the project ID you want to start with.
+3. Click on "API & auths".
+4. Make sure that Google Compute Engine is set to "ON" in the APIs tab.
+5. Next, click on "Credentials".
+6. Click "CREATE NEW CLIENT ID", and choose "Installed Application" for the Application Type.
+7. Make sure that the Installed Application Type is set to "Other" and click "Create Client ID".
+8. You should see a new entry added called "Client ID for native application".
+9. Click "Download JSON" and note where you download this file. 
 If you get `Missing property 'redirect_uris' in a client type of 'web'.`, then you have the wrong credentials.
-1. Click on "Consent screen".
-1. Select your email address and type in your project name in the "PRODUCT NAME" field.
-1. Click "SAVE".
+10. Click on "Consent screen".
+11. Select your email address and type in your project name in the "PRODUCT NAME" field.
+12. Click "SAVE".
 
 ## Step 2: Add the AppScale image to your repository
 
@@ -44,46 +44,41 @@ $ gcloud compute images create appscale-2-3-1 --source-uri gs://appscale-images/
 ## Step 4: Configure and start AppScale
 
 In the machine on which the tools are installed, create an AppScale configuration file:
-
 ```
 $ appscale init cloud
 ```
 
 You only need to create this configuration file a single time. Modify the AppScalefile so that only a single virtual machine is used:
-
 ```
 min: 1
 max: 1
 ```
 
 Specify that you want to use Google Compute Engine:
-
 ```
 infrastructure: 'gce'
 ```
 
 Also, indicate that you want to use the AppScale machine image you added:
-
 ```
 machine: 'appscale-2-3-1'
 ```
 
 Make sure that you've selected a valid GCE availability zone:
-
 ```
 zone: 'us-central1-a' # For Google Compute Engine
 ```
 
-Finally, include your credentials:
-
+Set your Project ID (not your Project Name or Project Number):
 ```
-# The Project ID associated with your Google Compute Engine project.
-# Note: Do not use the Project Name or the Project Number.
 project: 'project-id-here'
-
-# Set this to wherever you downloaded your client secrets in Step 1
-client_secrets: '~/my_installed_client_secrets.json'
 ```
+
+Include the location to the client secrets you downloaded in Step 1:
+```
+client_secrets: '~/my-client-secrets.json'
+```
+
 Optionally, use a [static IP](https://developers.google.com/compute/docs/instances-and-network#reservedaddress) if you require one:
 ```
 static_ip: 1.2.3.4
