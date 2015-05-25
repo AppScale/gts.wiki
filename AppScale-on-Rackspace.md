@@ -25,33 +25,50 @@ SSH into your newly created cloud server
      Note: You may also SSH into your server by finding the public IP address and using your terminal to create a secure connection. 
 
 ## Step 3: Building AppScale
-Once the source files have successfully downloaded, start the build process by running:
+Start the build process:
 
 ```
-sudo su
-cd /root
-apt-get update
-wget -O - http://bootstrap.appscale.com | sh
+$ sudo su
+# cd /root
+# wget -O - http://bootstrap.appscale.com | sh
 ```
 
 ## Step 4: Configure and start AppScale
 
-You have successfully installed AppScale on Rackspace! To initialize AppScale navigate to `~/appscale-tools/bin` and execute command `./appscale init cluster` to create your AppScalefile. Edit your AppScalefile with the appropriate configuration variables save and quit. Run command `./appscale up` and AppScale will automatically deploy with the configuration you supplied. 
-
-Next, you can deploy Google App Engine applications by running:
-
+You have successfully installed AppScale on Rackspace! Create an AppScale configuration file:
 ```
-./appscale deploy ~/path-to-your-app
+appscale init cluster
 ```
 
-Navigate on your host machine's browser to this address to interact with your app.
+You only need to create this configuration file a single time. Modify the newly created AppScalefile and specify your instance's private IP:
+```
+ips_layout:
+    controller : your-private-ip
+```
+
+Use the domain name or public IP address of your controller node for login_host:
+```
+login_host: public-domain-name-1
+```
+
+You can now start AppScale:
+```
+$ appscale up
+```
+
+You can deploy Google App Engine applications by running:
+```
+$ appscale deploy ~/path-to-your-app
+```
+
+Navigate on your host machine's browser to the provided address to interact with your app.
 
 ## Step 5: Shutting down AppScale and terminating your instance
 
 Shut down your apps and AppScale deployment by running:
 
 ```
-./appscale down
+$ appscale down
 ```
 
 ## Getting help
