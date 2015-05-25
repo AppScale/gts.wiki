@@ -39,7 +39,7 @@ Of course, be sure to actually test that this works! Build a clean Ubuntu Lucid 
 Begin by creating a directory in AppDB named after your database:
 
 ```
-mkdir appscale/AppDB/mydb
+$ mkdir appscale/AppDB/mydb
 ```
 
 Next, create a file in that directory named "mydb_helper.rb". This Ruby file needs to define the following functions:
@@ -66,7 +66,7 @@ Next, create a file in that directory named "mydb_helper.rb". This Ruby file nee
 Begin by creating an empty "__init__.py" file in your app's interface directory:
 
 ```
-touch appscale/AppDB/mydb/__init__.py
+$ touch appscale/AppDB/mydb/__init__.py
 ```
 
 Next, create a file named "mydb_interface.py" and create a class called "MyDBInterface" that subclasses "AppDBInterface". Be sure to import that interface from [[dbinterface_batch|https://github.com/AppScale/appscale/blob/master/AppDB/dbinterface_batch.py]] and not the older, slower dbinterface. Next, implement the following methods for your database:
