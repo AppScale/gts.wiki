@@ -23,9 +23,9 @@ Also make sure that the VMs can talk to each other over any port. If you're in E
 If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip this step - you've already got AppScale installed! Otherwise, log into each of your virtual machines and run:
 
 ```
-sudo su
-cd /root
-wget -O - http://bootstrap.appscale.com | sh
+$ sudo su
+# cd /root
+# wget -O - http://bootstrap.appscale.com | sh
 ```
 
 to install AppScale from source. Grab a cup of coffee while this runs, as it can take between 20-45 minutes (depending on the speed of your VMs and network).
@@ -35,17 +35,10 @@ to install AppScale from source. Grab a cup of coffee while this runs, as it can
 The AppScale Tools are pre-installed on all AppScale virtual machines in `/root/appscale-tools`. Begin by logging into one of the machines you started up (which we'll refer to as the `master` VM), and create an AppScale configuration file:
 
 ```
-appscale init cluster
+$ appscale init cluster
 ```
 
-You only need to create this configuration file a single time. Modify this file by running:
-
-```
-vi AppScalefile
-```
-
-and put in the four *private* IPs for your four VMs:
-
+You only need to create this configuration file a single time. Modify the newly created AppScalefile and specify the four *private* IPs for your four VMs:
 ```
 ips_layout:
  controller : 192.168.33.10
@@ -53,18 +46,16 @@ ips_layout:
  - 192.168.33.11
  - 192.168.33.12
  - 192.168.33.13
-
-login_host: public-domain-name-1
 ```
 
-where `login_host` points to the public domain name or IP address of your controller node.
-
 If you're running over only one VM, you can leave out the `servers` altogether:
-
 ```
 ips_layout:
  controller : 192.168.33.10
+```
 
+Use the domain name or public IP address of your controller node for login_host:
+```
 login_host: public-domain-name-1
 ```
 
@@ -72,7 +63,7 @@ login_host: public-domain-name-1
 Start AppScale *on the machine you've marked as `controller`* by running:
 
 ```
-appscale up
+$ appscale up
 ```
 
 And you should see output resembling the following:
@@ -105,7 +96,7 @@ If you wish, you can navigate to this URL above to see the status of your AppSca
 You can deploy Google App Engine applications by running:
 
 ```
-appscale deploy ~/path-to-your-app
+$ appscale deploy ~/path-to-your-app
 ```
 
 And you should see output resembling the following:
@@ -131,7 +122,7 @@ Navigate on your host machine's browser to this address to interact with your ap
 Shut down your apps and AppScale deployment by running:
 
 ```
-appscale down
+$ appscale down
 ```
 
 ## Getting Help
