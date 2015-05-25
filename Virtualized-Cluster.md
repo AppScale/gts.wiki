@@ -11,9 +11,9 @@ Begin by launching as many virtual machines as you'd like to use for your AppSca
 If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip this step - you've already got AppScale installed! Otherwise, log into each of your virtual machines (Ubuntu Precise 64-bit) and run:
 
 ```
-sudo su
-cd /root
-wget -O - http://bootstrap.appscale.com | sh
+$ sudo su
+# cd /root
+# wget -O - http://bootstrap.appscale.com | sh
 ```
 
 to install AppScale from source. Grab a cup of coffee while this runs, as it can take between 20-45 minutes (depending on the speed of your VMs and network).
@@ -21,7 +21,7 @@ to install AppScale from source. Grab a cup of coffee while this runs, as it can
 ## Step 3: Deploy AppScale over the VMs
 The AppScale Tools are pre-installed on all AppScale virtual machines in "/root/appscale-tools". Begin by logging into one of the machines you started up (which we'll refer to as the "master" VM), and create an AppScale configuration file:
 ```
-appscale init cluster
+$ appscale init cluster
 ```
 
 You only need to create this configuration file a single time. Modify this file and put in the four IPs for your four VMs:
@@ -46,7 +46,7 @@ ips_layout:
 Start AppScale by running:
 
 ```
-appscale up
+$ appscale up
 ```
 
 And you should see output resembling the following:
@@ -80,7 +80,7 @@ If you wish, you can navigate to this URL above to see the status of your AppSca
 You can deploy Google App Engine applications by running:
 
 ```
-appscale deploy ~/path-to-your-app
+$ appscale deploy ~/path-to-your-app
 ```
 
 And you should see output resembling the following:
@@ -106,12 +106,12 @@ Navigate on your host machine's browser to this address to interact with your ap
 Shut down your apps and AppScale deployment by running:
 
 ```
-appscale down
+$ appscale down
 ```
 
 To remove your data and apps:
 ```
-appscale clean
+$ appscale clean
 ```
 
 ## Getting help
