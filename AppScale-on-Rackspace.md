@@ -37,7 +37,7 @@ $ sudo su
 
 You have successfully installed AppScale on Rackspace! Create an AppScale configuration file:
 ```
-appscale init cluster
+$ appscale init cluster
 ```
 
 You only need to create this configuration file a single time. Modify the newly created AppScalefile and specify your instance's private IP:
