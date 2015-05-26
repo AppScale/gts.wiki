@@ -21,7 +21,7 @@ Nothing special here - whenever you power off VirtualBox machines, your data is 
 Both Amazon EC2 and Eucalyptus provide data persistence across instances in the form of the Elastic Block Store (EBS). Basically, you ask Amazon or Eucalyptus for one EBS volume (disk) per machine in your AppScale deployment, before you start AppScale. Then AppScale will automatically format it (if necessary) and mount it to `/opt/appscale`. Assuming you're on a one node deployment, you begin by creating one new EBS volume:
 
 ```
-ec2-create-volume --size 10 -z us-east-1b
+$ ec2-create-volume --size 10 -z us-east-1b
 # returns a volume id, something like vol-ABCDEFG
 # if in Eucalyptus, use euca-create-volume instead and euca-describe-availability-zones to get your AZ names
 ```
@@ -42,7 +42,7 @@ Then you can run 'appscale up' and 'appscale down' to your heart's content, know
 This is actually the first cloud we implemented with persistent disk support because of the very attractive per-minute instance pricing. This looks similar to our AWS support, but uses Google Compute Engine's Persistent Disks instead of AWS's Elastic Block Store. Like before, begin by creating a persistent disk:
 
 ```
-gcutil adddisk --size_gb=10 --zone=us-central-1a mydisk1
+$ gcutil adddisk --size_gb=10 --zone=us-central-1a mydisk1
 # here, your disk is called mydisk1, instead of vol-ABCDEFG like in AWS
 ```
 
