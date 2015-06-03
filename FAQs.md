@@ -216,7 +216,7 @@ ips_layout :
   master : 192.168.1.2
   zookeeper : 192.168.1.2
   appengine : 192.168.1.3
-  database : 192.168.1.2
+  database : 192.168.1.4
 
 appengine: 8
 ``` 
