@@ -3,7 +3,7 @@ Here is a list of papers, articles, and other materials that were published by t
 * Papers
   * [[AppScale Design and Implementation (2009)|http://www.cs.ucsb.edu/~ckrintz/papers/appscale2009-02TR.pdf]]
   * [[Active Cloud DB: A RESTful Software-as-a-Service for Language Agnostic Access to Distributed Datastores (2010)|http://www.cs.ucsb.edu/~ckrintz/papers/cloudcomp10.pdf]]
-  * [[An Evaluation of Distributed Datastores Usingthe AppScale Cloud Platform (2010)|http://www.cs.ucsb.edu/~ckrintz/papers/cloud10.pdf]]
+  * [[An Evaluation of Distributed Datastores Using the AppScale Cloud Platform (2010)|http://www.cs.ucsb.edu/~ckrintz/papers/cloud10.pdf]]
   * [[Database-Agnostic Transaction Support for Cloud Infrastructures (2011)|http://www.cs.ucsb.edu/~ckrintz/papers/ieeecloud11.pdf]]
   * [[Data and Application Management in an OpenCloud Platform (2012)|http://www.cs.ucsb.edu/research/tech_reports/reports/2013-01.pdf]]
   * [[North by Northwest: Infrastructure Agnostic and Datastore Agnostic Live Migration of Private Cloud Platforms (2012)|https://www.cs.ucsb.edu/~ckrintz/abstracts/hotcloud12.html]]
