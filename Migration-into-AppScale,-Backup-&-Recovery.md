@@ -125,12 +125,12 @@ $> $APPSCALE_HOME/AppServer/appcfg.py upload_data
 ##Doing a backup on AppScale##
 You can take a backup of the source code and data of an application deployed on AppScale by running the following command:
 ```
-$> python $APPSCALE_HOME/AppDB/backup_data.py --app-id APP_ID --source-code
+$> python $APPSCALE_HOME/AppDB/backup/scripts/backup_data.py --app-id APP_ID --source-code
 ```
 
 You can see other options supported by running:
 ```
-$> python $APPSCALE_HOME/AppDB/backup_data.py --help
+$> python $APPSCALE_HOME/AppDB/backup/scripts/backup_data.py --help
 ```
 
 **We strongly advise you to put your application to read only mode before taking a backup to prevent inconsistencies.**
@@ -139,12 +139,12 @@ $> python $APPSCALE_HOME/AppDB/backup_data.py --help
 ##Doing a restore on AppScale##
 You can restore data under the same or a different application already deployed on AppScale by running the following command:
 ```
-$> python $APPSCALE_HOME/AppDB/restore_data.py --app-id APP_ID --backup-dir BACKUP_DIR
+$> python $APPSCALE_HOME/AppDB/backup/scripts/restore_data.py --app-id APP_ID --backup-dir BACKUP_DIR
 ```
 
 You can see other options supported by running:
 ```
-$> python $APPSCALE_HOME/AppDB/restore_data.py --help
+$> python $APPSCALE_HOME/AppDB/backup/scripts/restore_data.py --help
 ```
 
 For a clean restore use the -c flag to delete existing entities for that app ID.
