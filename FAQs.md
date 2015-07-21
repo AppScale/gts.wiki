@@ -5,6 +5,7 @@
 * [Is it possible to update AppScale?](https://github.com/AppScale/appscale/wiki/FAQs#is-it-possible-to-update-appscale)
 * [How do I set the number of replicas of my data?](https://github.com/AppScale/appscale/wiki/FAQs#how-do-i-set-the-number-of-replicas-of-my-data)
 * [How do I set my Flower TaskQueue password?](https://github.com/AppScale/appscale/wiki/FAQs#how-do-i-set-my-flower-taskqueue-password)
+* [How do I set the number of TaskQueue workers?](https://github.com/AppScale/appscale/wiki/FAQs#how-do-i-set-the-number-of-taskqueue-workers)
 * [What is my monit status page password and how do I change it?](https://github.com/AppScale/appscale/wiki/FAQs#what-is-my-monit-status-page-password-and-how-do-i-change-it)
 * [Does AppScale autoscale?](https://github.com/AppScale/appscale/wiki/FAQs#does-appscale-autoscale)
 * [What Linux distribution does AppScale run on?](https://github.com/AppScale/appscale/wiki/FAQs#what-linux-distribution-does-appscale-run-on)
@@ -69,6 +70,9 @@ To change it though edit in your AppScalefile:
 ```
 flower_password: "newpassword"
 ```
+
+### How do I set the number of TaskQueue workers?
+You can set the number of workers processing your tasks on each TaskQueue node by modifying [this line of code](https://github.com/AppScale/appscale/blob/master/AppTaskQueue/tq_config.py#L36) in  /root/appscale/AppTaskQueue/tq_config.py. You will then have to restart the TaskQueue service and redeploy your app to ensure your changes are applied.
 
 ### What is my monit status page password and how do I change it?
 The default username and password are: admin/monit.
