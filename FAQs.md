@@ -76,7 +76,7 @@ You can set the number of workers processing your tasks on each TaskQueue node b
 
 ### What is my monit status page password and how do I change it?
 The default username and password are: admin/monit.
-Edit the /etc/monitrc file on the head node to set your username and password.
+Edit the /etc/monit/monitrc file on the head node to set your username and password.
 
 ### Does AppScale autoscale?
 Yes. It will scale up and down the processes on your node (only if there is CPU available). If the node does not have enough resources to spin up another process, it will vote to spin up another virtual machine. If there is a consensus on scaling up, then a new machine will be added (only in IaaS environments such as GCE and AWS). Once the load has decreased, the processes will slowly be terminated and once a node is no longer running an application, that node will be terminated. 
