@@ -1,5 +1,5 @@
 ##What is Hermes?
-Hermes is an experimental cloud-native platform service that acts as a messenger for your AppScale deployment. It enables remote monitoring and control over private or public AppScale deployments, securely and efficiently. Specifically, Hermes is a standalone service that can reach out of the platform, to a predefined or configurable, external source that is trusted. Hermes queries for requests to perform operations on its internal platform nodes. To enable this, Hermes communicates tasks to other nodes, gathers results, and takes further action if and when needed.
+Hermes is a messenger for your AppScale deployment. It enables remote monitoring and control over private or public AppScale deployments, securely and efficiently. Specifically, Hermes is a standalone service that can reach out of the platform, to a predefined or configurable, external source that is trusted. Hermes queries for requests to perform operations on its internal platform nodes. To enable this, Hermes communicates tasks to other nodes, gathers results, and takes further action if and when needed.
 
 ##Hermes's operations
 ###Backup & Recovery
@@ -9,7 +9,7 @@ One of Hermes’s features is the ability to perform local or remote application
 Hermes was created as a way to perform various operations on an AppScale deployment. Such operations include external platform monitoring at the system and/or the application level, application deployment and management, growing/shrinking platform resources on demand, etc.
 
 ##How to invoke an operation
-A large portion of Hermes’s core functionality is in place but external interfaces are still in the works. Because of that, you can only invoke requests to Hermes, like backup or restore, from within a deployment. Here are a couple of examples :
+A large portion of Hermes’s core functionality is in place but external interfaces are still in the works. Because of that, you can only invoke requests to Hermes, like backup or restore, from within a deployment. Here are a couple of examples:
 
 To start a backup on the local filesystem:
 
