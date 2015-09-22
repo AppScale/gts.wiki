@@ -35,10 +35,10 @@ min: 1
 max: 1
 ```
 
-Also, indicate that you want to use the public AppScale AMI:
+Also, indicate that you want to use the public AppScale AMI (pick one from [here](https://www.appscale.com/downloads)):
 
 ```
-machine: ami-94a0a6fc
+machine: ami-XXXXXXXX
 ```
 
 Optionally, use an [elastic IP](http://aws.amazon.com/articles/1346) if you require one:
@@ -59,12 +59,12 @@ And you should see output resembling the following:
 
 ```
 $ appscale up
-Machine image ami-94a0a6fc does exist
-Starting AppScale 2.3.1 over the ec2 cloud.
+Machine image ami-XXXXXXXX does exist
+Starting AppScale over the ec2 cloud.
 Verifying that keyname appscale-key is not already registered.
 Creating key pair: appscale-key
 Creating security group: appscale-group
-Starting 1 machines with machine id ami-94a0a6fc, with instance type m1.large, keyname appscale-key, in security group appscale-group
+Starting 1 machines with machine id ami-XXXXXXXX, with instance type m1.large, keyname appscale-key, in security group appscale-group
 Using on-demand instances
 Waiting for your instances to start...
 Waiting for your instances to start...
