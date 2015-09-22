@@ -52,7 +52,7 @@ $ appscale up
 And you should see output resembling the following:
 
 ```
-Starting AppScale 2.3.1 over a virtualized cluster.
+Starting AppScale over a virtualized cluster.
 Log in to your head node: ssh -i /Users/you/.appscale/appscale.key root@192.168.33.10
 Head node successfully initialized at 192.168.33.10. It is now starting up cassandra.
 Copying over deployment credentials
