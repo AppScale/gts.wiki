@@ -29,11 +29,7 @@ $ vagrant init appscale/releases
 
 ## Step 4: Configure and start your virtual machine
 
-The "vagrant init" command above creates a "Vagrantfile" in the current directory. 
-
-### Edit the Vagrantfile
-
-We need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open "Vagrantfile" and add the line
+The "vagrant init" command above creates a "Vagrantfile" in the current directory. We need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open "Vagrantfile" and add the line
 
 ```
 config.vm.network :private_network, ip: "192.168.33.10"
@@ -49,21 +45,10 @@ config.vm.provider :virtualbox do |vb|
 end
 ```
 
-### Start the AppScale virtual machine
-
-Start your AppScale virtual machine and ssh into it:
+Start your AppScale virtual machine:
 
 ```
 $ vagrant up
-$ vagrant ssh
-```
-
-You should now be logged in to the virtual machine as the "vagrant" user.
-Change the root user's password on the virtual machine and exit back to your local machine.
-
-```
-$ sudo -s passwd
-$ exit
 ```
 
 ## Step 5: Deploy AppScale over the VM
@@ -99,6 +84,8 @@ Start AppScale by running:
 ```
 $ appscale up
 ```
+
+If it asks you for the machine's root password, use 'vagrant'. You can also change the root password with `vagrant ssh` followed by `sudo -s passwd`.
 
 Verify the output resembles the following:
 
