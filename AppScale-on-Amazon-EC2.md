@@ -35,7 +35,7 @@ min: 1
 max: 1
 ```
 
-Also, indicate that you want to use the public AppScale AMI (pick one from [here](https://www.appscale.com/downloads)):
+Also, indicate that you want to use the public AppScale AMI (pick one from [here](http://www.appscale.com/downloads)):
 
 ```
 machine: ami-XXXXXXXX
