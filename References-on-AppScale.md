@@ -8,7 +8,7 @@ Here is a list of papers, articles, and other materials that were published by t
   * [[Data and Application Management in an OpenCloud Platform (2012)|http://www.cs.ucsb.edu/research/tech_reports/reports/2013-01.pdf]]
   * [[North by Northwest: Infrastructure Agnostic and Datastore Agnostic Live Migration of Private Cloud Platforms (2012)|https://www.cs.ucsb.edu/~ckrintz/abstracts/hotcloud12.html]]
   * [[Hybrid Cloud Support for Large Scale Analytics and Web Processing (2012)|https://www.cs.ucsb.edu/~ckrintz/abstracts/webapps12.html]]
-  * [[Supporting Placement and Data Consistency Strategiesusing Hybrid Clouds (2012)|https://www.cs.ucsb.edu/~ckrintz/papers/aerospace12.pdf]]
+  * [[Supporting Placement and Data Consistency Strategies using Hybrid Clouds (2012)|https://www.cs.ucsb.edu/~ckrintz/papers/aerospace12.pdf]]
 
 * Book chapter
   * [[AppScale: Open-Source Platform-as-a-Service (2012)|http://www.igi-global.com/chapter/appscale-open-source-platform-service/62370]]
