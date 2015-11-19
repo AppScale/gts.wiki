@@ -6,7 +6,7 @@ Get AppScale up and running in 3 steps:
 * [FastStart on Google Compute Engine](http://www.appscale.com/get-started/appscale-faststart-on-google-compute-engine/)
 * [FastStart on Amazon EC2](http://www.appscale.com/get-started/appscale-faststart-on-ec2/)
 
-## Deploy AppScale on Premise
+## Deploy AppScale on Premises
 * [[VirtualBox|AppScale-on-VirtualBox]] (Recommended)
 * [[KVM|AppScale-on-KVM]]
 * [[Eucalyptus|AppScale-on-Eucalyptus]]
