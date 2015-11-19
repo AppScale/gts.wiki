@@ -1,10 +1,15 @@
 # Deploying AppScale on Virtualized Clusters
 
-AppScale can deploy on virtualized clusters to provide you with an alternative to running over clouds. Follow the directions below to deploy AppScale on four nodes in a virtualized cluster.
+AppScale can deploy on virtualized clusters to provide you with more flexibility and control over your deployments. Follow the directions below to deploy AppScale on four nodes in a virtualized cluster.
 
 ## Step 1: Start your virtual machines
 
-Begin by launching as many virtual machines as you'd like to use for your AppScale deployment. Be sure to note their IP addresses (which you can get by running "ifconfig"). Also be sure that you know what the root password to each VM is (which you can set by running "passwd").
+Start by launching the VMs (four in this example).
+
+If you're running this on a public cloud you need to ensure that all ports are open for your instances; AppScale will configure its own firewall.
+Next, take note of the public and private IP addresses, which you can get by running "ifconfig" on each VM.
+
+Finally, be sure that you know what the root password to each VM is, which you can set by running "passwd". If you're running this on a public cloud, such as AWS or GCE, you'll need to set up password-less SSH among the VMs.
 
 ## Step 2: Install AppScale if necessary
 
@@ -19,38 +24,38 @@ $ sudo su
 to install AppScale from source. Grab a cup of coffee while this runs, as it can take between 20-45 minutes (depending on the speed of your VMs and network).
 
 ## Step 3: Deploy AppScale over the VMs
-The AppScale Tools are pre-installed on all AppScale virtual machines in "/root/appscale-tools". Begin by logging into one of the machines you started up (which we'll refer to as the "master" VM), and create an AppScale configuration file (the so-called AppScalefile):
+Log into one of the machines you started up, which we'll refer to as the head node or master VM, and create the AppScale configuration file ("AppScalefile") with the following command:
 ```
 $ appscale init cluster
 ```
 
-You only need to create this configuration file a single time. Modify this file and put in the four IPs for your four VMs:
-
+You only need to create this configuration file once.
+Modify this file and put in the four public IPs for your four VMs.
 ```
 ips_layout:
- controller : 192.168.33.10
- servers:
- - 192.168.33.11
- - 192.168.33.12
- - 192.168.33.13
+  master : 192.168.1.2
+  appengine : 192.168.1.3
+  database : 192.168.1.4
+  zookeeper : 192.168.1.5
 ```
 
-If you're running over only one VM, you can leave out the "servers" altogether:
-
+If the output of "ifconfig" does not show the public IP of each instance then you'll need to put the private IPs in the ips_layout section and add another line in the AppScalefile with the public IP of the head node, like so:
 ```
 ips_layout:
- controller : 192.168.33.10
+  master : 10.0.2.2
+  appengine : 10.0.2.3
+  database : 10.0.2.4
+  zookeeper : 10.0.2.5
+login : 192.168.1.2
 ```
 
 ### Start AppScale
 Start AppScale by running:
-
 ```
 $ appscale up
 ```
 
 And you should see output resembling the following:
-
 ```
 Starting AppScale over a virtualized cluster.
 Log in to your head node: ssh -i /Users/you/.appscale/appscale.key root@192.168.33.10
