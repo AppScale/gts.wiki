@@ -2,6 +2,8 @@
 
 AppScale can deploy on virtualized clusters to provide you with more flexibility and control over your deployments. Follow the directions below to deploy AppScale on four nodes in a virtualized cluster.
 
+For a detailed write-up on AppScale component placement, click [here](https://github.com/AppScale/appscale/wiki/Distributed-Deployment).
+
 ## Step 1: Start your virtual machines
 
 Start by launching the VMs (four in this example).
