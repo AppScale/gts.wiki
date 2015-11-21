@@ -17,24 +17,6 @@ In order to host your applications, AppScale employs the following components:
 -  **TaskQueue**: Implements Task Queue API support via the RabbitMQ message bus service and celery scheduling service.
 -  **Open**: The machine runs nothing by default, but the shadow machine can dynamically take over this node to use it as needed.
 
-## What happens by default?
-
-The default deployment employs an `ips_layout' in your AppScalefile that resembles the following:
-
-```
-controller: 192.168.1.2
-servers: 
-- 192.168.1.3
-- 192.168.1.4
-- 192.168.1.5
-```
-
-This deployment employs a `controller` and a number of `servers`. These "aggregate roles" each run a number of roles in the system:
-
--   **Controller**: Shadow, database, login, and ZooKeeper
--   **Servers**: App Engine and database
--   **Master** (not shown here): Shadow and ZooKeeper
-
 ## How do I specify where they run?
 
 Change your `ips_layout' to specify exactly what machines should run which services in your deployment. Here's an example:
@@ -48,7 +30,7 @@ database:
 - 192.168.1.5
 ```
 
-Also, as no machine has been specified as the `login` node, the `master` node automatically takes up this role. Therefore, one node (192.168.1.2) routes users to their App Engine applications, hosted at 192.168.1.3 and 192.168.1.4. Furthermore, in this deployment, these nodes only host App Engine applications, and not also databases as was the case in the standard deployment. Finally, one machine (192.168.1.5) hosts the database in the system. 
+Also, as no machine has been specified as the `login` node, the `master` node automatically takes up this role. Therefore, one node (192.168.1.2) routes users to their App Engine applications, hosted at 192.168.1.3 and 192.168.1.4. Finally, one machine (192.168.1.5) hosts the database in the system. 
 
 Let's look at another example:
 
@@ -64,22 +46,24 @@ login:
 - 192.168.1.5
 ```
 
-In this example, one node (192.168.1.5) routes users to their App Engine applications and performs no other functions. Two nodes (192.168.1.3 and 192.168.1.4) host App Engine applications and host the chosen database. Finally, one node (192.168.1.2) queries the other nodes in the system to ensure they are running properly and handles transactions via ZooKeeper.
+In this example, one node (192.168.1.5) routes users to their App Engine applications and performs no other functions. Two nodes (192.168.1.3 and 192.168.1.4) host App Engine applications and host the chosen database. Finally, the master node (192.168.1.2) queries the other nodes in the system to ensure they are running properly and handles transactions via ZooKeeper.
+
+## Aggregate roles
+```
+controller: 192.168.1.2
+servers: 
+- 192.168.1.3
+- 192.168.1.4
+- 192.168.1.5
+```
+This deployment employs a `controller` and a number of `servers`. These "aggregate roles" each run a number of roles in the system:
+-   **Controller**: Shadow, database, login, and ZooKeeper
+-   **Servers**: App Engine and database
+-   **Master** (not shown here): Shadow and ZooKeeper
 
 ## Using Placement Support in Cloud Deployments
 
-But how do you use this placement support in Eucalyptus and Amazon EC2? It's simple - just replace each of the IPs in your `ips_layout` with `node-X` (where `X` is an integer). Here's an example using the standard deployment:
-
-```
-controller: node-1
-servers: 
-- node-2
-- node-3
-- node-4
-```
-
-And here's the second example again, but modified for use on cloud infrastructures:
-
+But how do you use this placement support in public cloud mode? It's simple - just replace each of the IPs in your `ips_layout` with `node-X` (where `X` is an integer). Here's an example:
 ```
 master: node-1
 appengine:
@@ -89,7 +73,7 @@ database:
 - node-4
 ```
 
-And for completeness, here's the third example once more:
+And for completeness, here's the second example once more:
 
 ```
 master: node-1
@@ -109,7 +93,7 @@ Some databases (Cassandra) run in a peer-to-peer fashion, so all database nodes 
 
 ## Impact of Placement Support on Performance and Fault Tolerance
 
-As AppScale is designed to be a platform for experimentation, this support allows cloud administrators to possibly gain better performance (or worse performance) as well as more or less fault tolerance in their system. Let's examine this through a familiar example:
+Component placement in AppScale deployments can possible offer better (or worse) performance and/or fault tolerance. Let's examine this fact through a familiar example:
 
 ```
 master: node-1
@@ -122,8 +106,7 @@ database:
 
 Here, performance is likely to be better under lower load due to having only one database - many of the internal agreement protocols are vastly simplified when only one node is involved. However, this node is now a single-point-of-failure in the system - if it goes down, users won't be able to read or write data.
 
-Let's look at another familiar example, the default deployment:
-
+Let's look at another familiar example:
 ```
 controller: node-1
 servers: 
@@ -132,7 +115,7 @@ servers:
 - node-4
 ```
 
-This deployment gives us four database nodes (one for each node in the system) and three App Engine nodes - giving us vastly better fault tolerance than in the previous deployment. Of course, this is only with respect to App Engine nodes and database nodes - the `shadow` (specified as `master` in the previous example and `controller` in this example) is still a single-point-of-failure. Ongoing work is looking to alleviate this problem.
+This deployment gives us four database nodes (one for each node in the system) and three App Engine nodes - giving us vastly better fault tolerance than in the previous deployment.
 
 ## Conclusion
 
