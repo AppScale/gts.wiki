@@ -37,7 +37,7 @@ config.vm.network :private_network, ip: "192.168.33.10"
 
 which will set your VM's network to 192.168.33.10. 
 
-Also, edit the Vagrantfile to use 3 GB of memory:
+Also, edit the Vagrantfile to use at least 3 GB of memory:
 
 ```
 config.vm.provider :virtualbox do |vb|
@@ -55,7 +55,7 @@ $ vagrant up
 
 Make sure you have the AppScale tools installed on your local machine. 
 
-If you don't, [[install the AppScale tools before proceeding|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]. Alternatively, the tools are pre-installed on all AppScale virtual machines in "/root/appscale-tools". Begin by creating an AppScale configuration file:
+If you don't, [[install the AppScale tools before proceeding|https://github.com/AppScale/appscale-tools/wiki/Installing-the-AppScale-Tools]]. Alternatively, the tools are pre-installed on all AppScale virtual machines in "/root/appscale-tools" and can be used from within the VM. Begin by creating an AppScale configuration file:
 
 ### Create an AppScalefile
 
@@ -63,7 +63,7 @@ If you don't, [[install the AppScale tools before proceeding|https://github.com/
 $ appscale init cluster
 ```
 
-You only need to create this configuration file a single time. 
+You only need to create this configuration file once. 
 
 ### Modify the AppScalefile
 
@@ -115,25 +115,26 @@ You can navigate to this URL above to see the status of your AppScale deployment
 
 ### Deploy an app
 
-You can deploy Google App Engine applications by running:
+You can deploy App Engine applications by running:
 
 ```
 $ appscale deploy ~/path-to-your-app
 ```
+If you wish to deploy a Java app, you need to provide the path to the exploded WAR directory.
 
 And you should see output resembling the following:
 ```
-This AppScale instance is linked to an e-mail address giving it administrator privileges.
-...
-Done starting up AppScale, now in heartbeat mode
-
-Uploading guestbook...
-We have reserved the name guestbook for your application.
-Creating remote directory to copy app into
-Copying over app
-Updating AppController
-Please wait for your app to start up.
-
+Uploading initial version of app guestbook27
+We are uploading a new version of your app.
+Ignoring .pyc files
+Tarring application
+Copying over application
+Please wait for your app to start serving.
+Waiting 1 second(s) to check on application...
+Waiting 2 second(s) to check on application...
+Waiting 4 second(s) to check on application...
+Waiting 8 second(s) to check on application...
+Waiting 16 second(s) to check on application...
 Your app can be reached at the following URL: http://192.168.33.10:8080
 ```
 
@@ -147,7 +148,7 @@ Shut down your apps and AppScale deployment by running:
 $ appscale down
 ```
 
-To remove your data and apps:
+To delete your data and apps:
 
 ```
 $ appscale clean
