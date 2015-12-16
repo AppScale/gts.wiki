@@ -20,7 +20,8 @@ If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip t
 ```
 $ sudo su
 # cd /root
-# wget -O - http://bootstrap.appscale.com | sh
+# curl -Lo bootstrap.sh http://bootstrap.appscale.com
+# bash bootstrap.sh
 ```
 
 to install AppScale from source. Grab a cup of coffee while this runs, as it can take between 20-45 minutes (depending on the speed of your VMs and network).
