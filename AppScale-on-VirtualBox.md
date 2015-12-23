@@ -29,24 +29,12 @@ $ vagrant init appscale/releases
 
 ## Step 4: Configure and start your virtual machine
 
-The "vagrant init" command above creates a "Vagrantfile" in the current directory. We need to modify this file to give our VM an IP address that our host machine can access it on. To do this, open "Vagrantfile" and add the line
-
+Download a pre-configured Vagrantfile:
 ```
-config.vm.network :private_network, ip: "192.168.33.10"
-```
-
-which will set your VM's network to 192.168.33.10. 
-
-Also, edit the Vagrantfile to use at least 3 GB of memory:
-
-```
-config.vm.provider :virtualbox do |vb|
-  vb.customize ["modifyvm", :id, "--memory", "3072"]
-end
+$ wget -O Vagrantfile https://s3.amazonaws.com/appscale_CDN/files/Vagrantfile_template
 ```
 
 Start your AppScale virtual machine:
-
 ```
 $ vagrant up
 ```
