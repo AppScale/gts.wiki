@@ -28,7 +28,7 @@ Test to make sure gcloud is configured properly:
 $ gcloud compute instances list
 ```
 
-Next, add the AppScale image to your image repository (pick one from [downloads](http://downloads.appscale.com)):
+Next, add the AppScale image to your image repository. You can find a link to the latest GCE Image [here](https://github.com/AppScale/appscale/releases/latest):
 
 ```
 $ gcloud compute images create appscale-X-Y-Z --source-uri <Public GCE Image URI>
