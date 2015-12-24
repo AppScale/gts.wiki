@@ -1,6 +1,6 @@
 # Deploying AppScale on KVM
 
-You can download the latest AppScale KVM image [here](http://www.appscale.com/community/downloads/).
+You can download the latest AppScale KVM image [here](https://github.com/AppScale/appscale/releases/latest).
 
 There are many front-end tools you can use to manage your KVM instances. If you wish to simply use QEMU, the following should work:
 
