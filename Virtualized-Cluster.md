@@ -15,7 +15,7 @@ Finally, be sure that you know what the root password to each VM is, which you c
 
 ## Step 2: Install AppScale if necessary
 
-If you're using a [[pre-built AppScale VM|http://download.appscale.com]], skip this step - you've already got AppScale installed! Otherwise, log into each of your virtual machines (Ubuntu Precise 64-bit) and run:
+If you're using a [pre-built AppScale VM](https://github.com/AppScale/appscale/releases/latest), skip this step - you've already got AppScale installed! Otherwise, log into each of your virtual machines (Ubuntu Precise 64-bit) and run:
 
 ```
 $ sudo su
