@@ -117,7 +117,7 @@ Datastore operations occur very similarly as before, but now, instead of there b
 /appscale/apps/appid/txn_ids/tx001/lock_list_path
 ```
 
-Like before, if the lock path doesn't exist (which it doesn't for the first operation), then we create it and set its value to the entity group we're operating on. If the lock path does exist, we look at its value and see if it's the same as the entity group we're operating on. If it is, we have the entity group locked and can safely operate on it. If it isn't the same, then we look at the `is_xg` node we set earlier. If it doesn't exist, we're not in a XG transaction and this isn't allowed, so we abort. If it does exist and is set to True, then we are in an XG transaction. We then look at the number of locks in the lock list and see how many locks have been acquired (Google App Engine limits you to 5 locks for XG transactions). If acquiring this lock would push us over the limit, we abort the transaction. Otherwise, we add it to the lock list and write the new list back to ZooKeeper.
+Like before, if the lock path doesn't exist (which it doesn't for the first operation), then we create it and set its value to the entity group we're operating on. If the lock path does exist, we look at its value and see if it's the same as the entity group we're operating on. If it is, we have the entity group locked and can safely operate on it. If it isn't the same, then we look at the `is_xg` node we set earlier. If it doesn't exist, we're not in a XG transaction and this isn't allowed, so we abort. If it does exist and is set to True, then we are in an XG transaction. We then look at the number of locks in the lock list and see how many locks have been acquired (Google App Engine limits you to 25 locks for XG transactions). If acquiring this lock would push us over the limit, we abort the transaction. Otherwise, we add it to the lock list and write the new list back to ZooKeeper.
 
 In our comment example, the first `get_by_key_name` will call `get`, which causes the lock path to be created and set to `key1`. When the first `put` happens, we look at the lock list path, see that it exists and is set to `key1`, and thus proceed with the `put` operation. When the second `get_by_key_name` happens, we see that our entity group `key2` isn't in the lock list, but since `xg=True` is set, that's ok and we add `key2` to the lock list and proceed. The second `put` occurs, and we see that `key2` is in the lock list, so we proceed.
 
@@ -127,10 +127,10 @@ This step is also similar to the non-XG version, but here, instead of deleting t
 
 ## Conclusion
 
-So that's a quick writeup on how transactions work in AppScale. For the adventurous who are looking to operate on more than 5 entity groups at a time, check out `appscale/AppDB/zkappscale/zktransaction.py` and look for:
+So that's a quick writeup on how transactions work in AppScale. For the adventurous who are looking to operate on more than 25 entity groups at a time, check out `appscale/AppDB/zkappscale/zktransaction.py` and look for:
 
 ```
-MAX_GROUPS_FOR_XG = 5
+MAX_GROUPS_FOR_XG = 25
 ```
 
 and change that to your heart's content :)
