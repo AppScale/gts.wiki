@@ -14,5 +14,7 @@ AppScale executes automatically over public clouds such as Google Compute Engine
 * [[OpenStack and CloudStack|AppScale-on-Cloud-as-Cluster]]
 * [[Rackspace|AppScale-on-Rackspace]]
 
-## Deploy AppScale anywhere (our all-time favorite)
+## Deploy AppScale anywhere
 * [[Virtualized Cluster|Virtualized-Cluster]]
+* [[Installing AppScale from source|Installing-AppScale-from-source-on-GitHub]]
+* [[AppScale on Raspberry Pi 2|Installing-AppScale-on-Raspberry-Pi-2]]
