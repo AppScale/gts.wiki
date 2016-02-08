@@ -29,9 +29,6 @@ AppScale is developed and maintained by AppScale Systems, Inc., based in Santa B
 * [[Autoscaling Triggers]]
 * [[Performance Tuning]]
 
-## Building AppScale Virtual Machine Images
-* [[Installing AppScale from source on GitHub]]
-
 ## Advanced Topics
 * [[Using Spot Instances in EC2]]
 * [[How AppScale implements the Google App Engine APIs]]
