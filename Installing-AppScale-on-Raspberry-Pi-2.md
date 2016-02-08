@@ -119,7 +119,7 @@ This should result in an Ubuntu system that is 16Gb large with cURL installed.
 
 Instructions for installing AppScale on a Linux machine are provided at:
 
-https://github.com/lmandres/appscale-raspberry-pi/wiki/Virtualized-Cluster
+https://github.com/AppScale/appscale/wiki/Virtualized-Cluster
 
 However, this installation will break.  Instead, we will do an initial install of AppScale using the instruction to install onto a Virtualized Cluster, then running a modified script which includes patches to allow the AppScale installation to run to completion.  Issue the following commands:
 
