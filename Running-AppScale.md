@@ -16,5 +16,5 @@ AppScale executes automatically over public clouds such as Google Compute Engine
 
 ## Deploy AppScale anywhere
 * [[Virtualized Cluster|Virtualized-Cluster]]
-* [[Installing AppScale from source|Installing-AppScale-from-source-on-GitHub]]
+* [[Installing AppScale from source|Installing-AppScale-from-source]]
 * [[AppScale on Raspberry Pi 2|Installing-AppScale-on-Raspberry-Pi-2]]
