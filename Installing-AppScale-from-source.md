@@ -2,7 +2,8 @@ In a clean **64-bit Ubuntu Precise** virtual machine, begin by running the follo
 ```
 sudo su
 export HOME=/root
-wget -O - http://bootstrap.appscale.com | sh
+wget -O bootstrap.sh http://bootstrap.appscale.com
+bash bootstrap.sh
 ```
 The AppScale bootstrap script installs git and clones AppScale and AppScale Tools repos.
 It then installs AppScale and AppScale Tools by executing the build scripts for each.
