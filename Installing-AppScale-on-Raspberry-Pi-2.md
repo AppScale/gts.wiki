@@ -6,7 +6,7 @@ This page provides instructions on installing AppScale onto a Raspberry Pi 2 sin
 
 This installation will require the following items:
 * A Raspberry Pi 2 single-board computer
-* A MicroSD memory card with at least 16 Gb of memory
+* A MicroSD memory card with at least 16 GB of memory
 * A way to communicate with the shell terminal of the Raspberry Pi 2
     * A USB keyboard
     * A screen that connects to the HDMI port on the Raspberry Pi 2
@@ -85,7 +85,7 @@ Initially, on the Ubuntu install for Raspberry Pi 2, the username and password a
     * Login: ubuntu
     * Password: ubuntu
 
-Next, you will need to expand the filesystem.  Initially, the filesystem image is around 2Gb.  Since these instructions assume that you are using a 16Gb MicroSD card or larger, we assume that the filesystem needs to be expanded.  Instructions on expanding the filesystem can be found at:
+Next, you will need to expand the filesystem.  Initially, the filesystem image is around 2GB.  Since these instructions assume that you are using a 16GB MicroSD card or larger, we assume that the filesystem needs to be expanded.  Instructions on expanding the filesystem can be found at:
 
 https://wiki.ubuntu.com/ARM/RaspberryPi#Download
 
@@ -106,14 +106,14 @@ Once you have logged in again, enter the following command:
 $ sudo resize2fs /dev/mmcblk0p2
 ```
 
-Next, you will need to update the apt-get repository and install curl by issuing the following commands:
+Next, you will need to update the apt-get repository and install cURL and Git by issuing the following commands:
 
 ```
 $ sudo apt-get update
-$ sudo apt-get install curl
+$ sudo apt-get install curl git
 ```
 
-This should result in an Ubuntu system that is 16Gb large with cURL installed.
+This should result in an Ubuntu system that is 16GB large with cURL and Git installed.
 
 ### Installing AppScale
 
@@ -130,10 +130,10 @@ $ sudo su
 # bash bootstrap.sh
 ```
 
-These commands log the root user into the command shell, and allows it to download the AppScale bootstrap install scripts into the /root directory.  During installation of the "bootstrap.sh" script, the script will fail.  At this point, the "reinstall_script.sh" script will take over the rest of the installation.  Enter the following commands:
+These commands log the root user into the command shell, and allows it to download the AppScale bootstrap install scripts into the /root directory.  During installation of the "bootstrap.sh" script, the script will fail.  At this point, the "raspi-bootstrap.sh" script will take over the rest of the installation.  Enter the following commands:
 
 ```
-# curl -Lo reinstall_script.sh https://raw.githubusercontent.com/lmandres/appscale-raspberry-pi/master/reinstall_script.sh
+# wget https://raw.githubusercontent.com/lmandres/appscale-raspberry-pi/master/raspi-bootstrap.sh
 # bash reinstall_script.sh
 ```
 
