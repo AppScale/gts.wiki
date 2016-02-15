@@ -134,7 +134,7 @@ These commands log the root user into the command shell, and allows it to downlo
 
 ```
 # wget https://raw.githubusercontent.com/lmandres/appscale-raspberry-pi/master/raspi-bootstrap.sh
-# bash reinstall_script.sh
+# bash raspi-bootstrap.sh
 ```
 
 ### Activating SSH Login for Root
