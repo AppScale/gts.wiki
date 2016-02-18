@@ -127,15 +127,10 @@ However, this installation will break.  Instead, we will do an initial install o
 $ sudo su
 # cd /root
 # curl -Lo bootstrap.sh http://bootstrap.appscale.com
-# bash bootstrap.sh
+# bash bootstrap.sh --tag dev
 ```
 
-These commands log the root user into the command shell, and allows it to download the AppScale bootstrap install scripts into the /root directory.  During installation of the "bootstrap.sh" script, the script will fail.  At this point, the "raspi-bootstrap.sh" script will take over the rest of the installation.  Enter the following commands:
-
-```
-# wget https://raw.githubusercontent.com/lmandres/appscale-raspberry-pi/master/raspi-bootstrap.sh
-# bash raspi-bootstrap.sh
-```
+These commands log the root user into the command shell, and allows it to download the AppScale bootstrap install scripts into the /root directory.  The changes to install AppScale onto Raspberry Pi are available in the "dev" release, specified with the "--tag" option.
 
 ### Activating SSH Login for Root
 
