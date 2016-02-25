@@ -1,6 +1,6 @@
 #### Contributions are gladly welcomed for AppScale. Here's the process to follow when making contributions:
 
-1. Find an issue [[(from this backlog list)|https://trello.com/b/ylaFFQ7C/engineering-current-sprint]] that we currently aren't working on and that you want to take on. Create an account, assign it to yourself, and drag it to "In Progress". Feel free to ask us on #appscale on freenode.net if any of the issues there are unclear.
+1. Hit us up on IRC to discuss potential topics
 2. Clone down your fork
 3. Create a thoughtfully named topic branch to contain your change
 4. Hack away
