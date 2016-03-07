@@ -168,7 +168,7 @@ Yes. We generate statistics about namespaces and kinds once a day. Or you can st
 Mostly Python. The controller is written in Ruby which we want to port to Python. There is also some Java, PHP, and Go.
 
 ### How do I deploy updates to the AppScale core code without building a new VM?
-In you AppScalefile put in a "scp: ~/location_to_your_appscale_dir". Now this will be rsynced to all nodes in your AppScale deployment. If you change the build script (changing underlying technologies), you can still have the nodes run custom commands on boot using "user_commands" in your AppScalefile. 
+In your AppScalefile put in a "scp: ~/location_to_your_appscale_dir". Now this will be rsynced to all nodes in your AppScale deployment. If you change the build script (changing underlying technologies), you can still have the nodes run custom commands on boot using "user_commands" in your AppScalefile. 
 
 Example:
 ```
