@@ -35,6 +35,7 @@
 * [Can I change the default testing username and password?](https://github.com/AppScale/appscale/wiki/FAQs#can-i-change-the-default-testing-username-and-password)
 * [TaskQueue tasks seem to not being run. What do I do?](https://github.com/AppScale/appscale/wiki/FAQs#taskqueue-tasks-seem-to-not-being-run-what-do-i-do)
 * [ZooKeeper is taking up a lot of disk space. What do I do?](https://github.com/AppScale/appscale/wiki/FAQs#zookeeper-is-taking-up-a-lot-of-disk-space-what-do-i-do)
+* [How do I enable the datastore viewer?](https://github.com/AppScale/appscale/wiki/FAQs#how-do-i-enable-the-datastore-viewer)
 * [Can I get commercial support?](https://github.com/AppScale/appscale/wiki/FAQs#can-i-get-commercial-support)
 * [Something is broken. How do I fix it?](https://github.com/AppScale/appscale/wiki/FAQs#something-is-broken-how-do-i-fix-it)
 * [AppScale sucks. Make it better!](https://github.com/AppScale/appscale/wiki/FAQs#appscale-sucks-make-it-better)
@@ -295,6 +296,16 @@ You may want to add the following in as a cron job to clean up disk space:
 bash /root/appscale/scripts/zookeeper_cleanup.sh
 ```
 Check /opt/appscale/zookeeper size. It should have reduced a good deal in size.
+
+### How do I enable the datastore viewer?
+You can use the the `/root/appscale/scripts/enable-datastore-viewer.sh` script.
+
+**Do not use this script in production because it will expose your app's data to a publicly accessible location.** If you need something like this in production, you can manually add the needed changes along with additional restrictions (such as only allowing a single IP address) in `/etc/nginx/sites-enabled/your-app-id.conf`.
+
+Since the script is for testing purposes, it assumes that you are on a single-node deployment. If this is not the case, you'll need to forward the admin port from one of the AppServers on another node to the head node.
+```
+ssh -L 30000:localhost:30000 your-app-engine-node -N
+```
 
 ### Can I get commercial support?
 Yes. Contact us at support@appscale.com.
