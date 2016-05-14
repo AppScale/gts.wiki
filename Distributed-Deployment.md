@@ -9,13 +9,11 @@ For a list of the deployments that we fully support and thus test as part of our
 In order to host your applications, AppScale employs the following components:
 
 -  **App Engine**: Our modified version of the non-scalable Google App Engine SDKs that adds in the ability to store data to and retrieve data from databases that support the Google Datastore API. Throughout this document, **we use the phrases "App Engine" and "AppServer" interchangeably** - this is because internally our modified version of the App Engine SDK is called the AppServer.
--  **Database**: Runs all the services needed to host the chosen database.
+-  **Database**: Runs all the services needed to host the database.
 -  **Memcache**: Provides caching support for App Engine applications.
 -  **Login**: The primary machine that is used to route users to their Google App Engine applications. 
--  **ZooKeeper**: Hosts metadata needed to implement database-agnostic transaction support.
--  **Shadow**: Queries the other nodes in the system to record their state and ensure that they are still running all the services they are supposed to be running.
--  **TaskQueue**: Implements Task Queue API support via the RabbitMQ message bus service and celery scheduling service.
--  **Open**: The machine runs nothing by default, but the shadow machine can dynamically take over this node to use it as needed.
+-  **ZooKeeper**: Hosts metadata needed to implement database-agnostic transaction support and information about the deployment.
+-  **TaskQueue**: Implements Task Queue API support via the RabbitMQ message bus service and Celery scheduling service.
 
 ## How do I specify where they run?
 
@@ -57,9 +55,8 @@ servers:
 - 192.168.1.5
 ```
 This deployment employs a `controller` and a number of `servers`. These "aggregate roles" each run a number of roles in the system:
--   **Controller**: Shadow, database, login, and ZooKeeper
+-   **Controller**: database, login, and ZooKeeper
 -   **Servers**: App Engine and database
--   **Master** (not shown here): Shadow and ZooKeeper
 
 ## Using Placement Support in Cloud Deployments
 
@@ -87,13 +84,9 @@ login:
 - node-4
 ```
 
-# A Note About Databases
-
-Some databases (Cassandra) run in a peer-to-peer fashion, so all database nodes are considered equal. But others employ some type of master-slave relationship - how then do we specify which node is the database master and which are the database slaves? That's simple - **the first database node specified is always the database master.**
-
 ## Impact of Placement Support on Performance and Fault Tolerance
 
-Component placement in AppScale deployments can possible offer better (or worse) performance and/or fault tolerance. Let's examine this fact through a familiar example:
+Component placement in AppScale deployments can possibly offer better (or worse) performance and/or fault tolerance. Let's examine this fact through a familiar example:
 
 ```
 master: node-1
@@ -119,4 +112,4 @@ This deployment gives us four database nodes (one for each node in the system) a
 
 ## Conclusion
 
-This document outlines a number of ways by which cloud administrators can manually specify where AppScale's critical services should run. Explore the various deployment options that are now available, let us know what you're using, and enjoy!
+This document outlines a number of ways by which cloud administrators can manually specify where AppScale's critical services should run. Explore the various deployment options that are now available, and let us know what you're using!
