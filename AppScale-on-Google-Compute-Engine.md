@@ -6,14 +6,17 @@ AppScale can deploy on Google Compute Engine to provide you with a quick, simple
 
 1. Begin by logging into the [[Google Developers Console|https://console.developers.google.com/]]
 2. Select the project ID you want to start with.
-3. Click on "APIs & auth".
-4. Make sure that Google Compute Engine is enabled in the APIs section.
-5. Next, open the Credentials section.
-6. Click "Add credentials" and choose "OAuth 2.0 client ID".
-7. Set the Application type to "Other". It may ask you to configure a consent screen before completing this step.
-8. Download your newly created client ID and note where you save this JSON file.
+3. Navigate to the **API Manager**.
+4. Next, go to the **Credentials** section.
+6. Click **Create credentials** and choose _OAuth client ID_.
+7. Set the Application type to _Other_. It may ask you to configure a consent screen before completing this step.
+8. Download your newly created OAuth 2.0 client ID and note where you saved this JSON file.
 
 ## Step 2: Add the AppScale image to your repository
+
+1. Via the [[GCP web console|https://www.appscale.com/faqs/#gce-latest-image]]
+
+2. Via the CLI:
 
 [[Install gcloud|https://cloud.google.com/compute/docs/gcloud-compute/]] and confirm that you are able to communicate with Google Compute Engine. Set your login credentials:
 
@@ -28,7 +31,7 @@ Test to make sure gcloud is configured properly:
 $ gcloud compute instances list
 ```
 
-Next, add the AppScale image to your image repository. You can find a link to the latest GCE Image [here](https://github.com/AppScale/appscale/releases/latest):
+Next, add the AppScale image to your image repository. You can find a link to the latest GCE Image [here](https://storage.googleapis.com/appscale-images/latest/appscale.tar.gz):
 
 ```
 $ gcloud compute images create appscale-X-Y-Z --source-uri <Public GCE Image URI>
