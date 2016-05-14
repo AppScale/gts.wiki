@@ -35,7 +35,7 @@ min: 1
 max: 1
 ```
 
-Also, indicate that you want to use the public AppScale AMI. You can find the latest AMI [here](https://s3.amazonaws.com/appscale/releases/latest/ami.txt):
+Also, indicate that you want to use the public AppScale AMI. You can find the latest AMI in us-east-1 [here](https://s3.amazonaws.com/appscale/releases/latest/ami.txt):
 
 ```
 machine: ami-XXXXXXXX
