@@ -44,22 +44,24 @@ Your cluster is still operational but your performance may suffer during these o
 This will move data around to match the new ring token you've set up. This can take a while if there is a lot of data to move. You can do the same thing for other nodes so that the keyspace is nicely uniform. If the layout is not uniform, you may need to go back to step 2 and repeat (the sample of keys may not have been equally spaced out). 
 
 ### Enabled HAProxy Stats
-In your configuration file /etc/haproxy/gae_app_id.cfg add:
+Add the following block to your `/etc/haproxy/haproxy.cfg` file:
 
 ```
-+# Enable the web UI for haproxy statistics.
-+listen stats :1936
-+    mode http
-+    stats enable
-+    stats hide-version
-+    stats realm Haproxy\ Statistics
-+    stats uri /
-+    stats auth admin:passwordhere
+# Enable the web UI for haproxy statistics.
+listen stats :1936
+    mode http
+    stats enable
+    stats hide-version
+    stats realm Haproxy\ Statistics
+    stats uri /
+    stats auth admin:passwordhere
 ```
-And open up that port in the appscale/firewall.conf
+Run `service haproxy reload` to put the configuration change into effect.
+
+Add the following line to your `~/appscale/firewall.conf` file:
 
 ```iptables -A INPUT -p tcp --dport 1936 -j ACCEPT```
 
-The port may take about 30 seconds to open up, as the firewall configuration is renewed every 30 seconds.
+You can put the firewall change into effect by running `bash ~/appscale/firewall.conf`.
 
 Once you get to the HAProxy stats page you'll see a table of stats. For seeing the queue length check the "backend" column.
