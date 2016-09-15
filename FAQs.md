@@ -46,20 +46,43 @@
 Yes. Make sure you use different app IDs for each application.
 
 ### What version of the GAE API do you support?
-GAE version 1.8.0. Make sure your Java apps are compiled using this version. The tools will complain upon deployment. Failure to do so will result in weird null pointer exceptions.
+GAE version 1.8.0 for Python and 1.8.4 for Java. Make sure your Java apps are compiled using this version. 
+Failure to do so will result in unexpected behavior.
 
 ### What APIs do you support? What APIs are not supported?
-We support datastore, cron, memcache, taskqueue (push queues only), images, channel, multi-tenancy, XMPP, mail (out bound only), OAuth (client side), URL Fetch, sockets, users, JDO/JDA for Java, remote_api, and mapreduce. The Search API had its experimental release in AppScale 2.2.0.
-
-Backends are not supported (you can run arbitrary code on the VMs). We don't support hosting of different versions (you must upload the app with a different app ID). We do not support modules. We do not support inbound email. Capabilities API is stubbed out to always return true. We do not support the Logs API where you can programmatically download your logs (although we provide tools to easily download the logs). Cloud SQL must be manually set up (install MySQL either on the VMs or some remote location and point your app to this deployment; [[see below in the FAQ for more info | https://github.com/AppScale/appscale/wiki/FAQs#how-can-i-deploy-my-app-with-mysql-cloudsql-on-appscale]]).
+| Supported APIs | Not currently supported |
+| -------------- | ----------------------- |
+|Datastore|Versions|
+|Memcache|Modules|
+|Taskqueue|Capabilities|
+|Images|Logs (although we provide tools to easily download the logs)|
+|Cron|Backends|
+|Channel|Endpoints|
+|Multi-tenancy||
+|Mail (out bound only)||
+|OAuth (client side)||
+|URLFetch||
+|Users||
+|Sockets||
+|JDO/JDA for Java||
+|MapReduce (Python)||
+|Cloud SQL||
+|Remote||
+|Search (experimental)
+|XMPP||
 
 ### Is it possible to update AppScale?
-Yes. Although it may require **backing up your data** and do "appscale down; appscale up" to get the new changes in place. New code can be pulled in by doing "git pull origin master" for both appscale and appscale-tools repos. If a change has happened to the build script, it may involve updating the new technology (example: A new version of nginx or cassandra) by running the appscale_build.sh script in appscale/debian and appscale-tools/debian. This is approximately 2 to 5 minutes of downtime. You can also do it in place without the downtime, killing the updated modules and having monit restart them, but you better know what you're doing.
+Yes. Backup your data first! Currently, the upgrade process will require some downtime.
+Then you can run `appscale upgrade` from AppScale Tools 2.9 onwards.
+
+In dev environments with custom changes or to minimize downtime you might need to run the upgrade steps manually. You'd better know what you're doing.
+New code can be pulled in by doing "git pull origin master" for both appscale and appscale-tools repos. 
+If a change has happened to the build script, it may involve updating the new technology (example: A new version of Nginx or Cassandra) by running the appscale_build.sh script in appscale/debian and appscale-tools/debian. 
 
 ### How do I set the number of replicas of my data?
 In your AppScale file you can set 
 ```
-n : 1
+replication : 1
 ```
 Make sure you have at least these many number of datastore nodes.
 
@@ -101,7 +124,7 @@ Here we will start with one node, and scale up to two nodes.
 You can also manually scale up. See [[Adding Machines to an AppScale Deployment]].
 
 ### What Linux distribution does AppScale run on?
-This shouldn't matter since AppScale tries to abstract away lower level details by running in virtual machines. AppScale runs on Ubuntu Precise and Debian Wheezy. It is simple to port to other Debian distributions.
+This shouldn't matter since AppScale tries to abstract away lower level details by running in virtual machines. AppScale runs on Ubuntu 14.04 LTS (Trusty Tahr), Ubuntu 12.04 LTS (Precise Pangolin) and Debian Wheezy. It is simple to port to other Debian distributions.
 
 ### Can I setup a web domain pointing to my AppScale deployment?
 Yes. Set up your CNAME record pointing to the IP address of the machine. Amazon's Route 53 is a great service for doing this.
@@ -160,16 +183,16 @@ if (file_type not in self._ENABLED_FILE_TYPES and
 White list the client library as seen above and then connect it directly to the database that you have already stood up and configured. Note: This is direct access to the database, not using the App Engine Datastore API.
 
 ### What languages do you support?
-We support all the GAE languages. Python, Java, PHP, and Go.
+We support applications written in Python, Java, PHP, and Go.
 
-### Does AppScale generate meta data about my data?
+### Does AppScale generate metadata about my data?
 Yes. We generate statistics about namespaces and kinds once a day. Or you can start it in the AppConsole in the AppScale Dashboard.
 
 ### What is AppScale written in?
-Mostly Python. The controller is written in Ruby which we want to port to Python. There is also some Java, PHP, and Go.
+Mostly Python. The AppController is written in Ruby. There is also some Java, PHP, and Go.
 
 ### How do I deploy updates to the AppScale core code without building a new VM?
-In your AppScalefile put in a "scp: ~/location_to_your_appscale_dir". Now this will be rsynced to all nodes in your AppScale deployment. If you change the build script (changing underlying technologies), you can still have the nodes run custom commands on boot using "user_commands" in your AppScalefile. 
+In your AppScalefile put in a "scp: ~/location_to_your_appscale_dir". Now this will be rsynced to all nodes in your AppScale deployment. If you change the build script (changing underlying technologies), you can still have the nodes run custom commands on boot using "user_commands" in your AppScalefile.
 
 Example:
 ```
@@ -180,9 +203,9 @@ user_commands:
 ```
 
 ### How do I change the port that my app responds on from the default 8080?
-By default AppScale sets (at least the first) apps to listen on port 8080 for HTTP requests. This can be changed by running the appscale command similarly to how you started your cluster:
-`appscale relocate appname 80 443`
-The above command sets the application called "appname" to listen to HTTP on port 80 and HTTPs to port 443 (again the standardized ports for HTTP and secure HTTP via SSL respectively).
+This can be changed by running the appscale command similarly to how you started your cluster:
+`appscale relocate <appname> 80 443`
+The above command sets the application to listen to HTTP on port 80 and HTTPs to port 443 (again the standardized ports for HTTP and secure HTTP via SSL respectively).
 
 ### Relocate does not work.
 Verify that the relocation port is available (no process has already binded it) on the head node.
@@ -201,7 +224,7 @@ Reloading nginx configuration: nginx.
 ```
 
 ### Which database does AppScale support?
-AppScale is designed to support multiple databases, and it indeed supported multiple when it started. But regression testing on multiple database caused releases delay, so at this time AppScale come with Cassandra as default.
+AppScale is designed to support multiple databases, and it indeed supported multiple when it started. But regression testing on multiple databases caused release delay, so at this time AppScale comes with Cassandra as default.
 
 ### How can I deploy my app with MySQL (CloudSQL) on AppScale?
 You need to install MySQL server and client on your AppScale instance. You can do so by running:
@@ -224,7 +247,7 @@ For a **Java** app that works straight with MySQL, you need to include the follo
 For a **Python** app, you can use MySQLdb. You can find a sample guestbook app [here](https://github.com/AppScale/sample-apps/tree/guestbook-mysql/python2.7/guestbook-mysql).
 
 ### What is a recommended production deployment?
-Ideally, you want to have a minimum of three machines with at least 4 gigs each. Cassandra's requirements alone are listed at 4 gigs. Since hardware is dedicated to serving your application, you should disable autoscaling (within a machine, not scaling out vertically with more machines) using the "appengine" flag. Your layout on the AppScalefile should look like such:
+Ideally, you want to have a minimum of three machines with at least 4GB or RAM each. Cassandra's requirements alone are listed at 4 gigs. Since hardware is dedicated to serving your application, you should disable autoscaling (within a machine, not scaling out vertically with more machines) using the "appengine" flag. Your layout on the AppScalefile should look like such:
 ```
 ips_layout :
   master : 192.168.1.2
@@ -300,15 +323,16 @@ Check /opt/appscale/zookeeper size. It should have reduced a good deal in size.
 ### How do I enable the datastore viewer?
 You can use the the `/root/appscale/scripts/enable-datastore-viewer.sh` script.
 
-**Do not use this script in production because it will expose your app's data to a publicly accessible location.** If you need something like this in production, you can manually add the needed changes along with additional restrictions (such as only allowing a single IP address) in `/etc/nginx/sites-enabled/your-app-id.conf`.
+**Do not use this script in production because it will expose your app's data to a publicly accessible location.** If you need something like this in production, you can manually add the needed changes along with additional restrictions (such as only allowing a single IP address) in `/etc/nginx/sites-enabled/your-app-id_datastore_viewer.conf`.
 
-Since the script is for testing purposes, it assumes that you are on a single-node deployment. If this is not the case, you'll need to forward the admin port from one of the AppServers on another node to the head node.
+Since the script is for testing purposes, it assumes that you are on a single-node deployment. If this is not the case, you'll need to forward the app admin port from one of the AppServers on another node to the head node.
+The script will give you the SSH tunneling command to run in the background for as long as you need the datastore viewer enabled. It should resemble the following:
 ```
-ssh -L 30000:localhost:30000 your-app-engine-node -N
+ssh -L 3000X:localhost:3000Y your-app-engine-node -N
 ```
 
 ### Can I get commercial support?
-Yes. Contact us at support@appscale.com.
+Yes. Contact us at support@appscale.com or visit our [website](https://www.appscale.com/products/appscale-customer-success/#Professional-Services).
 
 ### Something is broken. How do I fix it?
 Check out the [[Troubleshooting]] page.
