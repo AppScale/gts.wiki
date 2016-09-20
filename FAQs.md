@@ -297,7 +297,6 @@ Password: aaaaaa
 ### Can I change the default testing username and password?
 Yes. In your AppScalefile:
 ```
-test: True
 admin_user: my_new_user@whatever.com
 admin_pass: my_new_password
 ```
