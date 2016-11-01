@@ -244,7 +244,11 @@ For a **Java** app that works straight with MySQL, you need to include the follo
 </system-properties>
 ```
 
-For a **Python** app, you can use MySQLdb. You can find a sample guestbook app [here](https://github.com/AppScale/sample-apps/tree/guestbook-mysql/python2.7/guestbook-mysql).
+For a **Python** app, you can use MySQLdb. You'll need to explicitly install the MySQLdb Python package with:
+
+```sudo apt-get install python-mysqldb```
+
+You can find a sample guestbook app using MySQL [here](https://github.com/AppScale/sample-apps/tree/guestbook-mysql/python2.7/guestbook-mysql).
 
 ### What is a recommended production deployment?
 Ideally, you want to have a minimum of three machines with at least 4GB or RAM each. Cassandra's requirements alone are listed at 4 gigs. Since hardware is dedicated to serving your application, you should disable autoscaling (within a machine, not scaling out vertically with more machines) using the "appengine" flag. Your layout on the AppScalefile should look like such:
