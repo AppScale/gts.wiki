@@ -34,6 +34,7 @@
 * [What is the testing default cloud admin username and password?](https://github.com/AppScale/appscale/wiki/FAQs#what-is-the-testing-default-cloud-admin-username-and-password)
 * [Can I change the default testing username and password?](https://github.com/AppScale/appscale/wiki/FAQs#can-i-change-the-default-testing-username-and-password)
 * [TaskQueue tasks seem to not being run. What do I do?](https://github.com/AppScale/appscale/wiki/FAQs#taskqueue-tasks-seem-to-not-being-run-what-do-i-do)
+*[Can I see a GAE project cron job example that works in AppScale?](https://github.com/AppScale/appscale/wiki/FAQs#Can-I-see-a-GAE-project-cron-job-example-that-works-in-AppScale)
 * [ZooKeeper is taking up a lot of disk space. What do I do?](https://github.com/AppScale/appscale/wiki/FAQs#zookeeper-is-taking-up-a-lot-of-disk-space-what-do-i-do)
 * [How do I enable the datastore viewer?](https://github.com/AppScale/appscale/wiki/FAQs#how-do-i-enable-the-datastore-viewer)
 * [Can I get commercial support?](https://github.com/AppScale/appscale/wiki/FAQs#can-i-get-commercial-support)
@@ -317,6 +318,20 @@ In some cases, Celery might get backed up on tasks because of testing or resourc
 celery amqp queue.purge <app_ID>___<queue_name>
 ```
 from the command line.
+
+### Can I see a GAE project cron job example that works in AppScale?
+The timezone field is ignored by AppScale when parsing the cron.yaml file.
+The synchronize parameter used in Appspot cron.yaml files is not required in AppScale and will render your cron file
+invalid if you use it. An example cron.yaml follows
+'''
+cron:
+- description: Runs every fifteen minutes during off peak times
+  url:  /segmentUpdater
+  schedule: every 15 minutes from 19:15 to 04:45
+- description: Runs every five minutes during peak times
+  url:  /segmentUpdater
+  schedule: every 5 minutes from 05:00 to 19:00
+''' 
 
 ### ZooKeeper is taking up a lot of disk space. What do I do?
 You can easily check out how much space zookeeper logs take up by running:
