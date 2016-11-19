@@ -247,11 +247,11 @@ For a **Java** app that works straight with MySQL, you need to include the follo
 For a **Python** app, you can use MySQLdb. You'll need to explicitly install the MySQLdb Python package with:
 ```sudo apt-get install python-mysqldb```
 
-```If you are using the Fast Start launch and have an issue installing the python mysql library. 
-```Do the following to install the library:
-``````sudo apt-get update && sudo apt-get upgrade```
-``````sudo apt-get install mysql-server-5.6```
-``````apt-get install python-mysqldb```
+If you are using the Fast Start launch and have an issue installing the python mysql library. 
+Do the following to install the library:
+```sudo apt-get update && sudo apt-get upgrade```
+```sudo apt-get install mysql-server-5.6```
+```apt-get install python-mysqldb```
 
 You can find a sample guestbook app using MySQL [here](https://github.com/AppScale/sample-apps/tree/guestbook-mysql/python2.7/guestbook-mysql).
 
