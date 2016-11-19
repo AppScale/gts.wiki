@@ -34,7 +34,7 @@
 * [What is the testing default cloud admin username and password?](https://github.com/AppScale/appscale/wiki/FAQs#what-is-the-testing-default-cloud-admin-username-and-password)
 * [Can I change the default testing username and password?](https://github.com/AppScale/appscale/wiki/FAQs#can-i-change-the-default-testing-username-and-password)
 * [TaskQueue tasks seem to not being run. What do I do?](https://github.com/AppScale/appscale/wiki/FAQs#taskqueue-tasks-seem-to-not-being-run-what-do-i-do)
-*[Can I see a GAE project cron job example that works in AppScale?](https://github.com/AppScale/appscale/wiki/FAQs#Can-I-see-a-GAE-project-cron-job-example-that-works-in-AppScale)
+* [Can I see a GAE project cron job example that works in AppScale?](https://github.com/AppScale/appscale/wiki/FAQs#Can-I-see-a-GAE-project-cron-job-example-that-works-in-AppScale)
 * [ZooKeeper is taking up a lot of disk space. What do I do?](https://github.com/AppScale/appscale/wiki/FAQs#zookeeper-is-taking-up-a-lot-of-disk-space-what-do-i-do)
 * [How do I enable the datastore viewer?](https://github.com/AppScale/appscale/wiki/FAQs#how-do-i-enable-the-datastore-viewer)
 * [Can I get commercial support?](https://github.com/AppScale/appscale/wiki/FAQs#can-i-get-commercial-support)
