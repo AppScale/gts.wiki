@@ -50,6 +50,8 @@ Yes. Make sure you use different app IDs for each application.
 GAE version 1.8.0 for Python and 1.8.4 for Java. Make sure your Java apps are compiled using this version. 
 Failure to do so will result in unexpected behavior.
 
+AppScale does not yet support applications created for the [flexible environment](https://cloud.google.com/appengine/docs/flexible/) (previously called Managed VMs). If you are starting a new application that you would like to work on AppScale, please make sure that you are using the documentation for the [standard environment](https://cloud.google.com/appengine/docs/about-the-standard-environment).
+
 ### What APIs do you support? What APIs are not supported?
 | Supported APIs | Not currently supported |
 | -------------- | ----------------------- |
