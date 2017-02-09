@@ -20,8 +20,8 @@ AppScale is developed and maintained by AppScale Systems, Inc., based in Santa B
 * [[Adding Support for a New Database]]
 * [[How AppScale implements Transaction support]]
 * [[The Life of a Datastore Write]]
-* [[Emulating Megastore|http://www.appscale.com/2013/11/06/emulating-goog-megastore-using-open-source-technologies/]]
-* [[Composite Queries|http://www.appscale.com/2013/10/18/app-engine-composite-queries/]]
+* [[Emulating Megastore|http://blog.appscale.com/2013/11/06/emulating-goog-megastore-using-open-source-technologies]]
+* [[Composite Queries|http://blog.appscale.com/2013/10/18/app-engine-composite-queries]]
 
 ## Making AppScale Scale
 * [[Adding Machines to an AppScale Deployment]]
@@ -33,9 +33,9 @@ AppScale is developed and maintained by AppScale Systems, Inc., based in Santa B
 * [[Using Spot Instances in EC2]]
 * [[How AppScale implements the Google App Engine APIs]]
 * [[Logging in AppScale]]
-* [[The Channel API in AppScale|http://www.appscale.com/2013/10/21/day-1-the-channel-api-in-appscale/]]
+* [[The Channel API in AppScale|http://blog.appscale.com/2013/10/21/day-1-the-channel-api-in-appscale]]
 * [[Monit in AppScale]]
-* [[TaskQueue API in AppScale|http://www.appscale.com/2013/07/17/the-taskqueue-api-with-rabbitmq-and-celery/]]
+* [[TaskQueue API in AppScale|http://blog.appscale.com/2013/07/17/the-taskqueue-api-with-rabbitmq-and-celery]]
 * [[Search API in AppScale]]
 * [[Memcache API]]
 
