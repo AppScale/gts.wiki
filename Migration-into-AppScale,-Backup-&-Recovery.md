@@ -2,9 +2,10 @@ This document describes how to use the bulkloader for AppScale. This includes be
 
 Here you can also find instructions on how to use [[AppScale's Backup & Recovery|https://github.com/AppScale/appscale/wiki/Migration-into-AppScale%2C-Backup-%26-Recovery#using-backup--recovery-tools]] native feature, supported since AppScale 2.2.0.
 
-#Using the bulkloader#
+# Using the bulkloader
 
-##Application requirements##
+## Application requirements
+
 Make sure that you have the remote_api builtins enabled in your app.yaml. Here is an example for the guestbook sample application:
 ```
 application: guestbook
@@ -34,7 +35,8 @@ If you are running a java application then you need to update your web.xml to co
     </servlet-mapping>
 ```
 
-##Download Data##
+## Download Data
+
 To download entities of a specific kind from AppScale run the following command (either on a VM that has AppScale installed on it, or [[checkout the code on your local machine|https://github.com/AppScale/appscale]]):
 ```
  $> $APPSCALE_HOME/AppServer/appcfg.py download_data 
@@ -45,7 +47,8 @@ To download entities of a specific kind from AppScale run the following command 
                   --auth_domain appscale
                   --batch_size <max_batch_size>
 ```
-###Flags explained###
+### Flags explained
+
 filename: The name of the file to which the data will be placed. If the file already exists the download will fail.
 
 url: The remote_api path of your application. Go to your application first to find out what IP/port you're using.
@@ -58,7 +61,8 @@ auth_domain: Tells the downloader you're using AppScale authentication.
 
 batch_size: The number of entities you download per request. The smaller your entities are the more you can download per batch. If your entities are really big (~1MB), you should only be doing 1 per batch.
 
-###Example###
+### Example
+
 For the guestbook sample application:
 ```
  $> $APPSCALE_HOME/AppServer/appcfg.py download_data 
@@ -71,7 +75,8 @@ For the guestbook sample application:
 ```
 Here we are downloading the Greeting kind from our guestbook application. The url points to the remote_api path. In this example guestbook was the first application that was uploaded to AppScale so it's on port 8080 (subsequent apps increment this port by one). We are downloading in batches of 10 entities. 
 
-###Download from GAE###
+### Download from GAE
+
 To download entities from Google App Engine just omit the --auth_domain parameter like so:
 ```
  $> $APPSCALE_HOME/AppServer/appcfg.py download_data 
@@ -83,13 +88,14 @@ To download entities from Google App Engine just omit the --auth_domain paramete
 ```
 If you have an app with High Replication then you should put 's~' as a prefix to your app ID.
 
-### Generating Kind Statistics ###
+### Generating Kind Statistics
+
 As of AppScale 1.7.0 you no longer have to specify the kind. The caveat is that statistics must be generated first. AppScale does this generation every 24 hours, or you can force a tabulation by ssh'ing into your head node and do the following:
 ```
 cd /root/appscale/AppDB
 python groomer.py
 ```
-##Upload Data##
+## Upload Data
 To upload data to your AppScale application:
 ```
 $> $APPSCALE_HOME/AppServer/appcfg.py upload_data 
@@ -98,7 +104,8 @@ $> $APPSCALE_HOME/AppServer/appcfg.py upload_data
                   --application <app_id>
                   --auth_domain appscale
 ```
-###Flags explained###
+### Flags explained
+
 filename: The name of the file where the data we want to upload.
 
 url: The remote_api path of your application. Go to your application first to find out what IP/port you're using.
@@ -107,7 +114,8 @@ application: Your application identifier.
 
 auth_domain: Tells the uploader you're using AppScale authentication.
 
-###Example###
+### Example
+
 For the sample guestbook application using the download file from the previous example to another deployment of AppScale:
 ```
 
@@ -120,9 +128,10 @@ $> $APPSCALE_HOME/AppServer/appcfg.py upload_data
 ```
 
 
-#Using Backup & Recovery tools#
+# Using Backup & Recovery tools
 
-##Doing a backup on AppScale##
+## Doing a backup on AppScale
+
 You can take a backup of the source code and data of an application deployed on AppScale by running the following command:
 ```
 $> python $APPSCALE_HOME/AppDB/backup/scripts/backup_data.py --app-id APP_ID --source-code
@@ -136,7 +145,8 @@ $> python $APPSCALE_HOME/AppDB/backup/scripts/backup_data.py --help
 **We strongly advise you to put your application to read only mode before taking a backup to prevent inconsistencies.**
 
 
-##Doing a restore on AppScale##
+## Doing a restore on AppScale
+
 You can restore data under the same or a different application already deployed on AppScale by running the following command:
 ```
 $> python $APPSCALE_HOME/AppDB/backup/scripts/restore_data.py --app-id APP_ID --backup-dir BACKUP_DIR
