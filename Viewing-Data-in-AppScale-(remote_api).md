@@ -1,5 +1,7 @@
 This document describes how to view data of your application in AppScale. AppScale uses the remote API shell in order to do this, so viewing data is actually just one of the many things that can be done. This feature is available as of 1.14.0. For more information see how to use the remote API shell in GAE [[here|https://developers.google.com/appengine/docs/python/tools/remoteapi]].
-##Application Requirements##
+
+## Application Requirements
+
 Make sure that you have the remote_api builtins enabled in your app.yaml. Here is an example for the guestbook sample application:
 ```
 application: guestbook
@@ -27,7 +29,8 @@ If you are running a java application then you need to update your web.xml to co
         <url-pattern>/_ah/remote_api</url-pattern>
     </servlet-mapping>
 ```
-##Connect to the Remote Shell##
+## Connect to the Remote Shell
+
 Log into an AppScale node. From where your AppScalefile is located you can do the following:
 ```
 local# appscale ssh
@@ -37,7 +40,8 @@ appscale-image0# python remote_api_shell.py -s <head_node_ip>:<application_port>
 app_id>
 ```
 
-##In Java ##
+## In Java
+
 AppScale 2.1 and beyond has support for remote API on the Java client side. Use the appengine-remote-api.jar found in
 
 ``` 
@@ -68,9 +72,11 @@ Add the following in your web.xml:
 And then follow the directions given by Google here:
 https://cloud.google.com/appengine/docs/java/tools/remoteapi
 
-##Caveats##
+## Caveats
+
 To query on certain entity kinds, the entity in question must be imported. You can import this into the shell directly, or import a file that has the Model definition. The following example explains this.
-##Example##
+##  Example
+
 ```
 root@appscale-image0:~/appscale/AppServer/google/appengine/tools# python remote_api_shell.py -s 192.168.33.10:8080
 App Engine remote_api shell
