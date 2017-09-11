@@ -1,4 +1,4 @@
-In a clean **64-bit Ubuntu Trusty** virtual machine, begin by running the following:
+In a clean **Ubuntu 16.04 (Xenial Xerus)** virtual machine, begin by running the following:
 ```
 sudo su
 export HOME=/root
