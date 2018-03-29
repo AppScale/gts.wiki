@@ -31,8 +31,10 @@ This creates one 10 GB disk, in the US East 1B availability zone. Next, your App
 ```
 zone: us-east-1b
 
-disks:
- node-1: vol-ABCDEFG
+ips_layout:
+ - roles: [master, compute, database, zookeeper]
+   nodes: 1
+   disks: vol-ABCDEFG
 ```
 
 Then you can run 'appscale up' and 'appscale down' to your heart's content, knowing that your data is automatically saved!
@@ -51,8 +53,10 @@ And tell your AppScalefile what your disk is called and where it can be found:
 ```
 zone: us-central-1a
 
-disks:
- node-1: mydisk1
+ips_layout:
+ - roles: [master, compute, database, zookeeper]
+   nodes: 1
+   disks: mydisk1
 ```
 
 Just like in EC2 and Eucalyptus, that's it! We'll persist your data across AppScale deployments from here on out.
