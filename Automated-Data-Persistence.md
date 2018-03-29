@@ -61,6 +61,29 @@ ips_layout:
 
 Just like in EC2 and Eucalyptus, that's it! We'll persist your data across AppScale deployments from here on out.
 
+## Multi Node example
+Running a multi node deployment with disks is very similar to the single node examples. Two things to note are that in a block you must have the same amount of disks as nodes and that not every block needs a disks key. For example, you could decide to have only database nodes have disks which would look like this:
+```
+ips_layout:
+ - roles: [master, compute, zookeeper]
+   nodes: 1
+ - roles: [database]
+   nodes: 3
+   disks: [mydisk1, mydisk2, mydisk3]
+```
+
+If you want all nodes to have disks:
+
+```
+ips_layout:
+ - roles: [master, compute, zookeeper]
+   nodes: 1
+   disks: mydisk0
+ - roles: [database]
+   nodes: 3
+   disks: [mydisk1, mydisk2, mydisk3]
+```
+
 ## Conclusion and Future Work
 
 This covers how AppScale automatically backs up data to cloud storage systems and uses it in future deployments. One area that we'd love to look into in the future is periodically backing up your data stored in `/opt/appscale` to a cloud storage service like Amazon S3 or Google Cloud Storage and restoring from that (instead of EBS or PD). Alternatively, we'd also like to consider the performance impacts of storing your Google App Engine applications in the Datastore / Blobstore itself, so that it automatically gets replicated across machines (and so that the AppController does not have to worry about storing and locating your apps). It also should be possible to reduce the number of persistent disks you need to save your data from one per machine to only on machines that run the Cassandra or ZooKeeper services. We would love to have an extra set of eyes looking over this, so feel free to join us in [[#appscale on freenode.net|http://webchat.freenode.net/?channels=appscale&uio=d4]] and let us know what you think!
