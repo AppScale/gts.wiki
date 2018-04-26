@@ -59,11 +59,11 @@ AppScale does not yet support applications created for the [flexible environment
 | Supported APIs | Not currently supported |
 | -------------- | ----------------------- |
 |Datastore|Versions|
-|Memcache|Modules|
-|Taskqueue|Capabilities|
-|Images|Logs (although we provide tools to easily download the logs)|
-|Cron|Backends|
-|Channel|Endpoints|
+|Memcache|Capabilities|
+|Taskqueue|Backends|
+|Images|Endpoints|
+|Cron||
+|Channel||
 |Multi-tenancy||
 |Mail (out bound only)||
 |OAuth (client side)||
@@ -76,6 +76,10 @@ AppScale does not yet support applications created for the [flexible environment
 |Remote||
 |Search (experimental)
 |XMPP||
+|Services||
+|Logservice (Python)||
+|App Identity||
+|Admin API||
 
 ### Is it possible to update AppScale?
 Yes. Backup your data first! Currently, the upgrade process will require some downtime.
